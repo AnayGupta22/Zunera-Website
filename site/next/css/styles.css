@@ -222,7 +222,7 @@ label.chip input:focus-visible + span { outline: 3px solid var(--deep); outline-
   .hero-photo { position: relative; }
   .hero-photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
 }
-.finder { display: grid; gap: 12px; margin-bottom: 32px; }
+.finder { display: grid; gap: 14px; margin-bottom: 16px; }
 .finder .chips-label { flex: 0 0 100%; }
 .finder-count { min-height: 1.6em; color: var(--muted); }
 @media (min-width: 860px) { .finder { grid-template-columns: auto auto 1fr; gap: 16px 48px; align-items: end; margin-bottom: 52px; } .finder-count { align-self: end; padding-bottom: 9px; text-align: right; } }
@@ -253,8 +253,8 @@ label.chip input:focus-visible + span { outline: 3px solid var(--deep); outline-
 .story-band { display: grid; gap: 24px; }
 .story-band .strip { margin-top: 12px; }
 @media (min-width: 860px) { .story-band { grid-template-columns: 1.2fr 1fr; gap: 40px 80px; align-items: end; } .story-band .strip { grid-column: 1 / -1; } }
-.strip { display: flex; flex-wrap: wrap; gap: 8px 10px; font-weight: 600; font-size: clamp(.8438rem, .7rem + .6vw, 1.125rem); letter-spacing: .06em; text-transform: uppercase; }
-.strip li { display: flex; align-items: center; gap: 10px; }
+.strip { display: flex; flex-wrap: wrap; gap: 8px clamp(5px, 1.2vw, 12px); font-weight: 600; font-size: clamp(.7188rem, .5rem + .95vw, 1.125rem); letter-spacing: .04em; text-transform: uppercase; }
+.strip li { display: flex; align-items: center; gap: clamp(5px, 1.2vw, 12px); }
 .strip .glyph { width: .6em; height: .8em; }
 .insta-row { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); }
 .insta-row li { scroll-snap-align: start; }
