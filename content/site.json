@@ -3,12 +3,7 @@
   "domain": "https://eatzunera.com",
   "googleVerification": "uSzFmxicUtsED9Dx3U2X1kGHFarQEnRH1bldsorKm1k",
   "tagline": "Rooted in sourcing. Driven by quality.",
-  "description": "Zunera brings dates and dry fruits from trusted origins to Indian homes and businesses. Sourced, sorted and packed with care. Available on Amazon.",
-  "announcement": [
-    "Rooted in sourcing",
-    "Driven by quality",
-    "Now available on Amazon"
-  ],
+  "description": "Zunera brings dates and dry fruits from Saudi Arabia, Iran, Oman, Afghanistan and beyond to homes and businesses in India. Eighteen kinds of dates, plus nuts, figs, raisins and apricots.",
   "contact": {
     "whatsapp": "918168154023",
     "whatsappDisplay": "+91 81681 54023",
@@ -38,7 +33,7 @@
   },
   "nav": [
     {
-      "label": "Shop",
+      "label": "Our range",
       "href": "shop.html"
     },
     {
@@ -50,12 +45,12 @@
       "href": "gifting.html"
     },
     {
-      "label": "Our story",
-      "href": "about.html"
-    },
-    {
       "label": "Trade",
       "href": "trade.html"
+    },
+    {
+      "label": "Our story",
+      "href": "about.html"
     },
     {
       "label": "Contact",
@@ -79,88 +74,23 @@
   "steps": [
     {
       "title": "Source",
-      "body": "Identifying the right products and origins.",
-      "icon": "source"
+      "body": "Identifying the right products and origins."
     },
     {
       "title": "Import",
-      "body": "Bringing selected products into the Indian market.",
-      "icon": "import"
+      "body": "Bringing selected products into the Indian market."
     },
     {
       "title": "Quality",
-      "body": "Managing selection, handling and preparation.",
-      "icon": "quality"
+      "body": "Managing selection, handling and preparation."
     },
     {
       "title": "Pack",
-      "body": "Developing formats suited to the product and purpose.",
-      "icon": "pack"
+      "body": "Developing formats suited to the product and purpose."
     },
     {
       "title": "Supply",
-      "body": "Delivering finished products to homes and businesses.",
-      "icon": "supply"
+      "body": "Delivering finished products to homes and businesses."
     }
-  ],
-  "moments": [
-    {
-      "id": "morning",
-      "label": "Morning",
-      "line": "Start slow. A few soaked almonds, a date or two, and the day is already on your side.",
-      "products": [
-        "almonds",
-        "ajwa-dates",
-        "figs"
-      ],
-      "icon": "morning"
-    },
-    {
-      "id": "chai",
-      "label": "Chai-time",
-      "line": "Something to pass around when the cups come out and nobody is in a hurry.",
-      "products": [
-        "cashews",
-        "pistachios",
-        "black-raisins-seedless"
-      ],
-      "icon": "chai"
-    },
-    {
-      "id": "gifting",
-      "label": "Gifting",
-      "line": "A box that says you chose with care. For festivals, weddings and thank-yous.",
-      "products": [
-        "ajwa-dates",
-        "medjool-dates",
-        "pistachios"
-      ],
-      "icon": "gifting"
-    },
-    {
-      "id": "kitchen",
-      "label": "In the kitchen",
-      "line": "For kheer, biryani, halwa and everything that is better with a handful on top.",
-      "products": [
-        "cashews",
-        "black-raisins-seedless",
-        "almonds"
-      ],
-      "icon": "kitchen"
-    }
-  ],
-  "taglineItems": [
-    "Rooted in sourcing",
-    "Driven by quality"
-  ],
-  "highlights": [
-    "ajwa-dates",
-    "medjool-dates",
-    "sukkari-rutab-dates",
-    "almonds",
-    "cashews",
-    "pistachios",
-    "walnut-kernels",
-    "figs"
   ]
 }

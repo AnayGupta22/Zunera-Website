@@ -1,400 +1,316 @@
-/* Every page of the site. Copy lives right here in plain text: edit it, then run `node build.js`.
-   Headings use *stars* around the ONE word that takes the Playfair italic accent. */
+/* Page bodies. Each function returns the HTML that goes inside <main>.
+   Copy lives here; products and recipes come from content/*.json. */
 
-const { esc, hl, icon, go, ext, banner, tagline, processStrip, followPill, ruled, slot, sparkle, flourish } = require('./layout');
-const { fruit, icon2, stamp, burst } = require('./art');
+const fs = require('fs');
+const path = require('path');
+const { esc, hl, icon, wa, waButton, processStrip } = require('./layout');
 
-/* ---------- shared pieces ---------- */
+const OUT = path.join(__dirname, '..', 'site');
+const has = (rel) => fs.existsSync(path.join(OUT, rel));
+const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
-const CREAM = '#FBE5C1', INK = '#2D301C';
-const tone = (p) => `--c:${p.color};--on:${p.on === 'cream' ? CREAM : INK};--on-soft:${p.on === 'cream' ? 'rgba(251,229,193,.82)' : 'rgba(45,48,28,.8)'}`;
-const no = (n) => (n < 10 ? '0' : '') + n;
+/* "Medjool Dates" -> "Medjool"; other names stay whole */
+const nick = (p) => p.name.replace(/ Dates$/, '');
 
-const card = (p, root, products) => `
-<a class="pc reveal" href="${root}products/${p.slug}.html" data-cat="${p.category}" style="${tone(p)}">
-  <span class="pc-top"><span class="pc-origin">${esc(p.origin)}</span><span class="pc-no">${no(products.indexOf(p) + 1)}</span></span>
-  ${products.every((x) => x.image)
-    ? `<span class="pc-photo"><img src="${root}${p.image}" alt="${esc(p.imageAlt)}" loading="lazy">${fruit(p.slug)}</span>`
-    : `<span class="pc-art">${fruit(p.slug)}</span>`}
-  <span class="pc-name">${hl(p.title)}</span>
-  <span class="pc-short">${esc(p.short)}</span>
-  <span class="pc-cta">View ${go}</span>
-</a>`;
+/* ---------- Pictures ---------- */
 
-const journey = (site, lead, extra = '') => `
-<section class="sec bg-olive journey scallop" id="journey">
+/* A product photo, or a sand panel with the carton's painted botanicals where there is no photo yet */
+const productPic = (p, root, { wide = false, eager = false, sizes = '(max-width: 640px) 46vw, 300px' } = {}) => {
+  const base = 'assets/img/products/' + p.slug;
+  if (!has(base + '.webp')) {
+    const art = p.category === 'dates' ? 'dates-figs' : 'almonds-cashews';
+    return `<span class="pic painted painted-${art}"><img class="pic-art" src="${root}assets/brand/${art}.webp" alt="" loading="lazy"><img class="pic-mark" src="${root}assets/brand/zunera-wordmark-olive.svg" alt="" loading="lazy" width="2293" height="515"></span>`;
+  }
+  const alt = p.photo || `${p.name}, close up`;
+  if (wide) {
+    return `<picture class="pic"><source media="(max-width: 859px)" srcset="${root}${base}-wide.webp"><img src="${root}${base}.webp" alt="${esc(alt)}" width="640" height="800" fetchpriority="high"></picture>`;
+  }
+  return `<span class="pic"><img src="${root}${base}.webp" srcset="${root}${base}-sm.webp 360w, ${root}${base}.webp 640w" sizes="${sizes}" alt="${esc(alt)}" width="640" height="800"${eager ? '' : ' loading="lazy"'}></span>`;
+};
+
+const scene = (root, name, alt, w, h, cls = '', sm = 0, sizes = '(max-width: 859px) 100vw, 50vw', eager = false) =>
+  `<img class="${cls}" src="${root}assets/img/scenes/${name}.webp"${sm ? ` srcset="${root}assets/img/scenes/${name}-sm.webp ${sm}w, ${root}assets/img/scenes/${name}.webp ${w}w" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+
+const recipePic = (r, root, { sizes = '(max-width: 640px) 92vw, 380px', eager = false } = {}) =>
+  `<img src="${root}assets/img/recipes/${r.slug}.webp" srcset="${root}assets/img/recipes/${r.slug}-sm.webp 420w, ${root}assets/img/recipes/${r.slug}.webp 900w" sizes="${sizes}" alt="${esc(r.name)}" width="900" height="900"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+
+/* ---------- Pieces ---------- */
+
+const more = (href, label, cls = '') => `<a class="more ${cls}" href="${href}">${esc(label)}${icon('arrow')}</a>`;
+
+const card = (p, root) => `
+<li><a class="card" href="${root}products/${p.slug}.html">
+  ${productPic(p, root)}
+  <span class="card-name">${esc(nick(p))}</span>
+  <span class="card-line">${esc(p.short)}</span>
+</a></li>`;
+
+const recipeCard = (r, root, cls = '') => `
+<li class="${cls}" data-cat="${esc(r.category.toLowerCase())}"><a class="card rcard" href="${root}recipes/${r.slug}.html">
+  <span class="pic pic-sq">${recipePic(r, root)}</span>
+  <span class="card-name">${esc(r.name)}</span>
+  <span class="card-line">${esc(r.category)} · ${esc(r.prep.split(',')[0])} prep</span>
+</a></li>`;
+
+const head = (title, lead = '', link = '', tag = 'h2') => `
+<header class="head">
+  <${tag} class="h1">${hl(title)}</${tag}>
+  ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${link}
+</header>`;
+
+/* The opening of an inside page: heading and lead on sand, with a corner of the carton's painted leaves */
+const opening = (title, lead, extra = '', art = 'almonds-cashews') => `
+<section class="opening">
+  <img class="opening-art art-${art}" src="{{ROOT}}assets/brand/${art}.webp" alt="" aria-hidden="true">
   <div class="wrap">
-    <header class="journey-head">
-      ${ruled('HOW IT COMES *together*', 'h2', 'on-dark reveal')}
-      <p class="lead reveal">${esc(lead)}</p>
-    </header>
-    <ol class="stops">
-      ${site.steps.map((s, i) => `<li class="stop reveal"><span class="stop-disc">${icon2(s.icon)}</span><em>${no(i + 1)}</em><strong>${esc(s.title)}</strong><span>${esc(s.body)}</span></li>`).join('')}
-    </ol>
+    <h1 class="display">${hl(title)}</h1>
+    ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
     ${extra}
   </div>
 </section>`;
+const open = (root, ...a) => opening(...a).replace('{{ROOT}}', root);
 
-const tradeBand = (root) => `
-<section class="sec bg-plum band scallop">
-  <div class="wrap band-row">
-    <div class="band-copy">
-      <p class="eyebrow">Trade &amp; bulk</p>
-      <h2 class="h1">${hl('BUYING FOR A *business?*')}</h2>
-      ${flourish('flourish-left')}
-      <p class="lead">Bulk packs, retail-ready packs and gifting programmes. Our trade desk replies within one working day.</p>
-      <div class="btn-row">
-        <a class="btn btn-saffron btn-lg" href="${root}enquiry.html?type=trade">Send an enquiry ${go}</a>
-        <a class="btn btn-outline-light btn-lg" href="${root}trade.html">How we supply</a>
-      </div>
-    </div>
-    <div class="band-art">${icon2('pack', 'band-box')}${icon2('supply', 'band-truck')}${burst('Reply in', '1 working day', 'burst-saffron')}</div>
-  </div>
-</section>`;
-
-const pile = (slugs) => `<div class="pile" aria-hidden="true">${slugs.map((s, i) => fruit(s, 'pile-' + i)).join('')}${sparkle('sp sp-a')}${sparkle('sp sp-b')}</div>`;
-
-const pageHero = ({ bg = 'bg-sand', eyebrow, title, lead, extra = '', art = '' }) => `
-<section class="sec phero ${bg}">
-  <div class="wrap phero-grid">
-    <div>
-      <p class="eyebrow reveal">${esc(eyebrow)}</p>
-      <h1 class="mega reveal">${hl(title)}</h1>
-      <p class="lead reveal">${esc(lead)}</p>
-      ${extra}
-    </div>
-    <div class="phero-art reveal">${art}</div>
-  </div>
-</section>`;
+const BITE = { soft: 'Soft', chewy: 'Chewy', firm: 'Firm' };
+const SWEET = { light: 'Lightly sweet', balanced: 'Balanced', rich: 'Very sweet' };
 
 /* ---------- home ---------- */
 
 function home({ site, products, recipes, root }) {
-  const bySlug = (s) => products.find((p) => p.slug === s);
-  /* The home page shows the highlights listed in content/site.json; the full range lives on the shop page */
-  const picks = (site.highlights || []).map(bySlug).filter(Boolean);
-  const marquee = ['Sourced at origin', 'Sorted by hand', 'Packed with care', 'Delivered by Amazon'].map((t) => `<span>${t}</span>${icon('diamond', 'dia')}`).join('');
-  const momentColor = { morning: '#E2A93B', chai: '#A84E33', gifting: '#6E3B4E', kitchen: '#AEBB6E' };
-  const momentOn = { morning: INK, chai: CREAM, gifting: CREAM, kitchen: INK };
-  const hotspots = [[22, 30, '5 kg gift box'], [62, 22, '10 kg gift box'], [87, 60, '200 g pouch'], [30, 70, 'Hand-packed tray']];
-
+  const dates = products.filter((p) => p.category === 'dates');
+  const rest = products.filter((p) => p.category !== 'dates');
+  const pick = ['date-and-nut-laddoos', 'stuffed-medjool-dates', 'kesar-badam-milk', 'eggless-date-and-walnut-cake'].map((s) => recipes.find((r) => r.slug === s)).filter(Boolean);
+  const chip = (group, key, label) => `<button type="button" class="chip" aria-pressed="false" data-finder="${group}" data-value="${key}">${esc(label)}</button>`;
+  const posts = site.instagramPosts && site.instagramPosts.length
+    ? site.instagramPosts
+    : [1, 2, 3, 4, 5].map((n) => ({ src: `assets/social/post-${n}.jpg`, link: site.social.instagram, alt: `Zunera Instagram post ${n} of 5` }));
   return `
-<section class="sec bg-sand hero">
-  ${sparkle('sp hero-sp-a')}${sparkle('sp hero-sp-b')}${sparkle('sp hero-sp-c')}
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="reveal">${banner('Dry fruits & dates')}</div>
-      <h1 class="mega reveal">${hl('FROM ORIGIN TO *your* TABLE.')}</h1>
-      <p class="lead reveal">We source dates and dry fruits where they grow best, bring them to India, then sort and pack every lot ourselves.</p>
-      <div class="btn-row reveal">
-        <a class="btn btn-primary btn-lg" href="${root}shop.html">Explore the range ${go}</a>
-        <a class="btn btn-cream btn-lg" href="${root}trade.html">Trade &amp; bulk</a>
+<section class="hero">
+  <div class="hero-copy">
+    <img class="hero-art" src="${root}assets/brand/dates-figs.webp" alt="" aria-hidden="true" width="760" height="638">
+    <div class="hero-text">
+      <h1 class="display display-xl">KNOW YOUR <em>dates.</em></h1>
+      <p class="lead">Eighteen kinds of dates, from dark, soft Ajwa to crunchy chuara, with the nuts and dried fruit that belong beside them.</p>
+      <div class="btns">
+        <a class="btn btn-solid" href="#finder">Find your date</a>
+        ${waButton(site, 'Order on WhatsApp', "Hi Zunera, I'd like to place an order.", 'btn-line')}
       </div>
     </div>
-    <div class="stage-wrap reveal">
-      <div class="stage" data-stage>
-        ${picks.map((p, i) => `
-        <a class="slide${i === 0 ? ' on' : ''}" href="${root}products/${p.slug}.html" style="${tone(p)}" data-slide${i ? ' tabindex="-1" aria-hidden="true"' : ''}>
-          <span class="slide-word" aria-hidden="true">${esc(p.name.split(' ')[0])}</span>
-          <span class="slide-top"><span class="pc-origin">Sourced from ${esc(p.origin)}</span></span>
-          <span class="slide-art">${fruit(p.slug)}</span>
-          <span class="slide-foot"><span class="slide-name">${hl(p.title)}</span><span class="slide-short">${esc(p.short)}</span></span>
-        </a>`).join('')}
-        <div class="stage-ui">
-          <span class="stage-count"><b data-stage-now>01</b> / ${no(picks.length)}</span>
-          <button type="button" class="round" data-stage-prev aria-label="Previous product">${icon('chevron', 'flip')}</button>
-          <button type="button" class="round" data-stage-next aria-label="Next product">${icon('chevron')}</button>
-        </div>
-      </div>
-      ${stamp('st-hero', 'ROOTED IN SOURCING ◆ DRIVEN BY QUALITY ◆ ', root, 'stage-stamp')}
+  </div>
+  <div class="hero-photo">${scene(root, 'hero', 'Gold and green Zunera date boxes with a white bowl of dark dates on a stone table', 900, 1600, '', 640, '(max-width: 859px) 100vw, 52vw', true)}</div>
+</section>
+
+<section class="sec" id="finder">
+  <div class="wrap">
+    ${head('WHICH ONE IS *yours?*', 'Every date has its own bite and its own sweetness. Pick what you like and see which ones fit.')}
+    <div class="finder" data-finder-box hidden>
+      <div class="chips" role="group" aria-label="Bite"><span class="chips-label">Bite</span>${Object.keys(BITE).map((k) => chip('bite', k, BITE[k])).join('')}</div>
+      <div class="chips" role="group" aria-label="Sweetness"><span class="chips-label">Sweetness</span>${Object.keys(SWEET).map((k) => chip('sweet', k, SWEET[k])).join('')}</div>
+      <p class="finder-count" data-finder-count aria-live="polite"></p>
+    </div>
+    <ul class="date-wall" data-date-wall>
+      ${dates.map((p) => `<li data-bite="${p.bite.join(' ')}" data-sweet="${p.sweet}"><a href="${root}products/${p.slug}.html"><span class="date-shape"><img src="${root}assets/img/swatches/${has(`assets/img/swatches/${p.slug}.webp`) ? p.slug : 'painted'}.webp" alt="" loading="lazy" width="240" height="240"></span><strong>${esc(nick(p))}</strong>${p.origin ? `<small>${esc(p.origin)}</small>` : ''}</a></li>`).join('')}
+    </ul>
+  </div>
+</section>
+
+<section class="sec boxes">
+  <div class="wrap duo">
+    <div class="duo-photo">${scene(root, 'gold-green', 'The gold and green Zunera 5 kg date boxes side by side', 1600, 1073, '', 800, '(max-width: 859px) 100vw, 56vw')}</div>
+    <div class="duo-copy">
+      <h2 class="h1">GOLD <em>or</em> GREEN?</h2>
+      <dl class="grades">
+        <div><dt>Zunera Gold</dt><dd>Our premium grade, chosen for superior quality and an indulgent taste. The one to gift.</dd></div>
+        <div><dt>Zunera Green</dt><dd>Consistent quality for everyday enjoyment. The one to keep on the table.</dd></div>
+      </dl>
+      <p>Both come in a 5 kg box.</p>
+      ${waButton(site, 'Ask about the boxes', "Hi Zunera, I'd like to know more about the Gold and Green 5 kg date boxes.", 'btn-solid')}
     </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track">${marquee}${marquee}${marquee}${marquee}${marquee}${marquee}</div></div>
-
-<section class="sec bg-cream range" id="range">
+<section class="sec">
   <div class="wrap">
-    <header class="sec-head">
-      <div>
-        <p class="eyebrow reveal">Highlights</p>
-        <h2 class="h1 reveal">${hl('A FEW *favourites.*')}</h2>
-      </div>
-      <div class="shelf-nav reveal">
-        <p class="lead">Start with these, then explore the full range of dates and dry fruits.</p>
-        <button type="button" class="round" data-shelf-prev aria-label="Scroll range left">${icon('chevron', 'flip')}</button>
-        <button type="button" class="round" data-shelf-next aria-label="Scroll range right">${icon('chevron')}</button>
-      </div>
-    </header>
+    ${head('AND THE *rest* OF THE BOWL.', 'Badam, kaju, pista, akhrot, anjeer, khubani and two kinds of black raisin.', more(root + 'shop.html', 'See the whole range'))}
+    <ul class="row-scroll">${rest.map((p) => card(p, root)).join('')}</ul>
   </div>
-  <div class="shelf" data-shelf>
-    ${picks.map((p) => card(p, root, picks)).join('')}
-    <a class="pc pc-amazon pc-all reveal" href="${root}shop.html">
-      <span class="pc-top"><span class="pc-origin">The full range</span></span>
-      <span class="pc-art">${burst('See the', 'range')}</span>
-      <span class="pc-name">${hl('THE WHOLE *range*')}</span>
-      <span class="pc-short">Every date and dry fruit we carry, in one place.</span>
-      <span class="pc-cta">Go to the shop ${go}</span>
+</section>
+
+<section class="sec sand">
+  <div class="wrap">
+    ${head('NOW *cook* SOMETHING.', 'Laddoos, kheer, milkshakes and cakes, each made with something from our range.', more(root + 'recipes.html', `All ${recipes.length} recipes`))}
+    <ul class="grid grid-4">${pick.map((r) => recipeCard(r, root)).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap tiles">
+    <a class="tile" href="${root}gifting.html">
+      ${scene(root, 'hamper', 'A Zunera gift hamper with a gold date box, jars of nuts, raisins, figs and a notebook', 1000, 1333, '', 640)}
+      <span class="tile-copy"><strong class="h2">GIFTS, YOUR <em>way.</em></strong><span>Date and dry fruit boxes for clients, teams, weddings and festivals.</span><span class="more">Plan a gift${icon('arrow')}</span></span>
+    </a>
+    <a class="tile" href="${root}trade.html">
+      ${scene(root, 'range', 'Zunera date boxes, an open tray of dates and two pouches on a stone counter', 1600, 1073, '', 800)}
+      <span class="tile-copy"><strong class="h2">BUYING IN <em>bulk?</em></strong><span>Cartons and retail packs for shops, kitchens and distributors.</span><span class="more">See trade supply${icon('arrow')}</span></span>
     </a>
   </div>
-  <div class="wrap"><div class="btn-row center-row reveal"><a class="btn btn-primary btn-lg" href="${root}shop.html">See the full range ${go}</a></div></div>
 </section>
 
-<section class="sec bg-peach moments scallop">
-  <div class="wrap">
-    <header class="sec-head center">
-      <p class="eyebrow reveal">Find your pick</p>
-      <h2 class="h1 reveal">${hl('A HANDFUL FOR EVERY *moment.*')}</h2>
-    </header>
-    <div class="mtiles reveal" role="tablist" aria-label="Moments">
-      ${site.moments.map((m, i) => `<button role="tab" type="button" class="mtile" id="tab-${m.id}" aria-controls="panel-${m.id}" aria-selected="${i === 0}" data-moment="${m.id}" style="--c:${momentColor[m.id]};--on:${momentOn[m.id]}">${icon2(m.icon)}<span>${esc(m.label)}</span></button>`).join('')}
+<section class="sec deep">
+  <div class="wrap story-band">
+    <h2 class="h1">${hl('WE BUILD PRODUCTS, NOT JUST *supply* THEM.')}</h2>
+    <div>
+      <p class="lead">Good dates are decided long before they are packed: which orchard, which harvest, which grade. So that is where we start.</p>
+      ${more(root + 'about.html', 'Read our story')}
     </div>
-    ${site.moments.map((m, i) => `
-    <div class="moment-panel" role="tabpanel" id="panel-${m.id}" aria-labelledby="tab-${m.id}"${i ? ' hidden' : ''}>
-      <p class="moment-line">“${esc(m.line)}”</p>
-      <div class="picks">
-        ${m.products.map(bySlug).filter(Boolean).map((p) => `
-        <a class="pick" href="${root}products/${p.slug}.html" style="${tone(p)}">
-          <span class="pick-art">${fruit(p.slug)}</span>
-          <span class="pick-text"><strong>${esc(p.name)}</strong><small>${esc(p.short)}</small></span>
-          ${go}
-        </a>`).join('')}
-      </div>
-    </div>`).join('')}
+    ${processStrip(site.steps)}
   </div>
 </section>
 
-<section class="sec bg-cream scallop">
+<section class="sec insta">
   <div class="wrap">
-    <header class="sec-head">
-      <div><p class="eyebrow reveal">Recipes</p><h2 class="h1 reveal">${hl('FROM THE *kitchen.*')}</h2></div>
-      <a class="btn btn-cream reveal" href="${root}recipes.html">All recipes ${go}</a>
-    </header>
-    <div class="grid three rc-grid">${(recipes || []).slice(0, 3).map((r) => recipeCard(r, root)).join('')}</div>
-  </div>
-</section>
-
-<section class="sec bg-sand packs">
-  <div class="wrap packs-grid">
-    <div class="packs-copy">
-      <p class="eyebrow reveal">The packs</p>
-      <h2 class="h1 reveal">${hl('BIG BOXES, SMALL *pouches.*')}</h2>
-      <p class="lead reveal">Gift boxes in gold and green for the days that matter, and pouches for every other day. Every pack is designed in-house and filled by hand.</p>
-      <a class="btn btn-primary reveal" href="${esc(site.amazonStore)}" target="_blank" rel="noopener">Shop on Amazon ${ext}</a>
-    </div>
-    <figure class="hotshot reveal">
-      <img src="${root}assets/img/range.jpg" alt="Zunera date gift boxes in gold and green, two pouches and an open tray of dates on a marble counter" width="1600" height="1073" loading="lazy">
-      ${hotspots.map((h) => `<span class="hot${h[0] > 70 ? ' hot-r' : ''}" style="left:${h[0]}%;top:${h[1]}%"><i></i><b>${esc(h[2])}</b></span>`).join('')}
-    </figure>
-  </div>
-</section>
-
-<section class="sec bg-terra band scallop">
-  <div class="wrap band-row">
-    <div class="band-copy">
-      <p class="eyebrow">Corporate gifting</p>
-      <h2 class="h1">${hl('GIFTS, BUILT FROM *scratch.*')}</h2>
-      ${flourish('flourish-left')}
-      <p class="lead">Custom boxes, your logo, your choice of dates and dry fruits, and a personal note. Delivered across India.</p>
-      <div class="btn-row">
-        <a class="btn btn-saffron btn-lg" href="${root}gifting.html">Explore gifting ${go}</a>
-        <a class="btn btn-outline-light btn-lg" href="${root}enquiry.html?type=gifting">Send a gifting enquiry</a>
-      </div>
-    </div>
-    <div class="band-art">${icon2('gifting', 'band-box')}${icon2('tag', 'band-truck')}${burst('Fully', 'custom', 'burst-saffron')}</div>
-  </div>
-</section>
-
-${journey(site, "Quality isn't just about what's inside the pack. It is every step between the orchard and your shelf, and we handle each one ourselves.")}
-
-${tradeBand(root)}
-
-<section class="sec bg-olive insta">
-  <div class="wrap">
-    <header class="insta-head">
-      <div>
-        <p class="eyebrow reveal">Follow along</p>
-        <h2 class="h1 reveal">${hl('MEET THE *brand.*')}</h2>
-        ${flourish('flourish-left')}
-      </div>
-      <a class="ig-profile reveal" href="${esc(site.social.instagram)}" target="_blank" rel="noopener">
-        <span class="ig-avatar"><img src="${root}assets/brand/apple-touch-icon.png" alt="" width="180" height="180"></span>
-        <span class="ig-who"><strong>${esc(site.social.instagramHandle.replace('@', ''))}</strong><small>Dates &amp; dry fruits, sourced with care</small></span>
-        <span class="ig-follow">Follow</span>
-      </a>
-    </header>
-  </div>
-  <div class="insta-row">
-    ${(site.instagramPosts && site.instagramPosts.length
-      ? site.instagramPosts
-      : [1, 2, 3, 4, 5].map((n) => ({ src: `assets/social/post-${n}.jpg`, link: site.social.instagram, alt: `Zunera Instagram post ${n} of 5` }))
-    ).map((p) => `<a class="post reveal" href="${esc(p.link)}" target="_blank" rel="noopener">${p.videoSrc
-      ? `<video src="${root}${esc(p.videoSrc)}" poster="${root}${esc(p.src)}" muted loop playsinline preload="none" width="808" height="1080" aria-label="${esc(p.alt)}" data-autoplay></video>`
-      : `<img src="${root}${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="808" height="1080">`}<span class="post-cta">${icon('instagram', 'post-ig')}<span>View on Instagram</span></span></a>`).join('')}
+    ${head('SEEN ON *instagram.*', '', `<a class="follow" href="${esc(site.social.instagram)}" target="_blank" rel="noopener"><strong>Follow us at</strong>${icon('instagram')}<span>eatzunera</span></a>`)}
+    <ul class="insta-row">
+      ${posts.map((p) => `<li><a href="${esc(p.link)}" target="_blank" rel="noopener">${p.videoSrc
+        ? `<video src="${root}${esc(p.videoSrc)}" poster="${root}${esc(p.src)}" muted loop playsinline preload="none" width="808" height="1080" aria-label="${esc(p.alt)}" data-autoplay></video>`
+        : `<img src="${root}${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="808" height="1080">`}</a></li>`).join('')}
+    </ul>
   </div>
 </section>`;
 }
 
-/* ---------- shop ---------- */
+/* ---------- range ---------- */
 
 function shop({ site, products, root }) {
-  const filters = `
-    <div class="filters reveal" role="group" aria-label="Filter products">
-      <button type="button" class="chip-btn" aria-pressed="true" data-filter="all">All</button>
-      ${site.categories.map((c) => `<button type="button" class="chip-btn" aria-pressed="false" data-filter="${c.id}">${esc(c.label)}</button>`).join('')}
-    </div>`;
+  const lead = {
+    dates: 'Not sure where to begin? Medjool if you like them soft and sweet, Mabroom if you like a chew.',
+    nuts: 'For the kitchen, the snack bowl and the box you take to someone’s house.',
+    'dried-fruit': 'Raisins with and without seeds, soft anjeer and tangy apricots.'
+  };
   return `
-${pageHero({ eyebrow: 'The range', title: 'CHOSEN AT ORIGIN, PACKED FOR *you.*', lead: 'Dates from across the Gulf, Iran and Tunisia, and dry fruits for every day, each sorted and checked by hand. Pick one to see tasting notes and pack sizes, then buy it on Amazon.', extra: filters, art: pile(['almonds', 'figs', 'apricots']) })}
-<section class="sec bg-cream tight scallop">
+${open(root, 'THE WHOLE *range.*', 'Dates, nuts and dried fruit. Tap one to see how it tastes, how to eat it and how to order it.', `
+    <nav class="jump" aria-label="Jump to">${site.categories.map((c) => `<a class="chip" href="#${c.id}">${esc(c.label)} <small>${products.filter((p) => p.category === c.id).length}</small></a>`).join('')}</nav>`)}
+${site.categories.map((c) => `
+<section class="sec tight" id="${c.id}">
   <div class="wrap">
-    <div class="grid" data-shop-grid>
-      ${products.map((p) => card(p, root, products)).join('')}
-    </div>
-    <p class="fineprint center">Zunera is sold online through Amazon. Prices, delivery and checkout are shown on each Amazon listing.</p>
+    ${head('*' + c.label + '*', lead[c.id])}
+    <ul class="grid grid-4">${products.filter((p) => p.category === c.id).map((p) => card(p, root)).join('')}</ul>
+  </div>
+</section>`).join('')}
+<section class="sec sand center">
+  <div class="wrap narrow">
+    <h2 class="h1">${hl('CAN’T *decide?*')}</h2>
+    <p class="lead">Tell us who it’s for and what they like. We’ll suggest something.</p>
+    <div class="btns">${waButton(site, 'Ask on WhatsApp', "Hi Zunera, can you help me choose?", 'btn-solid')}<a class="btn btn-line" href="${root}index.html#finder">Use the date finder</a></div>
   </div>
 </section>`;
 }
 
 /* ---------- product ---------- */
 
+const scale = (label, opts, on) => `
+<div class="scale"><dt>${label}</dt><dd>${Object.keys(opts).map((k) => `<span${on.includes(k) ? ' class="on"' : ''}>${on.includes(k) ? '' : '<span class="sr">not </span>'}${esc(opts[k])}</span>`).join('')}</dd></div>`;
+
+function similar(p, products) {
+  if (p.category !== 'dates') return products.filter((x) => x.category === p.category && x !== p).concat(products.filter((x) => x.category !== 'dates' && x.category !== p.category)).slice(0, 4);
+  return products.filter((x) => x.category === 'dates' && x !== p)
+    .map((x, i) => ({ x, s: (x.bite.some((b) => p.bite.includes(b)) ? 2 : 0) + (x.sweet === p.sweet ? 2 : 0) - i / 100 }))
+    .sort((a, b) => b.s - a.s).slice(0, 4).map((o) => o.x);
+}
+
 function product({ site, products, recipes = [], root, p }) {
-  const i = products.indexOf(p);
-  const cookWith = recipes.filter((r) => r.products.includes(p.slug));
-  const more = [1, 2, 3].map((n) => products[(i + n) % products.length]);
-  const noteTones = ['#E2A93B', '#AEBB6E', '#F0C9A8'];
-  const facts = `<dl class="facts reveal">
-          <div><dt>Storage</dt><dd>${esc(p.storage)}</dd></div>
-        </dl>`;
-  const photo = p.image
-    ? `<figure class="taped"><img src="${root}${p.image}" alt="${esc(p.imageAlt)}" width="900" height="800" loading="lazy"></figure>`
-    : `<div class="taped">${slot(p.name + ' pack shot', p.photoBrief)}</div>`;
+  const isDate = p.category === 'dates';
+  const order = (size) => `Hi Zunera, I'd like to order ${p.name}${size ? ' (' + size + ')' : ''}.`;
+  const made = recipes.filter((r) => r.products.includes(p.slug)).slice(0, 4);
+  const cat = (site.categories.find((c) => c.id === p.category) || {}).label;
   return `
-<section class="sec pdp" style="${tone(p)}">
-  <span class="pdp-word" aria-hidden="true">${esc(p.name.split(' ')[0])}</span>
+<div class="wrap crumbs-row"><nav class="crumbs" aria-label="Breadcrumb"><a href="${root}shop.html">Our range</a>${icon('chevron')}<a href="${root}shop.html#${p.category}">${esc(cat)}</a>${icon('chevron')}<span aria-current="page">${esc(nick(p))}</span></nav></div>
+<section class="pdp">
   <div class="wrap pdp-grid">
-    <div class="pdp-copy">
-      <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="${root}shop.html">Shop</a>${icon('chevron', 'crumb-chev')}<span>${esc(p.name)}</span></nav>
-      <p class="pc-origin reveal">Sourced from ${esc(p.origin)}</p>
-      <h1 class="mega reveal">${hl(p.title)}</h1>
-      <p class="pdp-short reveal">${esc(p.short)}</p>
-      <p class="lead reveal">${esc(p.description)}</p>
-      <div class="sizes reveal"><span class="eyebrow">Pack sizes</span>${p.sizes.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
-      <div class="btn-row reveal">
-        <a class="btn btn-cream btn-lg" href="${esc(p.amazon)}" target="_blank" rel="noopener">Buy on Amazon ${ext}</a>
-        <a class="btn btn-on btn-lg" href="${root}enquiry.html?type=trade&amp;product=${p.slug}">Bulk enquiry</a>
-      </div>
-      <p class="fineprint reveal">Price, delivery and checkout are on Amazon.</p>
-    </div>
-    <div class="pdp-art reveal">
-      ${sparkle('sp sp-a')}${sparkle('sp sp-b')}
-      ${p.image
-        ? `<figure class="pdp-photo"><img src="${root}${p.image}" alt="${esc(p.imageAlt)}" width="900" height="800"></figure>${fruit(p.slug, 'sticker')}`
-        : fruit(p.slug, 'float')}
-      ${stamp('st-pdp', esc(`SOURCED FROM ${p.origin.toUpperCase()} ◆ PACKED WITH CARE ◆ `), root, 'pdp-stamp')}
-      ${p.badge ? burst(esc(p.badge.split(' ')[0]), esc(p.badge.split(' ').slice(1).join(' ')), 'burst-cream pdp-burst') : ''}
+    <div class="pdp-photo">${productPic(p, root, { wide: true })}</div>
+    <div class="pdp-info">
+      <h1 class="display">${hl(p.title)}</h1>
+      ${p.origin || p.aka ? `<p class="pdp-from">${[p.origin ? 'From ' + p.origin : '', p.aka ? 'Also called ' + p.aka : ''].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
+      <p class="lead">${esc(p.description)}</p>
+      ${isDate ? `<dl class="scales">${scale('Bite', BITE, p.bite)}${scale('Sweetness', SWEET, [p.sweet])}</dl>` : ''}
+      <form class="order" data-order data-wa="${esc(site.contact.whatsapp)}" data-name="${esc(p.name)}">
+        ${p.sizes.length ? `<fieldset><legend>Pack</legend><div class="chips">${p.sizes.map((s, i) => `<label class="chip"><input type="radio" name="size" value="${esc(s)}"${i ? '' : ' checked'}><span>${esc(s)}</span></label>`).join('')}<label class="chip"><input type="radio" name="size" value="bulk"><span>Bulk carton</span></label></div></fieldset>` : ''}
+        <div class="btns" data-order-main>
+          <a class="btn btn-solid btn-lg" href="${wa(site, order(p.sizes[0]))}" target="_blank" rel="noopener" data-order-link>${icon('chat')}Order on WhatsApp</a>
+          <a class="btn btn-line btn-lg" href="${root}enquiry.html?type=trade&amp;product=${p.slug}">Bulk enquiry</a>
+        </div>
+        <p class="small">Your message opens in WhatsApp, ready to send. We reply with the price and delivery.</p>
+      </form>
+      <dl class="facts">
+        ${Object.keys(p.notes).map((k) => `<div><dt>${esc(k)}</dt><dd>${esc(p.notes[k])}</dd></div>`).join('')}
+        <div><dt>Keeping</dt><dd>${esc(p.storage)}${isDate ? ' Check and rinse dates before you eat them.' : ''}</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="sec bg-cream notes-sec scallop">
-  <div class="wrap">
-    <div class="notes">
-      ${Object.keys(p.notes).map((k, n) => `<div class="note reveal" style="--c:${noteTones[n % 3]}"><p class="note-label">${esc(k)}</p><p>${esc(p.notes[k])}</p></div>`).join('')}
-    </div>
-    ${p.image ? `<div class="enjoy-grid solo">
-      <div>
-        ${ruled('HOW TO *enjoy*', 'h2', 'reveal')}
-        <ol class="enjoy-list">
-          ${p.enjoy.map((e, n) => `<li class="reveal"><em>${no(n + 1)}</em><span>${esc(e)}</span></li>`).join('')}
-        </ol>
-      </div>
-      ${facts}
-    </div>` : `<div class="enjoy-grid">
-      <div>
-        ${ruled('HOW TO *enjoy*', 'h2', 'reveal')}
-        <ol class="enjoy-list">
-          ${p.enjoy.map((e, n) => `<li class="reveal"><em>${no(n + 1)}</em><span>${esc(e)}</span></li>`).join('')}
-        </ol>
-        ${facts}
-      </div>
-      <div class="reveal"><div class="taped">${slot(p.name + ' photo', p.photoBrief)}</div></div>
-    </div>`}
+<section class="sec sand">
+  <div class="wrap eat">
+    <h2 class="h1">${hl('HOW WE’D *eat* THEM.')}</h2>
+    <ol class="eat-list">${p.enjoy.map((e) => `<li>${esc(e)}</li>`).join('')}</ol>
   </div>
 </section>
-${cookWith.length ? `
-<section class="sec bg-peach scallop">
+
+${made.length ? `
+<section class="sec">
   <div class="wrap">
-    <header class="sec-head">
-      <div><p class="eyebrow reveal">Recipes</p><h2 class="h1 reveal">${hl('COOK WITH *it.*')}</h2></div>
-      <a class="btn btn-cream reveal" href="${root}recipes.html">All recipes ${go}</a>
-    </header>
-    <div class="grid three rc-grid">${cookWith.map((r) => recipeCard(r, root)).join('')}</div>
+    ${head('GOOD *in* THESE.', '', more(root + 'recipes.html', 'All recipes'))}
+    <ul class="grid grid-4">${made.map((r) => recipeCard(r, root)).join('')}</ul>
   </div>
 </section>` : ''}
 
-<section class="sec bg-sand tight more scallop">
+<section class="sec${made.length ? ' top-line' : ''}">
   <div class="wrap">
-    <header class="sec-head">
-      <h2 class="h1 reveal">${hl('ALSO FROM THE *range.*')}</h2>
-      <a class="btn btn-cream reveal" href="${root}shop.html">See all ${go}</a>
-    </header>
-    <div class="grid three">${more.map((m) => card(m, root, products)).join('')}</div>
+    ${head(isDate ? 'IF YOU LIKE *these.*' : 'GOES *well* WITH.', '', more(root + 'shop.html', 'The whole range'))}
+    <ul class="grid grid-4">${similar(p, products).map((x) => card(x, root)).join('')}</ul>
   </div>
 </section>
-<div class="buybar" data-buybar>
-  <span><strong>${esc(p.name)}</strong><small>${esc(p.sizes[0])}${p.sizes.length > 1 ? ' and more' : ''}</small></span>
-  <a class="btn btn-saffron btn-sm" href="${esc(p.amazon)}" target="_blank" rel="noopener">Buy on Amazon ${ext}</a>
-</div>`;
+<div class="order-bar" data-order-bar aria-hidden="true"><strong>${esc(nick(p))}</strong><a class="btn btn-solid btn-sm" tabindex="-1" href="${wa(site, order(p.sizes[0]))}" target="_blank" rel="noopener" data-order-link>${icon('chat')}Order</a></div>`;
 }
 
-/* ---------- about ---------- */
+/* ---------- our story ---------- */
 
-function about({ site, root }) {
-  const values = [
-    ['Rooted in sourcing.', 'We choose origins first and products second. Ajwa dates from Saudi Arabia are where we began.', '#E2A93B', 'source'],
-    ['Driven by quality.', 'Every lot is sorted and checked by hand before it is packed. If we would not serve it, we do not ship it.', '#AEBB6E', 'quality'],
-    ['Built for India.', 'Formats, sizes and packaging made for Indian homes, festivals and businesses.', '#F0C9A8', 'pack']
-  ];
+function about({ site, products, root }) {
+  const order = ['Saudi Arabia', 'Iran', 'UAE', 'Oman', 'Tunisia', 'Afghanistan', 'California, USA', 'India', 'Chile & Kashmir'];
+  const from = order.map((o) => [o, products.filter((p) => p.origin === o)]).filter((x) => x[1].length);
   return `
-${pageHero({ bg: 'bg-olive', eyebrow: 'Our story', title: 'WE BUILD PRODUCTS, NOT JUST *supply* THEM.', lead: 'From trusted origins to the Indian market, we carefully import, sort, pack and supply quality dry fruits and dates.', art: pile(['ajwa-dates', 'pistachios', 'raisins']) })}
-
-<section class="sec bg-sand scallop">
-  <div class="wrap story">
-    <div class="story-photos reveal">
-      <figure class="polaroid pol-a"><img src="${root}assets/img/flatlay.jpg" alt="Bowls of almonds, pistachios, raisins, figs and dates beside a gold Zunera dates box" loading="lazy" width="1600" height="1073"><figcaption>Sorted lot by lot</figcaption></figure>
-      <figure class="polaroid pol-b"><img src="${root}assets/img/gift-boxes.jpg" alt="Gold and green Zunera date gift boxes on travertine" loading="lazy" width="1400" height="939"><figcaption>Packed in-house</figcaption></figure>
-    </div>
-    <div class="story-copy">
-      <p class="eyebrow reveal">Why we exist</p>
-      <h2 class="h1 reveal">${hl('WE BRING THE SOURCE *closer.*')}</h2>
-      <p class="reveal">Good dates and dry fruits are decided long before they are packed. They are decided at the source: which orchard, which harvest, which grade.</p>
-      <p class="reveal">So that is where we start. We select at origin, import directly, and every lot is sorted, graded and packed before it reaches you.</p>
-      <p class="reveal">The packaging is designed in-house too, because quality isn't just about what's inside the pack.</p>
+${open(root, 'WE BRING THE SOURCE *closer.*', 'Zunera began with Ajwa dates from Saudi Arabia. Today we import, pack and supply dates and dry fruits from nine parts of the world.')}
+<section class="sec">
+  <div class="wrap duo duo-flip">
+    <div class="duo-photo">${scene(root, 'flatlay', 'Bowls of almonds, pistachios, mixed nuts, raisins, figs and dates beside a gold Zunera date box', 1400, 939)}</div>
+    <div class="duo-copy prose">
+      <h2 class="h2">${hl('IT IS DECIDED AT THE *source.*')}</h2>
+      <p>Good dates and dry fruits are decided long before they are packed: which orchard, which harvest, which grade. So that is where we start.</p>
+      <p>We choose the origin first and the product second, bring it into India, then sort, grade and pack it for homes, festivals and businesses here.</p>
+      <p>The packs are ours too, because quality isn’t just about what’s inside.</p>
     </div>
   </div>
 </section>
 
-<section class="sec bg-cream scallop">
+<section class="sec sand">
   <div class="wrap">
-    <header class="sec-head"><div><p class="eyebrow reveal">What we stand on</p><h2 class="h1 reveal">${hl('THREE *promises.*')}</h2></div></header>
-    <div class="vcards">
-      ${values.map((v, i) => `<div class="vcard reveal" style="--c:${v[2]}"><span class="vcard-top"><em>${no(i + 1)}</em>${icon2(v[3])}</span><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></div>`).join('')}
-    </div>
+    ${head('WHERE IT ALL *comes* FROM.')}
+    <dl class="origins">${from.map(([o, list]) => `<div><dt>${esc(o)}</dt><dd>${list.map((p) => `<a href="${root}products/${p.slug}.html">${esc(nick(p))}</a>`).join('')}</dd></div>`).join('')}</dl>
   </div>
 </section>
 
+<section class="sec">
+  <div class="wrap">
+    ${head('HOW IT COMES *together.*')}
+    <ol class="steps steps-5">${site.steps.map((s) => `<li><strong>${esc(s.title)}</strong><span>${esc(s.body)}</span></li>`).join('')}</ol>
+    ${site.hasFloorPhoto ? `<img class="floor" src="${root}assets/img/packing-floor.jpg" alt="A Zunera sorting and packing floor" loading="lazy">` : ''}
+  </div>
+</section>
 
-<section class="sec bg-cocoa coords scallop">
-  <div class="wrap coords-grid">
-    <div>
-      <p class="eyebrow reveal">How it is packed</p>
-      <p class="coords-num reveal">Sorted. Graded. Sealed.</p>
-      <p class="lead reveal">Zunera is packed at units across India, and every pack is sorted, graded and sealed to the same standard.</p>
-      <a class="btn btn-saffron reveal" href="${root}contact.html">Get in touch ${go}</a>
-    </div>
-    <div class="reveal">${site.hasFloorPhoto
-      ? `<figure class="taped taped-wide"><img src="${root}assets/img/packing-floor.jpg" alt="A Zunera sorting and packing floor" loading="lazy"></figure>`
-      : `<div class="taped">${slot('The packing floor', 'A real photograph of a Zunera sorting and packing floor: the team hand-sorting dates, Zunera cartons stacked behind. Warm daylight. Landscape 3:2. Use a real photo here, not a generated one.', 'slot-wide')}</div>`}</div>
+<section class="sec deep center">
+  <div class="wrap narrow">
+    <h2 class="h1">${hl('ROOTED IN SOURCING. DRIVEN BY *quality.*')}</h2>
+    <p class="lead">Zunera is imported and distributed by Foodsy Exports, Jagadhri, Haryana.</p>
+    <div class="btns"><a class="btn btn-cream" href="${root}shop.html">See the range</a><a class="btn btn-line-light" href="${root}contact.html">Talk to us</a></div>
   </div>
 </section>`;
 }
@@ -402,278 +318,182 @@ ${pageHero({ bg: 'bg-olive', eyebrow: 'Our story', title: 'WE BUILD PRODUCTS, NO
 /* ---------- trade ---------- */
 
 function trade({ site, products, root }) {
-  const supply = [
-    ['Bulk packs', 'Printed cartons for wholesale and kitchens. Clearly labelled, built to stack and travel.', '#E2A93B', 'pack'],
-    ['Retail-ready packs', 'Pouches and boxes designed in-house, ready for your shelf or counter.', '#AEBB6E', 'quality'],
-    ['Gifting programmes', 'Gift boxes for festivals, weddings and corporate orders.', '#F0C9A8', 'gifting']
+  const formats = [
+    ['Bulk cartons', 'For wholesale, kitchens and sweet makers. Clearly labelled, and built to stack and travel.'],
+    ['Retail packs', 'Zunera pouches and boxes, ready for your shelf or counter.'],
+    ['Your own label', 'Packed under your brand through our parent company, Foodsy Exports.']
   ];
-  const who = ['Retailers', 'Wholesalers & distributors', 'Hotels, restaurants & caterers', 'Sweet makers & bakeries', 'Corporate gifting teams'];
+  const steps = [
+    ['Enquiry', 'Tell us the product, grade, quantity and pack you need.'],
+    ['Sample and quotation', 'We send a sample along with the price, so you can check before you commit.'],
+    ['Packing', 'Your order is packed in the format you agreed.'],
+    ['Dispatch', 'It leaves for your shop, kitchen or warehouse.']
+  ];
+  const text = "Hi Zunera, I'd like to ask about bulk supply.";
   return `
-<section class="sec bg-sand phero trade-hero">
-  <div class="wrap trade-hero-grid">
-    <div>
-      <p class="eyebrow reveal">Trade &amp; bulk</p>
-      <h1 class="mega reveal">${hl('BULK PACK FOR *trade.*')}</h1>
-      <p class="lead reveal">We import, sort and pack dates and dry fruits for partners who need consistent grades and dependable supply.</p>
-      <div class="btn-row reveal">
-        <a class="btn btn-primary btn-lg" href="${root}enquiry.html?type=trade">Send a trade enquiry ${go}</a>
-        <a class="btn btn-cream btn-lg" href="https://wa.me/${esc(site.contact.whatsapp)}" target="_blank" rel="noopener">WhatsApp us</a>
-      </div>
-    </div>
-    <div class="carton-stack reveal">
-      <img class="carton-a" src="${root}assets/carton/carton-front.jpg" alt="Front panel of the Zunera bulk carton" width="1492" height="1011">
-      <img class="carton-b" src="${root}assets/carton/carton-side-contact.jpg" alt="Side panel of the Zunera bulk carton with FSSAI, GST and contact details" width="507" height="692" loading="lazy">
-      ${burst('Bulk', 'pack', 'burst-terra carton-burst')}
+${open(root, 'DRY FRUITS & DATES IN *bulk.*', 'For retailers, wholesalers, hotels, caterers, bakeries and sweet makers who need the same grade every time.', `
+    <div class="btns"><a class="btn btn-solid" href="${root}enquiry.html?type=trade">Send a trade enquiry</a>${waButton(site, 'WhatsApp us', text, 'btn-line')}</div>`)}
+<section class="sec">
+  <div class="wrap duo">
+    <figure class="duo-photo carton"><img src="${root}assets/carton/carton-front.jpg" alt="Front of the Zunera bulk carton: sand board with painted dates, figs, almonds and cashews" width="1492" height="1011" loading="lazy"></figure>
+    <div class="duo-copy">
+      <h2 class="h1">${hl('THREE WAYS TO *buy.*')}</h2>
+      <dl class="grades">${formats.map((f) => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
     </div>
   </div>
 </section>
 
-<section class="sec bg-cream scallop">
+<section class="sec sand">
   <div class="wrap">
-    <header class="sec-head">
-      <div><p class="eyebrow reveal">What we supply</p><h2 class="h1 reveal">${hl('THREE FORMATS, ONE *source.*')}</h2></div>
-      <p class="lead reveal">Tell us what you sell and how you sell it. We will suggest the format that suits the product and the purpose.</p>
-    </header>
-    <div class="vcards">
-      ${supply.map((s, i) => `<div class="vcard reveal" style="--c:${s[2]}"><span class="vcard-top"><em>${no(i + 1)}</em>${icon2(s[3])}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}
-    </div>
+    ${head('HOW AN ORDER *runs.*')}
+    <ol class="steps">${steps.map((s) => `<li><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></li>`).join('')}</ol>
   </div>
 </section>
 
-<section class="sec bg-olive tight whoband scallop">
-  <div class="wrap whoband-grid">
-    <div class="reveal">
-      <p class="eyebrow">Who we work with</p>
-      <ul class="who-list">${who.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
-    </div>
-    <div class="reveal">
-      <p class="eyebrow">One team, origin to dispatch</p>
-      ${processStrip(site.steps, 'strip-lg')}
-      <p class="lead">Each step is handled in-house, so the grade you approve is the grade you receive. <a class="inline-link" href="${root}index.html#journey">See how it comes together</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="sec bg-sand scallop">
+<section class="sec">
   <div class="wrap">
-    <header class="sec-head"><div><p class="eyebrow reveal">Available for trade</p><h2 class="h1 reveal">${hl('THE *range.*')}</h2></div></header>
-    <div class="table-card reveal">
-      <table class="trade-table">
-        <thead><tr><th>Product</th><th>Origin</th><th>Retail packs</th><th>Bulk</th><th><span class="sr">Enquire</span></th></tr></thead>
-        <tbody>
-          ${products.map((p) => `<tr>
-            <td><a class="tt-name" href="${root}products/${p.slug}.html"><span class="tt-dot" style="${tone(p)}">${fruit(p.slug)}</span>${esc(p.name)}</a></td>
-            <td data-label="Origin">${esc(p.origin)}</td>
-            <td data-label="Retail packs">${p.sizes.map(esc).join(', ')}</td>
-            <td data-label="Bulk">Carton, on enquiry</td>
-            <td><a class="text-link" href="${root}enquiry.html?type=trade&amp;product=${p.slug}">Enquire ${go}</a></td>
-          </tr>`).join('')}
-        </tbody>
-      </table>
-    </div>
-    <div class="btn-row center-row reveal">
-      <a class="btn btn-primary btn-lg" href="${root}enquiry.html?type=trade">Send a trade enquiry ${go}</a>
-    </div>
+    ${head('WHAT WE *supply.*', 'All of it is available in bulk. Tap Enquire and the form opens with the product already chosen.')}
+    <table class="supply">
+      <thead><tr><th scope="col">Product</th><th scope="col">Origin</th><th scope="col"><span class="sr">Enquire</span></th></tr></thead>
+      ${site.categories.map((c) => `<tbody><tr class="supply-cat"><th colspan="3" scope="colgroup">${esc(c.label)}</th></tr>
+      ${products.filter((p) => p.category === c.id).map((p) => `<tr><th scope="row"><a href="${root}products/${p.slug}.html">${esc(p.name)}</a></th><td>${esc(p.origin || 'Ask us')}</td><td><a class="more" href="${root}enquiry.html?type=trade&amp;product=${p.slug}" aria-label="Enquire about ${esc(p.name)}">Enquire${icon('arrow')}</a></td></tr>`).join('')}</tbody>`).join('')}
+    </table>
   </div>
 </section>`;
 }
 
-/* ---------- corporate gifting ---------- */
+/* ---------- gifting ---------- */
 
 function gifting({ site, products, root }) {
-  const bySlug = (s) => products.find((p) => p.slug === s);
-  const wa = `https://wa.me/${esc(site.contact.whatsapp)}?text=${encodeURIComponent("Hi Zunera, I'd like to talk about corporate gifting.")}`;
+  const text = "Hi Zunera, I'd like to talk about gifting.";
   const custom = [
-    ['Boxes from scratch', 'Want something new? We design and make a box just for you: size, colour, finish and inserts.', '#E2A93B', 'pack'],
-    ['Our gift boxes', 'Or start with the gold and green Zunera gift boxes, ready to fill and send.', '#AEBB6E', 'gifting'],
-    ['Your logo', 'Your company logo on the box, the sleeve or the seal.', '#F0C9A8', 'tag'],
-    ['The mix', 'Choose what goes inside from our dates and dry fruits, in any combination.', '#E7C9A0', 'kitchen'],
-    ['A personal note', 'A message card in every box, written your way.', '#E3A68C', 'note'],
-    ['Pan-India delivery', 'Delivered to one office, or to many addresses across India.', '#B9C48A', 'supply']
+    ['The box', 'Start with our gold or green box, or have one made for you: size, colour, finish and inserts.'],
+    ['What goes in', 'Any mix from our dates, nuts and dried fruit.'],
+    ['Your name on it', 'Your logo on the box, the sleeve or the seal.'],
+    ['A note', 'A card in every box, in your words.']
   ];
-  const occasions = ['Diwali', 'Eid', 'Raksha Bandhan', 'New Year', 'Weddings', 'Client thank-yous', 'Team milestones', 'Events & conferences'];
   const steps = [
-    ['Share the brief', 'The occasion, how many gifts, your budget and the date you need them by.', 'note'],
-    ['Pick the details', 'We come back with box, mix and design options for you to choose from.', 'quality'],
-    ['We make and pack', 'Boxes are made, branded, filled and sealed.', 'pack'],
-    ['We deliver', 'To one address or many, anywhere in India.', 'supply']
+    ['Share the brief', 'The occasion, how many gifts, your budget and the date you need them by.'],
+    ['Pick the details', 'We come back with box, mix and design options.'],
+    ['We make and pack', 'Boxes are made, branded, filled and sealed.'],
+    ['We deliver', 'To one address or to many, across India.']
   ];
-  const fill = ['ajwa-dates', 'medjool-dates', 'sukkari-rutab-dates', 'almonds', 'cashews', 'pistachios', 'walnut-kernels', 'figs', 'apricots'].map(bySlug).filter(Boolean);
+  const fill = ['ajwa-dates', 'medjool-dates', 'figs', 'almonds', 'cashews', 'pistachios', 'apricots', 'walnut-kernels'].map((s) => products.find((p) => p.slug === s)).filter(Boolean);
   return `
-${pageHero({ bg: 'bg-plum', eyebrow: 'Corporate gifting', title: 'GIFTS, BUILT FROM *scratch.*', lead: 'Date and dry fruit gift boxes for festivals, clients and teams. Start with one of our boxes, or have us make yours from the ground up: the box, the mix, the logo and the note.',
-    extra: `<div class="btn-row reveal"><a class="btn btn-saffron btn-lg" href="${root}enquiry.html?type=gifting">Plan your gifts ${go}</a><a class="btn btn-outline-light btn-lg" href="${wa}" target="_blank" rel="noopener">WhatsApp us</a></div>`,
-    art: `<figure class="taped gift-photo"><img src="${root}assets/img/gift-boxes.jpg" alt="Gold and green Zunera date gift boxes on travertine" width="1400" height="939"></figure>${burst('Fully', 'custom', 'burst-saffron gift-burst')}${sparkle('sp sp-a')}${sparkle('sp sp-b')}` })}
-
-<section class="sec bg-cream scallop">
-  <div class="wrap">
-    <header class="sec-head">
-      <div><p class="eyebrow reveal">Make it yours</p><h2 class="h1 reveal">${hl('EVERYTHING CAN BE *customised.*')}</h2></div>
-      <p class="lead reveal">Change one detail or all of them. Tell us what you have in mind and we will build the gift around it.</p>
-    </header>
-    <div class="vcards">
-      ${custom.map((s, i) => `<div class="vcard reveal" style="--c:${s[2]}"><span class="vcard-top"><em>${no(i + 1)}</em>${icon2(s[3])}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}
+<section class="hero hero-gift">
+  <div class="hero-copy">
+    <img class="hero-art" src="${root}assets/brand/almonds-cashews.webp" alt="" aria-hidden="true" width="700" height="822">
+    <div class="hero-text">
+      <h1 class="display">GIFTS WORTH <em>opening.</em></h1>
+      <p class="lead">Date and dry fruit boxes for clients, teams, weddings and festivals. Use ours, or have one built around you.</p>
+      <div class="btns"><a class="btn btn-solid" href="${root}enquiry.html?type=gifting">Plan your gifts</a>${waButton(site, 'WhatsApp us', text, 'btn-line')}</div>
     </div>
   </div>
+  <div class="hero-photo">${scene(root, 'hamper', 'A Zunera gift hamper with a gold date box, jars of nuts, raisins, figs and a notebook', 1000, 1333, '', 640, '(max-width: 859px) 100vw, 52vw', true)}</div>
 </section>
 
-<section class="sec bg-olive tight whoband scallop">
+<section class="sec">
   <div class="wrap">
-    <p class="eyebrow reveal">Made for</p>
-    <ul class="who-list reveal">${occasions.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
+    ${head('MAKE IT *yours.*', 'Change one detail or all of them.')}
+    <dl class="quad">${custom.map((s) => `<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl>
   </div>
 </section>
 
-<section class="sec bg-sand scallop">
-  <div class="wrap">
-    <header class="sec-head"><div><p class="eyebrow reveal">How it works</p><h2 class="h1 reveal">${hl('FROM BRIEF TO *doorstep.*')}</h2></div></header>
-    <ol class="gsteps">
-      ${steps.map((s, i) => `<li class="reveal"><span class="stop-disc">${icon2(s[2])}</span><em>${no(i + 1)}</em><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></li>`).join('')}
-    </ol>
+<section class="sec tight">
+  <div class="wrap pair">
+    <figure>${scene(root, 'festive', 'A gold Zunera date box with brass bowls of dates, nuts and figs, and lit diyas', 1080, 620)}<figcaption>Diwali, Eid, Raksha Bandhan and weddings</figcaption></figure>
+    <figure>${scene(root, 'office', 'A gold Zunera date box and a bowl of dates on an office desk', 1080, 980)}<figcaption>Client thank-yous, New Year and team milestones</figcaption></figure>
   </div>
 </section>
 
-<section class="sec bg-peach scallop">
+<section class="sec sand">
   <div class="wrap">
-    <header class="sec-head center"><p class="eyebrow reveal">What goes inside</p><h2 class="h1 reveal">${hl('FILL IT WITH THE *good stuff.*')}</h2></header>
-    <div class="picks">
-      ${fill.map((p) => `
-      <a class="pick reveal" href="${root}products/${p.slug}.html" style="${tone(p)}">
-        <span class="pick-art">${fruit(p.slug)}</span>
-        <span class="pick-text"><strong>${esc(p.name)}</strong><small>${esc(p.short)}</small></span>
-        ${go}
-      </a>`).join('')}
-    </div>
-    <div class="btn-row center-row reveal"><a class="btn btn-cream btn-lg" href="${root}shop.html">See the whole range ${go}</a></div>
+    ${head('FROM BRIEF TO *doorstep.*')}
+    <ol class="steps">${steps.map((s) => `<li><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></li>`).join('')}</ol>
   </div>
 </section>
 
-<section class="sec bg-terra band scallop">
-  <div class="wrap band-row">
-    <div class="band-copy">
-      <p class="eyebrow">Corporate gifting</p>
-      <h2 class="h1">${hl("TELL US WHAT YOU'RE *planning.*")}</h2>
-      ${flourish('flourish-left')}
-      <p class="lead">Share the occasion, the numbers and the date. Our team replies within one working day.</p>
-      <div class="btn-row">
-        <a class="btn btn-saffron btn-lg" href="${root}enquiry.html?type=gifting">Send a gifting enquiry ${go}</a>
-        <a class="btn btn-outline-light btn-lg" href="${wa}" target="_blank" rel="noopener">WhatsApp us</a>
-      </div>
-    </div>
-    <div class="band-art">${icon2('gifting', 'band-box')}${icon2('note', 'band-truck')}${burst('Reply in', '1 working day', 'burst-saffron')}</div>
+<section class="sec">
+  <div class="wrap">
+    ${head('FILL IT WITH THE *good* STUFF.', '', more(root + 'shop.html', 'See the whole range'))}
+    <ul class="row-scroll">${fill.map((p) => card(p, root)).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec deep center">
+  <div class="wrap narrow">
+    <h2 class="h1">${hl('WHAT’S THE *occasion?*')}</h2>
+    <p class="lead">Send us the numbers and the date. We reply within one working day.</p>
+    <div class="btns"><a class="btn btn-cream" href="${root}enquiry.html?type=gifting">Send a gifting enquiry</a>${waButton(site, 'WhatsApp us', text, 'btn-line-light')}</div>
   </div>
 </section>`;
 }
 
 /* ---------- recipes ---------- */
 
-const recipeArt = (r, cls = '') => `<span class="rc-art ${cls}">${r.products.slice(0, 3).map((s) => fruit(s)).join('')}</span>`;
-
-/* cls: '' for a normal card, ' rc-feature' for the large lead card, ' rc-feature rc-wide' for a full-width card */
-const recipeCard = (r, root, cls = '') => `
-<a class="pc rc reveal${cls}" href="${root}recipes/${r.slug}.html" data-cat="${esc(r.category.toLowerCase())}" style="${tone(r)}">
-  <span class="pc-top"><span class="pc-origin">${esc(r.category)}</span><span class="rc-time">${esc(r.prep.split(',')[0])}</span></span>
-  ${r.image
-    ? `<span class="pc-photo rc-photo"><img src="${root}${r.image}" alt="${esc(r.name)}" loading="lazy" width="1200" height="1200">${fruit(r.products[0])}</span>`
-    : recipeArt(r)}
-  <span class="rc-body">
-    <span class="pc-name">${hl(r.title)}</span>
-    <span class="pc-short">${esc(r.intro)}</span>
-    <span class="pc-cta">Read the recipe ${go}</span>
-  </span>
-</a>`;
-
 function recipes({ recipes, root }) {
   const cats = [...new Set(recipes.map((r) => r.category))];
-  const filters = `
-    <div class="filters reveal" role="group" aria-label="Filter recipes">
-      <button type="button" class="chip-btn" aria-pressed="true" data-filter="all">All</button>
-      ${cats.map((c) => `<button type="button" class="chip-btn" aria-pressed="false" data-filter="${esc(c.toLowerCase())}">${esc(c)}</button>`).join('')}
-    </div>`;
   return `
-${pageHero({ bg: 'bg-peach', eyebrow: 'Recipes', title: 'COOK WITH *Zunera.*', lead: 'Simple recipes for everyday breakfasts, festive sweets and everything in between, all made with Zunera dates and dry fruits.', extra: filters, art: `<div class="phero-ico">${icon2('cook')}</div>${sparkle('sp sp-a')}${sparkle('sp sp-b')}` })}
-<section class="sec bg-cream tight scallop">
+${open(root, 'COOK WITH *Zunera.*', 'Festive sweets, quick breakfasts, chutneys and milkshakes, all built on dates and dry fruits.', `
+    <div class="chips filters" role="group" aria-label="Filter recipes" data-filters hidden>
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+      ${cats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-filter="${esc(c.toLowerCase())}">${esc(c)}</button>`).join('')}
+    </div>`)}
+<section class="sec tight">
   <div class="wrap">
-    <div class="grid three rc-grid" data-shop-grid>
-      ${recipes.map((r, i) => {
-        /* The first card is large (2 columns). The last card stretches so the final row has no gap. */
-        const rem = (recipes.length + 1) % 3, last = i === recipes.length - 1 && i > 0;
-        return recipeCard(r, root, i === 0 ? ' rc-feature' : last && rem === 1 ? ' rc-feature rc-wide' : last && rem === 2 ? ' rc-feature' : '');
-      }).join('')}
-    </div>
+    <h2 class="sr">All recipes</h2>
+    <ul class="grid grid-3" data-filter-grid>${recipes.map((r) => recipeCard(r, root)).join('')}</ul>
+    <p class="sr" data-filter-count aria-live="polite"></p>
   </div>
 </section>`;
 }
 
-function recipe({ recipes, products, root, r }) {
-  const bySlug = (s) => products.find((p) => p.slug === s);
-  const used = r.products.map(bySlug).filter(Boolean);
+function recipe({ site, recipes, products, root, r }) {
+  const used = r.products.map((s) => products.find((p) => p.slug === s)).filter(Boolean);
   const i = recipes.indexOf(r);
-  const more = [1, 2, 3].map((n) => recipes[(i + n) % recipes.length]).filter((x) => x !== r);
+  const next = [1, 2, 3, 4].map((n) => recipes[(i + n) % recipes.length]).filter((x) => x !== r);
+  const src = (r.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' and ');
   return `
-<section class="sec pdp recipe-hero" style="${tone(r)}">
-  <span class="pdp-word" aria-hidden="true">${esc(r.category)}</span>
-  <div class="wrap pdp-grid">
-    <div class="pdp-copy">
-      <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="${root}recipes.html">Recipes</a>${icon('chevron', 'crumb-chev')}<span>${esc(r.name)}</span></nav>
-      <p class="pc-origin reveal">${esc(r.category)}</p>
-      <h1 class="mega reveal">${hl(r.title)}</h1>
-      <p class="lead reveal">${esc(r.intro)}</p>
-      <div class="sizes reveal">
-        <span class="tag">Prep: ${esc(r.prep)}</span><span class="tag">Cook: ${esc(r.cook)}</span><span class="tag">${esc(r.serves)}</span>
-      </div>
-      ${(r.sources || []).length ? `<p class="fineprint reveal">Recipe adapted from ${r.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' and ')}.</p>` : ''}
-    </div>
-    <div class="pdp-art reveal">
-      ${sparkle('sp sp-a')}${sparkle('sp sp-b')}
-      ${r.image
-        ? `<figure class="pdp-photo"><img src="${root}${r.image}" alt="${esc(r.name)}" width="1200" height="1200"></figure>${fruit(r.products[0], 'sticker')}`
-        : recipeArt(r, 'rc-art-lg float')}
+<div class="wrap crumbs-row"><nav class="crumbs" aria-label="Breadcrumb"><a href="${root}recipes.html">Recipes</a>${icon('chevron')}<span aria-current="page">${esc(r.name)}</span></nav></div>
+<section class="rec-top">
+  <div class="wrap rec-top-grid">
+    <div class="rec-photo">${recipePic(r, root, { sizes: '(max-width: 859px) 100vw, 560px', eager: true })}</div>
+    <div class="rec-intro">
+      <h1 class="display">${hl(r.title)}</h1>
+      <p class="lead">${esc(r.intro)}</p>
+      <dl class="times"><div><dt>Prep</dt><dd>${esc(r.prep)}</dd></div><div><dt>Cook</dt><dd>${esc(r.cook)}</dd></div><div><dt>Makes</dt><dd>${esc(r.serves.replace(/^Makes /, '').replace(/^(about|one|\d)/, (m) => m.charAt(0).toUpperCase() + m.slice(1)))}</dd></div></dl>
+      ${src ? `<p class="small">Adapted from ${src}.</p>` : ''}
     </div>
   </div>
 </section>
 
-<section class="sec bg-cream notes-sec scallop">
-  <div class="wrap recipe-grid">
-    <aside class="ingredients reveal">
-      <h2 class="h2">${hl('YOU WILL *need*')}</h2>
+<section class="sec tight">
+  <div class="wrap rec-body">
+    <aside class="need">
+      <h2 class="h2">${hl('YOU’LL *need*')}</h2>
       <ul>${r.ingredients.map((x) => /:$/.test(x)
-        ? `<li class="ing-head">${esc(x.slice(0, -1))}</li>`
+        ? `<li class="need-head">${esc(x.slice(0, -1))}</li>`
         : `<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul>
-      <p class="fineprint">Tick things off as you go.</p>
     </aside>
-    <div>
-      ${ruled('THE *method*', 'h2', 'reveal')}
-      <ol class="enjoy-list">
-        ${r.steps.map((s, n) => `<li class="reveal"><em>${no(n + 1)}</em><span>${esc(s)}</span></li>`).join('')}
-      </ol>
-      <div class="tipbox reveal"><strong>Good to know</strong><p>${esc(r.tip)}</p></div>
-      ${(r.sources || []).length ? `<p class="source reveal">Adapted from ${r.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' and ')}.</p>` : ''}
-      ${r.image ? '' : `<div class="reveal"><div class="taped">${slot(r.name + ' photo', r.photoBrief)}</div></div>`}
+    <div class="method">
+      <h2 class="h2">${hl('THE *method*')}</h2>
+      <ol>${r.steps.map((s, n) => `<li id="step-${n + 1}">${esc(s)}</li>`).join('')}</ol>
+      <div class="tip"><h3>Good to know</h3><p>${esc(r.tip)}</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec bg-peach scallop">
+<section class="sec sand">
   <div class="wrap">
-    <header class="sec-head center"><p class="eyebrow reveal">Made with</p><h2 class="h1 reveal">${hl('FROM THE *pantry.*')}</h2></header>
-    <div class="picks">
-      ${used.map((p) => `
-      <a class="pick reveal" href="${root}products/${p.slug}.html" style="${tone(p)}">
-        <span class="pick-art">${fruit(p.slug)}</span>
-        <span class="pick-text"><strong>${esc(p.name)}</strong><small>${esc(p.short)}</small></span>
-        ${go}
-      </a>`).join('')}
-    </div>
+    ${head('FROM OUR *range.*', '', waButton(site, 'Order these', `Hi Zunera, I'm making ${low(r.name)} and I'd like to order: ${used.map((p) => p.name).join(', ')}.`, 'btn-solid'))}
+    <ul class="row-scroll">${used.map((p) => card(p, root)).join('')}</ul>
   </div>
 </section>
 
-<section class="sec bg-sand tight more scallop">
+<section class="sec">
   <div class="wrap">
-    <header class="sec-head">
-      <h2 class="h1 reveal">${hl('MORE TO *cook.*')}</h2>
-      <a class="btn btn-cream reveal" href="${root}recipes.html">All recipes ${go}</a>
-    </header>
-    <div class="grid three rc-grid">${more.map((m) => recipeCard(m, root)).join('')}</div>
+    ${head('MORE TO *cook.*', '', more(root + 'recipes.html', 'All recipes'))}
+    <ul class="grid grid-4">${next.map((m) => recipeCard(m, root)).join('')}</ul>
   </div>
 </section>`;
 }
@@ -682,111 +502,44 @@ function recipe({ recipes, products, root, r }) {
 
 function search({ root }) {
   return `
-<section class="sec bg-sand phero search-page">
-  <div class="wrap">
-    <p class="eyebrow">Search</p>
-    <h1 class="mega">${hl('FIND IT *fast.*')}</h1>
+${open(root, 'FIND IT *fast.*', '', `
     <form class="search-form search-form-lg" action="${root}search.html" role="search" data-search-page>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-      <input type="search" name="q" placeholder="Try ajwa, badam, kheer or gifting" aria-label="Search" autocomplete="off" data-search-input>
+      ${icon('search')}
+      <input type="search" name="q" placeholder="Try ajwa, badam or kheer" aria-label="Search" autocomplete="off" data-search-input>
     </form>
     <div class="search-results search-results-lg" data-search-results aria-live="polite"></div>
-  </div>
-</section>`;
+    <noscript><p>Search needs JavaScript. You can browse <a href="${root}shop.html">the range</a> or <a href="${root}recipes.html">the recipes</a> instead.</p></noscript>`)}`;
 }
 
-/* ---------- privacy ---------- */
-
-function privacy({ site }) {
-  const c = site.contact;
-  const sections = [
-    ['Who we are', `<p>Zunera is a brand of ${esc(site.legal.company)}, ${esc(c.addressLines.slice(1).join(', '))}. This policy covers the website eatzunera.com and explains what information we receive through it and how we use it.</p>`],
-    ['What this website collects', `<p>You can browse the whole site without giving us any personal information. There are no accounts and no checkout: products are sold through Amazon.</p>
-      <p>Our contact and enquiry forms do not send anything to our servers. When you press a send button, your message opens in WhatsApp or in your own email app, already filled in, and you decide whether to send it. If you do, we receive what you chose to include, such as your name, phone number, email address, company, city and message.</p>
-      <p>The site search runs entirely in your browser. What you type is not sent to us.</p>`],
-    ['Cookies and tracking', `<p>This website does not set cookies and does not use analytics, advertising or tracking tools. Our fonts and images are served from our own site. If we add analytics in future, we will update this page first.</p>`],
-    ['Hosting', `<p>The site is hosted on GitHub Pages. Like any web host, GitHub may record basic technical information, such as your IP address, to keep the service running securely. You can read <a class="inline-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>`],
-    ['Other websites', `<p>Links to Amazon, WhatsApp, Instagram and other sites take you to services with their own privacy policies. We are not responsible for how they handle your information.</p>`],
-    ['How we use your information', `<p>We use the details you send us only to reply to you, to prepare quotations, samples and orders, and to keep the business records we are required to keep by law, such as tax and food-safety records.</p>`],
-    ['Sharing', `<p>We do not sell or rent your personal information. We share it only where needed to complete what you asked for, for example with a courier delivering your order, or where the law requires us to.</p>`],
-    ['How long we keep it', `<p>We keep your messages for as long as we need them to respond to you and to meet our legal and accounting obligations, and then delete them.</p>`],
-    ['Your rights', `<p>Under India's Digital Personal Data Protection Act, 2023, you can ask us what personal information we hold about you, ask us to correct or delete it, and withdraw any consent you have given. Email us at <a class="inline-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a> and we will respond. Our <a class="inline-link" href="data-deletion.html">data deletion page</a> explains how to ask us to delete your information.</p>`],
-    ['Children', `<p>This website is not directed at children, and we do not knowingly collect personal information from anyone under 18.</p>`],
-    ['Questions and grievances', `<p>For any question or complaint about your personal information, contact us:</p>
-      <p>${c.addressLines.map(esc).join('<br>')}<br>Email: <a class="inline-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>Phone: ${esc(c.whatsappDisplay)}</p>`],
-    ['Changes to this policy', `<p>If this policy changes, the new version will be posted on this page with a new date.</p>`]
-  ];
-  return `
-${pageHero({ eyebrow: 'Privacy policy', title: 'YOUR INFORMATION, *respected.*', lead: 'Last updated 19 November 2026.' })}
-<section class="sec bg-cream scallop">
-  <div class="wrap prose">
-    ${sections.map((s) => `<h2 class="h2">${esc(s[0])}</h2>${s[1]}`).join('\n    ')}
-  </div>
-</section>`;
-}
-
-/* ---------- data deletion (required by Meta for apps that use Facebook or Instagram data) ---------- */
-
-function dataDeletion({ site, root }) {
-  const c = site.contact;
-  return `
-${pageHero({ eyebrow: 'Data deletion', title: 'DELETING YOUR *data.*', lead: 'How to ask us to delete any information we hold about you. Last updated 19 November 2026.' })}
-<section class="sec bg-cream">
-  <div class="wrap prose">
-    <h2 class="h2">What we hold</h2>
-    <p>eatzunera.com does not have accounts or logins, and does not store personal information on its own. The only Facebook or Instagram data our website uses is the public posts from our own Instagram account, @eatzunera, which we show on our home page. We do not collect or store data about people who visit the site or interact with our posts.</p>
-    <p>If you have contacted us by WhatsApp, email or phone, we hold the details you chose to send us, such as your name, phone number and message.</p>
-    <h2 class="h2">How to ask for deletion</h2>
-    <p>Email <a class="inline-link" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Data deletion request')}">${esc(c.email)}</a> with the subject "Data deletion request". Tell us the name and the phone number or email address you used to contact us, so we can find your details.</p>
-    <p>We will confirm that we have received your request, delete your personal information within 30 days, and write back to confirm when it is done. We may keep records that the law requires us to keep, such as tax invoices, and will tell you if that applies.</p>
-    <h2 class="h2">Removing our app's access</h2>
-    <p>You can also remove access for any app connected to your Facebook or Instagram account at any time, in Facebook under Settings and privacy, then Settings, then Apps and websites.</p>
-    <h2 class="h2">Questions</h2>
-    <p>${c.addressLines.map(esc).join('<br>')}<br>Email: <a class="inline-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>Phone: ${esc(c.whatsappDisplay)}</p>
-    <p>See also our <a class="inline-link" href="${root}privacy.html">privacy policy</a>.</p>
-  </div>
-</section>`;
-}
-
-/* ---------- forms ---------- */
+/* ---------- contact and enquiry ---------- */
 
 const formAttrs = (site) => `data-enquiry data-wa="${esc(site.contact.whatsapp)}" data-email="${esc(site.contact.email)}" novalidate`;
 
 const sendButtons = `
-  <p class="form-error" data-form-error hidden><span class="err-dot" aria-hidden="true">!</span>Please add your name and a phone number or email so we can reply.</p>
-  <div class="btn-row">
-    <button class="btn btn-primary btn-lg" type="submit" data-send="whatsapp">Send on WhatsApp ${go}</button>
-    <button class="btn btn-cream btn-lg" type="submit" data-send="email">Send by email</button>
+  <p class="form-error" data-form-error role="alert" hidden></p>
+  <div class="btns">
+    <button class="btn btn-solid btn-lg" type="submit" data-send="whatsapp">${icon('chat')}Send on WhatsApp</button>
+    <button class="btn btn-line btn-lg" type="submit" data-send="email">${icon('mail')}Send by email</button>
   </div>
-  <p class="fineprint">Sending opens WhatsApp or your email app with the message filled in. Nothing is stored on this website.</p>`;
+  <p class="small">This opens WhatsApp or your email app with the message filled in. You press send there. Nothing is stored on this website.</p>`;
 
 function contact({ site, root }) {
   const c = site.contact;
   return `
-${pageHero({ bg: 'bg-saffron', eyebrow: 'Contact us', title: "LET'S *talk.*", lead: 'A question about an order, a product or a partnership. We reply within one working day.', art: `<div class="phero-ico">${icon2('chai')}</div>${sparkle('sp sp-a')}${sparkle('sp sp-b')}` })}
-<section class="sec bg-sand tight scallop">
+${open(root, 'LET’S *talk.*', 'About an order, a product or working together. We reply within one working day.')}
+<section class="sec">
   <div class="wrap contact-grid">
-    <div class="panel reveal">
-      <div class="info-block">
-        <p class="info-label">Imported and Distributed by:</p>
-        <p>${c.addressLines.map(esc).join('<br>')}</p>
-      </div>
-      <div class="info-block">
-        <p class="info-label">Marketed by:</p>
-        <p>Zunera (${esc(site.social.instagramHandle)})</p>
-      </div>
-      <ul class="contacts contacts-lg">
-        <li><a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener">${icon('phone')}<span>${esc(c.whatsappDisplay)}</span><small>WhatsApp</small></a></li>
-        <li><a href="tel:${esc(c.phone2Link)}">${icon('phone')}<span>${esc(c.phone2)}</span><small>Call</small></a></li>
-        <li><a href="mailto:${esc(c.email)}">${icon('mail')}<span>${esc(c.email)}</span></a></li>
-        <li><a href="https://${esc(c.website)}" target="_blank" rel="noopener">${icon('globe')}<span>${esc(c.website)}</span></a></li>
-      </ul>
-      <p class="panel-note">${esc(c.hours)}</p>
-      <div class="statutory"><span>FSSAI No. ${esc(site.legal.fssai)}</span><span>GST Number: ${esc(site.legal.gst)}</span></div>
-      ${followPill(site, 'follow-cream')}
+    <div class="reach">
+      <a class="reach-main" href="${wa(site, 'Hi Zunera, ')}" target="_blank" rel="noopener">${icon('chat')}<span><strong>WhatsApp</strong>${esc(c.whatsappDisplay)}</span></a>
+      <a href="tel:${esc(c.phone2Link)}">${icon('phone')}<span><strong>Call</strong>${esc(c.phone2)}</span></a>
+      <a href="mailto:${esc(c.email)}">${icon('mail')}<span><strong>Email</strong>${esc(c.email)}</span></a>
+      <a href="${esc(site.social.instagram)}" target="_blank" rel="noopener">${icon('instagram')}<span><strong>Instagram</strong>eatzunera</span></a>
+      <p>${esc(c.hours)}</p>
+      <p><strong>Imported and Distributed by:</strong><br>${c.addressLines.map(esc).join('<br>')}</p>
+      <p class="small">FSSAI No. ${esc(site.legal.fssai)}<br>GST ${esc(site.legal.gst)}</p>
     </div>
-    <form class="form reveal" ${formAttrs(site)} data-subject="Message from eatzunera.com">
-      <h2 class="h2">${hl('SEND A *message.*')}</h2>
+    <form class="form" ${formAttrs(site)} data-subject="Message from eatzunera.com">
+      <h2 class="h2">${hl('SEND A *message*')}</h2>
       <div class="field-row">
         <label class="field"><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
         <label class="field"><span>Phone or WhatsApp</span><input type="tel" name="Phone" autocomplete="tel"></label>
@@ -794,66 +547,101 @@ ${pageHero({ bg: 'bg-saffron', eyebrow: 'Contact us', title: "LET'S *talk.*", le
       <label class="field"><span>Email</span><input type="email" name="Email" autocomplete="email"></label>
       <label class="field"><span>How can we help?</span><textarea name="Message" rows="5"></textarea></label>
       ${sendButtons}
-      <p class="fineprint">Buying in bulk? The <a href="${root}enquiry.html">enquiry form</a> asks the right questions.</p>
+      <p class="small">Buying in bulk or planning gifts? <a href="${root}enquiry.html">The enquiry form</a> asks the right questions.</p>
     </form>
   </div>
 </section>`;
 }
 
 function enquiry({ site, products, root }) {
-  const types = [['trade', 'Trade & bulk'], ['gifting', 'Corporate gifting'], ['retail', 'Retail & distribution'], ['general', 'Something else']];
+  const types = [['trade', 'Trade & bulk'], ['gifting', 'Gifting'], ['retail', 'Stocking Zunera'], ['general', 'Something else']];
   const qty = ['Not sure yet', 'Under 25 kg', '25 to 100 kg', '100 to 500 kg', '500 kg and above'];
   return `
-${pageHero({ bg: 'bg-pistachio', eyebrow: 'Enquiry form', title: 'TELL US WHAT YOU *need.*', lead: 'Share a few details and our trade desk will come back with availability, formats and pricing within one working day.', art: `<div class="phero-ico">${icon2('pack')}</div>${sparkle('sp sp-a')}${sparkle('sp sp-b')}` })}
-<section class="sec bg-sand tight scallop">
-  <div class="wrap enquiry-grid">
-    <form class="form reveal" ${formAttrs(site)} data-subject="Enquiry from eatzunera.com">
+${open(root, 'TELL US WHAT YOU *need.*', 'A few details are enough. We come back with availability, packs and pricing within one working day.')}
+<section class="sec">
+  <div class="wrap narrow-form">
+    <form class="form" ${formAttrs(site)} data-subject="Enquiry from eatzunera.com">
       <fieldset>
-        <legend><em>01</em>What is this about?</legend>
-        <div class="choice-row">
-          ${types.map((t, i) => `<label class="choice"><input type="radio" name="Enquiry type" value="${esc(t[1])}" data-type="${t[0]}"${i === 0 ? ' checked' : ''}><span>${esc(t[1])}</span></label>`).join('')}
-        </div>
+        <legend class="h3">What is this about?</legend>
+        <div class="chips">${types.map((t, i) => `<label class="chip"><input type="radio" name="Enquiry type" value="${esc(t[1])}" data-type="${t[0]}"${i === 0 ? ' checked' : ''}><span>${esc(t[1])}</span></label>`).join('')}</div>
       </fieldset>
       <fieldset>
-        <legend><em>02</em>Which products?</legend>
-        <div class="choice-row">
-          ${site.categories.map((c) => `<p class="choice-group">${esc(c.label)}</p>${products.filter((p) => p.category === c.id).map((p) => `<label class="choice choice-fruit"><input type="checkbox" name="Products" value="${esc(p.name)}" data-product="${p.slug}"><span>${fruit(p.slug)}${esc(p.name)}</span></label>`).join('')}`).join('')}
-        </div>
-        <label class="field"><span>Approximate quantity</span>
-          <select name="Quantity">${qty.map((q) => `<option>${esc(q)}</option>`).join('')}</select>
-        </label>
+        <legend class="h3">Which products?</legend>
+        ${site.categories.map((c) => `<p class="chips-label">${esc(c.label)}</p><div class="chips">${products.filter((p) => p.category === c.id).map((p) => `<label class="chip"><input type="checkbox" name="Products" value="${esc(p.name)}" data-product="${p.slug}"><span>${esc(nick(p))}</span></label>`).join('')}</div>`).join('')}
+        <label class="field"><span>Roughly how much?</span><select name="Quantity">${qty.map((q) => `<option>${esc(q)}</option>`).join('')}</select></label>
       </fieldset>
       <fieldset>
-        <legend><em>03</em>About you</legend>
+        <legend class="h3">About you</legend>
         <div class="field-row">
           <label class="field"><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
           <label class="field"><span>Company or shop</span><input type="text" name="Company" autocomplete="organization"></label>
-        </div>
-        <div class="field-row">
           <label class="field"><span>Phone or WhatsApp</span><input type="tel" name="Phone" autocomplete="tel"></label>
           <label class="field"><span>Email</span><input type="email" name="Email" autocomplete="email"></label>
         </div>
         <label class="field"><span>City</span><input type="text" name="City" autocomplete="address-level2"></label>
-        <label class="field"><span>Anything else we should know?</span><textarea name="Message" rows="4" placeholder="Grades, pack format, delivery date"></textarea></label>
+        <label class="field"><span>Anything else we should know?</span><textarea name="Message" rows="4" placeholder="Grade, pack, delivery date"></textarea></label>
       </fieldset>
       ${sendButtons}
     </form>
-    <aside class="panel enquiry-aside reveal">
-      ${ruled('WHAT HAPPENS *next*', 'h2', 'ruled-sm on-dark')}
-      <ol class="next-list">
-        <li>${icon2('quality')}<span>We read your enquiry and check stock and grades.</span></li>
-        <li>${icon2('pack')}<span>You receive formats, quantities and a quotation.</span></li>
-        <li>${icon2('supply')}<span>Samples and dispatch are arranged once you approve.</span></li>
-      </ol>
-      <p class="panel-note">Prefer to talk? WhatsApp <a href="https://wa.me/${esc(site.contact.whatsapp)}" target="_blank" rel="noopener">${esc(site.contact.whatsappDisplay)}</a>, ${esc(site.contact.hours)}.</p>
-    </aside>
+  </div>
+</section>`;
+}
+
+/* ---------- policies ---------- */
+
+function privacy({ site, root }) {
+  const c = site.contact;
+  const sections = [
+    ['Who we are', `<p>Zunera is a brand of ${esc(site.legal.company)}, ${esc(c.addressLines.slice(1).join(', '))}. This policy covers the website eatzunera.com and explains what information we receive through it and how we use it.</p>`],
+    ['What this website collects', `<p>You can browse the whole site without giving us any personal information. There are no accounts and no checkout. To order, you message us on WhatsApp or by email.</p>
+      <p>Our contact and enquiry forms do not send anything to our servers. When you press a send button, your message opens in WhatsApp or in your own email app, already filled in, and you decide whether to send it. If you do, we receive what you chose to include, such as your name, phone number, email address, company, city and message.</p>
+      <p>The site search runs entirely in your browser. What you type is not sent to us.</p>`],
+    ['Cookies and tracking', `<p>This website does not set cookies and does not use analytics, advertising or tracking tools. Our fonts and images are served from our own site. If we add analytics in future, we will update this page first.</p>`],
+    ['Hosting', `<p>The site is hosted on GitHub Pages. Like any web host, GitHub may record basic technical information, such as your IP address, to keep the service running securely. You can read <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>`],
+    ['Other websites', `<p>Links to WhatsApp, Instagram, Amazon and other sites take you to services with their own privacy policies. We are not responsible for how they handle your information.</p>`],
+    ['How we use your information', `<p>We use the details you send us only to reply to you, to prepare quotations, samples and orders, and to keep the business records we are required to keep by law, such as tax and food-safety records.</p>`],
+    ['Sharing', `<p>We do not sell or rent your personal information. We share it only where needed to complete what you asked for, for example with a courier delivering your order, or where the law requires us to.</p>`],
+    ['How long we keep it', `<p>We keep your messages for as long as we need them to respond to you and to meet our legal and accounting obligations, and then delete them.</p>`],
+    ['Your rights', `<p>Under India's Digital Personal Data Protection Act, 2023, you can ask us what personal information we hold about you, ask us to correct or delete it, and withdraw any consent you have given. Email us at <a href="mailto:${esc(c.email)}">${esc(c.email)}</a> and we will respond. Our <a href="data-deletion.html">data deletion page</a> explains how to ask us to delete your information.</p>`],
+    ['Children', `<p>This website is not directed at children, and we do not knowingly collect personal information from anyone under 18.</p>`],
+    ['Questions and grievances', `<p>For any question or complaint about your personal information, contact us:</p>
+      <p>${c.addressLines.map(esc).join('<br>')}<br>Email: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>Phone: ${esc(c.whatsappDisplay)}</p>`],
+    ['Changes to this policy', `<p>If this policy changes, the new version will be posted on this page with a new date.</p>`]
+  ];
+  return `
+${open(root, 'PRIVACY *policy.*', 'Last updated 26 December 2026.')}
+<section class="sec">
+  <div class="wrap prose">
+    ${sections.map((s) => `<h2>${esc(s[0])}</h2>${s[1]}`).join('\n    ')}
+  </div>
+</section>`;
+}
+
+function dataDeletion({ site, root }) {
+  const c = site.contact;
+  return `
+${open(root, 'DELETING YOUR *data.*', 'How to ask us to delete any information we hold about you. Last updated 19 November 2026.')}
+<section class="sec">
+  <div class="wrap prose">
+    <h2>What we hold</h2>
+    <p>eatzunera.com does not have accounts or logins, and does not store personal information on its own. The only Facebook or Instagram data our website uses is the public posts from our own Instagram account, @eatzunera, which we show on our home page. We do not collect or store data about people who visit the site or interact with our posts.</p>
+    <p>If you have contacted us by WhatsApp, email or phone, we hold the details you chose to send us, such as your name, phone number and message.</p>
+    <h2>How to ask for deletion</h2>
+    <p>Email <a href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Data deletion request')}">${esc(c.email)}</a> with the subject "Data deletion request". Tell us the name and the phone number or email address you used to contact us, so we can find your details.</p>
+    <p>We will confirm that we have received your request, delete your personal information within 30 days, and write back to confirm when it is done. We may keep records that the law requires us to keep, such as tax invoices, and will tell you if that applies.</p>
+    <h2>Removing our app's access</h2>
+    <p>You can also remove access for any app connected to your Facebook or Instagram account at any time, in Facebook under Settings and privacy, then Settings, then Apps and websites.</p>
+    <h2>Questions</h2>
+    <p>${c.addressLines.map(esc).join('<br>')}<br>Email: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>Phone: ${esc(c.whatsappDisplay)}</p>
+    <p>See also our <a href="${root}privacy.html">privacy policy</a>.</p>
   </div>
 </section>`;
 }
 
 function notFound({ root }) {
   return `
-${pageHero({ bg: 'bg-peach', eyebrow: 'Page not found', title: 'THIS SHELF IS *empty.*', lead: 'The page you were looking for has moved or never existed. The good stuff is one step away.', art: pile(['cashews', 'raisins']), extra: `<div class="btn-row reveal"><a class="btn btn-primary btn-lg" href="${root}shop.html">Explore the range ${go}</a><a class="btn btn-cream btn-lg" href="${root}index.html">Back to home</a></div>` })}`;
+${open(root, 'NOTHING *here.*', 'The page you were looking for has moved or never existed.', `
+    <div class="btns"><a class="btn btn-solid" href="${root}shop.html">See the range</a><a class="btn btn-line" href="${root}index.html">Back to home</a></div>`)}`;
 }
 
 module.exports = { home, shop, product, about, trade, gifting, recipes, recipe, contact, enquiry, notFound, search, privacy, dataDeletion };

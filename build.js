@@ -16,13 +16,16 @@ const products = read('products.json');
 const recipes = read('recipes.json');
 const out = path.join(__dirname, 'site');
 
-/* Photos are picked up automatically when the file exists:
-   site/assets/img/products/<slug>.jpg  and  site/assets/img/packing-floor.jpg */
+/* Photos are picked up automatically when the files exist. For a product, site/assets/img/products/:
+     <slug>.webp (640x800)  <slug>-sm.webp (360 wide)  <slug>-wide.webp (phones)  <slug>.jpg (1200x630, for sharing)
+   A product with no photo shows a sand panel with the carton's painted leaves instead. */
 const has = (rel) => fs.existsSync(path.join(out, rel));
 products.forEach((p) => {
-  const auto = 'assets/img/products/' + p.slug + '.jpg';
-  if (!p.image && has(auto)) { p.image = auto; p.imageAlt = p.imageAlt || 'Zunera ' + p.name; }
+  const share = 'assets/img/products/' + p.slug + '.jpg';
+  if (has(share)) p.image = share;
 });
+/* PREVIEW=1 builds pages that ask search engines to stay away */
+site.preview = !!process.env.PREVIEW;
 site.hasFloorPhoto = has('assets/img/packing-floor.jpg');
 /* A fingerprint of the stylesheet and script. Pages link to css/styles.css?v=<this>, so browsers
    fetch fresh copies as soon as either file changes instead of mixing old and new. */
@@ -196,17 +199,15 @@ async function main() {
   site.instagramPosts = await instagram();
   const ctx = { site, products, recipes, root: '' };
 
-  const catLabel = (id) => (site.categories.find((c) => c.id === id) || {}).label || '';
-
-  write('index.html', { path: '', active: 'index.html', titleFull: 'Zunera | Premium Dates & Dry Fruits from Trusted Origins',
-    description: 'Zunera brings Ajwa, Medjool, Sukkari and many more date varieties, plus almonds, cashews, pistachios, walnuts and dried fruit, from trusted origins to India.',
+  write('index.html', { path: '', active: 'index.html', titleFull: 'Zunera | Dates & Dry Fruits in India',
+    description: 'Eighteen kinds of dates, from Ajwa and Medjool to Sukkari and chuara, plus nuts, anjeer, raisins and apricots. Find your date and order on WhatsApp.',
     jsonld: [seo.organization(site), seo.website(site)], content: pages.home(ctx) });
-  write('shop.html', { path: 'shop.html', active: 'shop.html', titleFull: 'Shop Dates & Dry Fruits | Zunera',
+  write('shop.html', { path: 'shop.html', active: 'shop.html', titleFull: 'Our Range: Dates, Nuts & Dried Fruit | Zunera',
     description: 'Ajwa, Medjool, Sukkari, Mazafati, Khalas and more dates, plus almonds, cashews, pistachios, walnuts, black raisins, figs and apricots from Zunera.',
     content: pages.shop(ctx) });
-  write('about.html', { path: 'about.html', active: 'about.html', title: 'Our Story', description: 'How Zunera sources, imports, sorts and packs dates and dry fruits for homes and businesses in India.', content: pages.about(ctx) });
-  write('trade.html', { path: 'trade.html', active: 'trade.html', titleFull: 'Bulk Dates & Dry Fruits for Trade | Zunera', description: 'Bulk cartons, retail-ready packs and gifting programmes of dates and dry fruits for retailers, wholesalers, hotels and kitchens across India.', bodyClass: 'page-trade', content: pages.trade(ctx) });
-  write('gifting.html', { path: 'gifting.html', active: 'gifting.html', titleFull: 'Corporate Dry Fruit & Date Gift Boxes | Zunera', description: 'Custom date and dry fruit gift boxes for Diwali, Eid, weddings and clients, with your logo, your mix and a personal note. Delivered across India.', image: 'assets/img/gift-boxes.jpg', content: pages.gifting(ctx) });
+  write('about.html', { path: 'about.html', active: 'about.html', title: 'Our Story', description: 'Where Zunera dates and dry fruits come from, and how they are sourced, imported, sorted and packed for homes and businesses in India.', content: pages.about(ctx) });
+  write('trade.html', { path: 'trade.html', active: 'trade.html', titleFull: 'Bulk Dates & Dry Fruits for Trade | Zunera', description: 'Dates, nuts and dried fruit in bulk cartons, retail packs or your own label, for retailers, wholesalers, hotels, caterers and bakeries in India.', content: pages.trade(ctx) });
+  write('gifting.html', { path: 'gifting.html', active: 'gifting.html', titleFull: 'Corporate Dry Fruit & Date Gift Boxes | Zunera', description: 'Custom date and dry fruit gift boxes for Diwali, Eid, weddings and clients, with your logo, your mix and a personal note. Delivered across India.', content: pages.gifting(ctx) });
   write('recipes.html', { path: 'recipes.html', active: 'recipes.html', titleFull: 'Recipes with Dates & Dry Fruits | Zunera', description: 'Tried-and-tested recipes with dates and dry fruits: dry fruit laddoos, kheer, sheer khurma, badam milk, date chutneys, ma\'amoul and more.', image: recipes[0] && recipes[0].image, content: pages.recipes(ctx) });
   recipes.forEach((r) => {
     write('recipes/' + r.slug + '.html', {
@@ -218,7 +219,6 @@ async function main() {
       image: r.image,
       imageAlt: r.name,
       ogType: 'article',
-      themeColor: r.color,
       jsonld: [seo.recipe(site, r, products), seo.breadcrumbs(site, [['Home', ''], ['Recipes', 'recipes.html'], [r.name, 'recipes/' + r.slug + '.html']])],
       content: pages.recipe({ site, products, recipes, root: '../', r })
     });
@@ -235,13 +235,12 @@ async function main() {
       root: '../',
       path: 'products/' + p.slug + '.html',
       active: 'shop.html',
-      titleFull: p.name + ' from ' + p.origin + ' | Zunera',
-      description: p.name + ' from ' + p.origin + ': ' + p.short.charAt(0).toLowerCase() + p.short.slice(1) + ' Tasting notes, pack sizes and recipes from Zunera.',
+      titleFull: p.name + (p.origin ? ' from ' + p.origin : '') + ' | Zunera',
+      description: p.name + (p.origin ? ' from ' + p.origin : '') + ': ' + p.short.charAt(0).toLowerCase() + p.short.slice(1) + ' How it tastes, how to eat it, and how to order from Zunera.',
       image: p.image,
-      imageAlt: p.imageAlt || p.name,
+      imageAlt: p.image ? p.photo || p.name : undefined,
       bodyClass: 'page-product',
-      themeColor: p.color,
-      jsonld: [seo.product(site, p, catLabel(p.category)), seo.breadcrumbs(site, [['Home', ''], ['Shop', 'shop.html'], [p.name, 'products/' + p.slug + '.html']])],
+      jsonld: [seo.breadcrumbs(site, [['Home', ''], ['Our range', 'shop.html'], [p.name, 'products/' + p.slug + '.html']])],
       content: pages.product({ site, products, recipes, root: '../', p })
     });
   });

@@ -22,132 +22,71 @@
       document.body.classList.toggle('menu-open', open);
     };
     toggle.addEventListener('click', function () { setMenu(drawer.hidden); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); toggle.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1020) setMenu(false); });
   }
 
-  /* Reveal on scroll */
-  var reveals = $$('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  /* Home: date finder. One bite and one sweetness at a time; dates that do not fit fade back. */
+  var finder = $('[data-finder-box]');
+  if (finder) {
+    finder.hidden = false;
+    var wall = $$('[data-date-wall] > li'), count = $('[data-finder-count]'), want = { bite: '', sweet: '' };
+    var sift = function () {
+      var n = 0;
+      wall.forEach(function (li) {
+        var fits = (!want.bite || li.getAttribute('data-bite').split(' ').indexOf(want.bite) > -1) && (!want.sweet || li.getAttribute('data-sweet') === want.sweet);
+        li.classList.toggle('off', !fits);
+        if (fits) n++;
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    reveals.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 5) * 40 + 'ms';
-      io.observe(el);
-    });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* Label banner: draw the carton's notched, bulging tab (geometry traced from the carton,
-     in units of the banner's height). Without JS the CSS pill stays. */
-  var bannerPath = function (w, h) {
-    var u = function (v) { return +(v * h).toFixed(2); };
-    var r = function (v) { return +(w - v * h).toFixed(2); };
-    return 'M' + u(.386) + ' 0H' + r(.386) + 'C' + r(.29) + ' 0 ' + r(.22) + ' ' + u(.05) + ' ' + r(.213) + ' ' + u(.155) +
-      'C' + r(.1) + ' ' + u(.17) + ' ' + w + ' ' + u(.3) + ' ' + w + ' ' + u(.5) +
-      'C' + w + ' ' + u(.7) + ' ' + r(.1) + ' ' + u(.83) + ' ' + r(.213) + ' ' + u(.845) +
-      'C' + r(.22) + ' ' + u(.95) + ' ' + r(.29) + ' ' + h + ' ' + r(.386) + ' ' + h +
-      'H' + u(.386) + 'C' + u(.29) + ' ' + h + ' ' + u(.22) + ' ' + u(.95) + ' ' + u(.213) + ' ' + u(.845) +
-      'C' + u(.1) + ' ' + u(.83) + ' 0 ' + u(.7) + ' 0 ' + u(.5) +
-      'C0 ' + u(.3) + ' ' + u(.1) + ' ' + u(.17) + ' ' + u(.213) + ' ' + u(.155) +
-      'C' + u(.22) + ' ' + u(.05) + ' ' + u(.29) + ' 0 ' + u(.386) + ' 0Z';
-  };
-  var drawBanners = function () {
-    $$('[data-banner]').forEach(function (el, i) {
-      var old = el.querySelector('svg');
-      if (old) old.remove();
-      var w = el.offsetWidth, h = el.offsetHeight;
-      if (!w || !h) return;
-      var s = Math.max(1.25, h / 32);
-      var id = 'znb' + i;
-      el.insertAdjacentHTML('afterbegin',
-        '<svg width="' + w + '" height="' + h + '" viewBox="' + (-s / 2) + ' ' + (-s / 2) + ' ' + (w + s) + ' ' + (h + s) + '" aria-hidden="true">' +
-        '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#C7B258"/><stop offset=".3" stop-color="#9A9149"/><stop offset=".62" stop-color="#6E713C"/><stop offset="1" stop-color="#4C5A31"/>' +
-        '</linearGradient></defs><path d="' + bannerPath(w, h) + '" fill="url(#' + id + ')" stroke="#E5D585" stroke-width="' + s + '"/></svg>');
-      el.classList.add('drawn');
-    });
-  };
-  drawBanners();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawBanners);
-  var resizeT;
-  window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(drawBanners, 120); });
-
-  /* Home hero: product stage that cycles through the range */
-  var stage = $('[data-stage]');
-  if (stage) {
-    var slides = $$('[data-slide]', stage);
-    var nowEl = $('[data-stage-now]', stage);
-    var cur = 0, timer = null;
-    var show = function (n) {
-      cur = (n + slides.length) % slides.length;
-      slides.forEach(function (sl, i) {
-        var on = i === cur;
-        sl.classList.toggle('on', on);
-        sl.setAttribute('aria-hidden', on ? 'false' : 'true');
-        sl.setAttribute('tabindex', on ? '0' : '-1');
-      });
-      if (nowEl) nowEl.textContent = (cur < 9 ? '0' : '') + (cur + 1);
+      count.textContent = !want.bite && !want.sweet ? '' : n === 0 ? 'None fit both. Try clearing one.' : n === 1 ? '1 date fits.' : n + ' dates fit.';
     };
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var play = function () { if (!still && !timer) timer = setInterval(function () { show(cur + 1); }, 4200); };
-    var pause = function () { clearInterval(timer); timer = null; };
-    var prev = $('[data-stage-prev]', stage), next = $('[data-stage-next]', stage);
-    if (prev) prev.addEventListener('click', function (e) { e.preventDefault(); pause(); show(cur - 1); });
-    if (next) next.addEventListener('click', function (e) { e.preventDefault(); pause(); show(cur + 1); });
-    stage.addEventListener('mouseenter', pause);
-    stage.addEventListener('mouseleave', play);
-    stage.addEventListener('focusin', pause);
-    play();
-  }
-
-  /* Home: range shelf arrows */
-  var shelf = $('[data-shelf]');
-  if (shelf) {
-    var step = function (dir) { shelf.scrollBy({ left: dir * Math.max(280, shelf.clientWidth * 0.7), behavior: 'smooth' }); };
-    var sp = $('[data-shelf-prev]'), sn = $('[data-shelf-next]');
-    if (sp) sp.addEventListener('click', function () { step(-1); });
-    if (sn) sn.addEventListener('click', function () { step(1); });
-  }
-
-  /* Home: "a handful for every moment" tabs */
-  var tabs = $$('[data-moment]');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        var panel = document.getElementById('panel-' + t.getAttribute('data-moment'));
-        if (panel) panel.hidden = !on;
+    $$('[data-finder]', finder).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var g = b.getAttribute('data-finder'), v = b.getAttribute('data-value');
+        want[g] = want[g] === v ? '' : v;
+        $$('[data-finder="' + g + '"]', finder).forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-value') === want[g])); });
+        sift();
       });
     });
-  });
+  }
 
-  /* Shop: category filter */
-  var chips = $$('[data-filter]');
-  var grid = $('[data-shop-grid]');
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var f = chip.getAttribute('data-filter');
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-      $$('.pc', grid).forEach(function (card) {
-        card.hidden = !(f === 'all' || card.getAttribute('data-cat') === f);
-        card.classList.add('in');
+  /* Recipes: category filter */
+  var filters = $('[data-filters]');
+  if (filters) {
+    filters.hidden = false;
+    var chips = $$('[data-filter]', filters), cards = $$('[data-filter-grid] > li'), told = $('[data-filter-count]');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.getAttribute('data-filter'), n = 0;
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        cards.forEach(function (li) { li.hidden = !(f === 'all' || li.getAttribute('data-cat') === f); if (!li.hidden) n++; });
+        if (told) told.textContent = n + (n === 1 ? ' recipe' : ' recipes');
       });
     });
-  });
+  }
 
-  /* Product page: mobile buy bar appears once the main button scrolls away */
-  var buybar = $('[data-buybar]');
-  var mainBuy = $('.pdp .btn-cream');
-  if (buybar && mainBuy && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      buybar.classList.toggle('show', !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
-    }).observe(mainBuy);
+  /* Product page: the pack you choose goes into the WhatsApp message */
+  var order = $('[data-order]');
+  if (order) {
+    order.addEventListener('submit', function (e) { e.preventDefault(); });
+    var setOrder = function () {
+      var picked = $('input[name="size"]:checked', order), name = order.getAttribute('data-name');
+      var text = picked && picked.value === 'bulk' ? "Hi Zunera, I'd like to ask about " + name + ' in a bulk carton.'
+        : "Hi Zunera, I'd like to order " + name + (picked ? ' (' + picked.value + ')' : '') + '.';
+      $$('[data-order-link]').forEach(function (a) { a.href = 'https://wa.me/' + order.getAttribute('data-wa') + '?text=' + encodeURIComponent(text); });
+    };
+    order.addEventListener('change', setOrder);
+    setOrder();
+    /* On phones, an order bar appears once the main button has scrolled away */
+    var bar = $('[data-order-bar]'), main = $('[data-order-main]');
+    if (bar && main && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var on = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+        bar.classList.toggle('show', on);
+        bar.setAttribute('aria-hidden', String(!on));
+        $('a', bar).tabIndex = on ? 0 : -1;
+      }).observe(main);
+    }
   }
 
   /* Forms: build a message and hand it to WhatsApp or the email app. Nothing is stored. */
@@ -175,9 +114,15 @@
         data[el.name] = data[el.name] ? data[el.name] + ', ' + v : v;
       });
       var error = $('[data-form-error]', form);
-      var ok = data.Name && (data.Phone || data.Email);
-      if (error) error.hidden = !!ok;
-      if (!ok) { var first = $('input[name="Name"]', form); if (first && !data.Name) first.focus(); return; }
+      var name = $('[name="Name"]', form), phone = $('[name="Phone"]', form), email = $('[name="Email"]', form);
+      var badMail = data.Email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.Email);
+      var bad = !data.Name ? name : badMail ? email : !data.Phone && !data.Email ? phone : null;
+      [name, phone, email].forEach(function (el) { if (el) el.removeAttribute('aria-invalid'); });
+      if (error) {
+        error.hidden = !bad;
+        error.textContent = bad === name ? 'Please add your name.' : bad === email ? 'That email address looks incomplete.' : bad ? 'Please add a phone number or an email so we can reply.' : '';
+      }
+      if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
 
       var subject = form.getAttribute('data-subject') || 'Enquiry from eatzunera.com';
       var lines = Object.keys(data).map(function (k) { return k + ': ' + data[k]; });
@@ -244,7 +189,7 @@
       var hits = find(q), shown = limit ? hits.slice(0, limit) : hits;
       box.innerHTML = hits.length
         ? '<ul>' + shown.map(function (h) {
-            return '<li><a href="' + root + h.u + '"><span class="sr-kind">' + esc(h.k) + '</span><strong>' + esc(h.t) + '</strong><small>' + esc(h.d) + '</small></a></li>';
+            return '<li><a href="' + root + h.u + '"><span class="kind">' + esc(h.k) + '</span><strong>' + esc(h.t) + '</strong><small>' + esc(h.d) + '</small></a></li>';
           }).join('') + '</ul>' + (limit && hits.length > limit ? '<a class="search-all" href="' + root + 'search.html?q=' + encodeURIComponent(q) + '">See all ' + hits.length + ' results</a>' : '')
         : '<p class="search-empty">Nothing found for “' + esc(q) + '”. Try a product, an ingredient or a recipe name.</p>';
     }).catch(function () { box.innerHTML = '<p class="search-empty">Search is not available right now.</p>'; });
@@ -260,17 +205,24 @@
   };
   if (sheet) {
     var sheetInput = wire($('form', sheet), 6);
-    /* Opening: the button pings, the page dims and the panel drops in. Closing plays it in reverse. */
+    var opener = null;
     var openSearch = function () {
-      $$('[data-search-open]').forEach(function (b) { b.classList.remove('pinging'); void b.offsetWidth; b.classList.add('pinging'); });
-      sheet.classList.remove('closing'); sheet.hidden = false; document.body.classList.add('search-open');
+      opener = document.activeElement;
+      sheet.hidden = false; document.body.classList.add('search-open');
       loadIndex(); setTimeout(function () { sheetInput.focus(); }, 60);
     };
     var closeSearch = function () {
-      if (sheet.hidden || sheet.classList.contains('closing')) return;
-      sheet.classList.add('closing');
-      setTimeout(function () { sheet.hidden = true; sheet.classList.remove('closing'); document.body.classList.remove('search-open'); }, 180);
+      if (sheet.hidden) return;
+      sheet.hidden = true; document.body.classList.remove('search-open');
+      if (opener && opener.focus) opener.focus();
     };
+    /* Keep Tab inside the open search panel */
+    sheet.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = $$('input, button, a[href]', sheet), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     $$('[data-search-open]').forEach(function (a) { a.addEventListener('click', function (e) { if ($('[data-search-page]')) return; e.preventDefault(); openSearch(); }); });
     $('[data-search-close]', sheet).addEventListener('click', closeSearch);
     sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSearch(); });
