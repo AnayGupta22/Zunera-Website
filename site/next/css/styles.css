@@ -165,7 +165,7 @@ label.chip input:focus-visible + span { outline: 3px solid var(--deep); outline-
   .duo-flip .duo-photo { order: 2; }
 }
 .opening { position: relative; overflow: hidden; background: var(--sand); padding: 104px 0 44px; }
-.opening-art { position: absolute; top: 0; right: 0; width: 118px; }
+.opening-art { position: absolute; top: 0; right: 0; width: clamp(100px, 29vw, 150px); }
 .opening .lead { margin-top: 16px; color: var(--ink); }
 .opening .btns, .opening .chips { margin-top: 26px; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }

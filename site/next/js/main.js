@@ -81,11 +81,11 @@
     var bar = $('[data-order-bar]'), main = $('[data-order-main]');
     if (bar && main && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        var on = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+        var on = !entries[entries.length - 1].isIntersecting;
         bar.classList.toggle('show', on);
         bar.setAttribute('aria-hidden', String(!on));
         $('a', bar).tabIndex = on ? 0 : -1;
-      }).observe(main);
+      }, { rootMargin: '0px 0px 100000px 0px' }).observe(main); /* the margin counts everything below as in view */
     }
   }
 
@@ -170,10 +170,11 @@
     var terms = norm(q).split(/\s+/).filter(Boolean);
     if (!terms.length) return [];
     return index.map(function (row) {
-      var title = ' ' + norm(row.t), rest = ' ' + norm(row.k + ' ' + row.d + ' ' + row.x), score = 0;
+      var title = ' ' + norm(row.t), names = ' ' + norm(row.n) + ' ', rest = ' ' + norm(row.k + ' ' + row.d + ' ' + row.x), score = 0;
       for (var i = 0; i < terms.length; i++) {
         var t = terms[i], w = ' ' + t;
-        if (title.indexOf(w) > -1) score += 10;
+        if (names.indexOf(w + ' ') > -1) score += 12;
+        else if (title.indexOf(w) > -1 || names.indexOf(w) > -1) score += 10;
         else if (title.indexOf(t) > -1) score += 6;
         else if (rest.indexOf(w) > -1) score += 3;
         else if (t.length > 3 && rest.indexOf(t) > -1) score += 1;
