@@ -279,7 +279,7 @@ ${made.length ? `
 /* ---------- our story ---------- */
 
 function about({ site, products, root }) {
-  const order = ['Saudi Arabia', 'Iran', 'UAE', 'Oman', 'Tunisia', 'Afghanistan', 'California, USA', 'India', 'Chile & Kashmir'];
+  const order = ['Saudi Arabia', 'Jordan', 'Iran', 'UAE', 'Oman', 'Tunisia', 'Afghanistan', 'California, USA', 'India', 'Chile & Kashmir'];
   const from = order.map((o) => [o, products.filter((p) => p.origin === o)]).filter((x) => x[1].length);
   return `
 ${open(root, 'WE BRING THE SOURCE *closer.*', 'Zunera began with Ajwa dates from Saudi Arabia. Today we import, pack and supply dates and dry fruits from Iran, Oman, Afghanistan and beyond.')}
