@@ -5,17 +5,21 @@
     "title": "AJWA *dates*",
     "category": "dates",
     "origin": "Saudi Arabia",
+    "badge": "Now available",
+    "image": "assets/img/ajwa.jpg",
+    "imageAlt": "A bowl of dark Ajwa dates in front of gold and green Zunera gift boxes",
+    "photoBrief": "",
     "short": "Dark, soft and gently sweet.",
-    "description": "The small, dark date of Madinah. Ours are chosen at origin in Saudi Arabia, brought to India, then sorted and packed. Soft all the way through, with a gentle sweetness that never turns sticky.",
+    "description": "An exceptional harvest, carefully handpicked for you. Our Ajwa dates are selected at origin in Saudi Arabia, brought to India, then sorted by hand and packed so that every date in the box is one we would serve ourselves.",
     "notes": {
       "Taste": "Mellow, raisin-like sweetness with a hint of cocoa.",
       "Texture": "Soft and fine, with a tender skin.",
       "Best with": "Warm milk, black coffee, or simply on their own."
     },
     "enjoy": [
-      "Have two or three with black coffee, or to open your fast.",
-      "Serve them whole: they are small, dark and easy to share.",
-      "Chop into sheer khurma for Eid."
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
     ],
     "sizes": [
       "200 g pouch",
@@ -24,17 +28,14 @@
     ],
     "storage": "Store in a cool, dry place. Refrigerate after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Ajwa+Dates",
+    "color": "#E2A93B",
+    "on": "ink",
     "factSources": [
       {
         "name": "Saudipedia: Ajwa dates",
         "url": "https://saudipedia.com/en/ajwa-dates"
       }
-    ],
-    "aka": "",
-    "bite": [
-      "soft"
-    ],
-    "sweet": "light"
+    ]
   },
   {
     "slug": "medjool-dates",
@@ -42,17 +43,21 @@
     "title": "MEDJOOL *dates*",
     "category": "dates",
     "origin": "Jordan",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera Medjool box open on travertine, large amber-brown dates, a few split to show the flesh. Warm side light. Portrait 4:5.",
     "short": "Large, caramel-soft and generous.",
-    "description": "The big one. Medjool dates are picked for size and for soft, caramel-like flesh, which makes them the date to stuff, to gift, or to have in place of dessert.",
+    "description": "Medjool dates chosen for size and a soft, caramel-like flesh. We grade every lot by size and moisture, then pack them so each date arrives whole and tender.",
     "notes": {
       "Taste": "Rich caramel and honey.",
       "Texture": "Thick, soft and almost fudgy.",
       "Best with": "Nut butter, cheese, or black coffee."
     },
     "enjoy": [
-      "Slit, pit and fill with almond butter or a walnut half.",
-      "Blend one into a milkshake in place of sugar.",
-      "Chop into dry fruit laddoos, where the soft flesh holds everything together."
+      "Pit and fill with almond butter or a walnut half.",
+      "Blend into milkshakes and smoothies for natural sweetness.",
+      "Chop into salads, tagines and baking."
     ],
     "sizes": [
       "200 g pouch",
@@ -60,190 +65,8 @@
     ],
     "storage": "Store in a cool, dry place. Refrigerate after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Medjool+Dates",
-    "aka": "",
-    "bite": [
-      "soft"
-    ],
-    "sweet": "rich"
-  },
-  {
-    "slug": "kalmi-dates",
-    "name": "Kalmi Dates",
-    "title": "KALMI *dates*",
-    "category": "dates",
-    "origin": "Saudi Arabia",
-    "short": "Dark, soft and balanced.",
-    "description": "Kalmi dates, also known as Safawi, come from Madinah. Medium to long and very dark, almost black, they are soft and moist with a balanced sweetness, and one of the most widely eaten dates in India.",
-    "notes": {
-      "Taste": "Balanced and mildly sweet.",
-      "Texture": "Soft and moist.",
-      "Best with": "Warm milk or black coffee."
-    },
-    "enjoy": [
-      "Have two or three with warm milk.",
-      "Use them in dry fruit laddoos in place of sugar.",
-      "Chop into an eggless date and walnut cake."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Kalmi+Dates",
-    "factSources": [
-      {
-        "name": "Darussalam: Kalmi dates",
-        "url": "https://darussalam.pk/food-items/kalmi-dates-1-kg/"
-      }
-    ],
-    "aka": "Safawi",
-    "bite": [
-      "soft"
-    ],
-    "sweet": "balanced"
-  },
-  {
-    "slug": "mazafati-dates",
-    "name": "Mazafati Dates",
-    "title": "MAZAFATI *dates*",
-    "category": "dates",
-    "origin": "Iran",
-    "short": "Soft, dark and juicy.",
-    "description": "Mazafati dates come from Iran, and in India you may know them as Kimia. Very dark skin, soft and moist flesh, and a texture closer to fresh fruit than to a dried date. Keep them cold.",
-    "notes": {
-      "Taste": "Rich and sweet, with a hint of chocolate.",
-      "Texture": "Soft, moist and juicy.",
-      "Best with": "Cold milk, or straight from the fridge."
-    },
-    "enjoy": [
-      "Keep them in the fridge and eat them cold.",
-      "Roll the soft flesh in cocoa for quick truffles.",
-      "Blend with cold milk and a few cashews."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Keep refrigerated.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Mazafati+Dates",
-    "factSources": [
-      {
-        "name": "Amoot Iranian: Mazafati date",
-        "url": "https://amootiranian.com/mazafati-date/"
-      }
-    ],
-    "aka": "Kimia",
-    "bite": [
-      "soft"
-    ],
-    "sweet": "rich"
-  },
-  {
-    "slug": "amber-dates",
-    "name": "Amber Dates",
-    "title": "AMBER *dates*",
-    "category": "dates",
-    "origin": "Saudi Arabia",
-    "short": "Large, fleshy and mildly sweet.",
-    "description": "Amber dates, also called Anbara, are known as one of the largest dates of Madinah. Plump and fleshy, with a small seed for their size and a mild sweetness.",
-    "notes": {
-      "Taste": "Mild to medium sweetness.",
-      "Texture": "Plump, fleshy and soft.",
-      "Best with": "Black coffee or a glass of milk."
-    },
-    "enjoy": [
-      "Put out a few on a plate for guests: they are big enough to be the whole dessert.",
-      "Pit and fill with a pistachio or a little cream cheese.",
-      "Cook down into a filling for ma'amoul."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Amber+Dates",
-    "factSources": [
-      {
-        "name": "Saudipedia: Anbara dates",
-        "url": "https://saudipedia.com/en/anbara-dates"
-      }
-    ],
-    "aka": "Anbara",
-    "bite": [
-      "soft"
-    ],
-    "sweet": "balanced"
-  },
-  {
-    "slug": "mabroom-dates",
-    "name": "Mabroom Dates",
-    "title": "MABROOM *dates*",
-    "category": "dates",
-    "origin": "Saudi Arabia",
-    "short": "Long, slender and chewy.",
-    "description": "Mabroom dates are long and slim, with a reddish-brown skin. They are semi-dry and chewy rather than sticky, with a mellow sweetness.",
-    "notes": {
-      "Taste": "Mellow and toffee-like.",
-      "Texture": "Firm and chewy.",
-      "Best with": "Black coffee or a handful of nuts."
-    },
-    "enjoy": [
-      "Take your time with them. They are long, chewy and not sticky.",
-      "Slice into dry fruit barfi, where they keep their bite.",
-      "Pair with a handful of roasted nuts."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Mabroom+Dates",
-    "factSources": [
-      {
-        "name": "Wikipedia: Mabroom",
-        "url": "https://en.wikipedia.org/wiki/Mabroom"
-      },
-      {
-        "name": "Saudipedia: Mabroom date",
-        "url": "https://saudipedia.com/en/mabroom-date"
-      }
-    ],
-    "aka": "",
-    "bite": [
-      "chewy"
-    ],
-    "sweet": "balanced"
-  },
-  {
-    "slug": "khalas-dates",
-    "name": "Khalas Dates",
-    "title": "KHALAS *dates*",
-    "category": "dates",
-    "origin": "UAE",
-    "short": "Golden-brown with a caramel flavour.",
-    "description": "Khalas dates are amber to dark brown, soft and fleshy, with a flavour often described as caramel and butterscotch. You will find them at almost every gathering in the Gulf.",
-    "notes": {
-      "Taste": "Caramel and butterscotch.",
-      "Texture": "Soft and smooth.",
-      "Best with": "Arabic coffee or black tea."
-    },
-    "enjoy": [
-      "Serve with Arabic coffee, the way the Gulf does.",
-      "Mash into a smooth filling for ma'amoul.",
-      "Warm a few in butter and spoon over ice cream."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Khalas+Dates",
-    "factSources": [
-      {
-        "name": "Saudipedia: Khalas dates",
-        "url": "https://saudipedia.com/en/khalas-dates"
-      }
-    ],
-    "aka": "",
-    "bite": [
-      "soft"
-    ],
-    "sweet": "rich"
+    "color": "#F4DFAE",
+    "on": "ink"
   },
   {
     "slug": "sukkari-rutab-dates",
@@ -251,6 +74,10 @@
     "title": "SUKKARI RUTAB *dates*",
     "category": "dates",
     "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of soft golden Sukkari Rutab dates on linen. Warm side light. Portrait 4:5.",
     "short": "Golden, soft and very sweet.",
     "description": "Sukkari takes its name from sukkar, the Arabic word for sugar. Rutab is the soft, ripe stage of the date, before it dries further, so these are golden, moist and melt in the mouth.",
     "notes": {
@@ -259,15 +86,17 @@
       "Best with": "Black coffee or plain yoghurt."
     },
     "enjoy": [
-      "Eat them cold, straight from the fridge.",
-      "Serve beside Saudi coffee, which has no sugar of its own.",
-      "Mash one into plain yoghurt."
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
     ],
     "sizes": [
       "200 g pouch"
     ],
     "storage": "Keep refrigerated.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Sukkari+Rutab+Dates",
+    "color": "#3F5A44",
+    "on": "cream",
     "factSources": [
       {
         "name": "Al Madni Trader: Sukkari dates",
@@ -277,13 +106,79 @@
         "name": "FAO: date ripening stages",
         "url": "https://www.fao.org/3/t0681E/t0681e03.htm"
       }
+    ]
+  },
+  {
+    "slug": "amber-dates",
+    "name": "Amber Dates",
+    "title": "AMBER *dates*",
+    "category": "dates",
+    "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of large dark-brown Amber dates on linen. Warm side light. Portrait 4:5.",
+    "short": "Large, fleshy and mildly sweet.",
+    "description": "Amber dates, also called Anbara, are known as one of the largest dates of Madinah. Plump and fleshy, with a small seed for their size and a mild sweetness.",
+    "notes": {
+      "Taste": "Mild to medium sweetness.",
+      "Texture": "Plump, fleshy and soft.",
+      "Best with": "Black coffee or a glass of milk."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
     ],
-    "aka": "",
-    "bite": [
-      "soft"
+    "sizes": [
+      "200 g pouch"
     ],
-    "sweet": "rich",
-    "photo": "Sukkari Rutab dates served with Saudi coffee"
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Amber+Dates",
+    "color": "#E8B07A",
+    "on": "ink",
+    "factSources": [
+      {
+        "name": "Saudipedia: Anbara dates",
+        "url": "https://saudipedia.com/en/anbara-dates"
+      }
+    ]
+  },
+  {
+    "slug": "mazafati-dates",
+    "name": "Mazafati Dates",
+    "title": "MAZAFATI *dates*",
+    "category": "dates",
+    "origin": "Iran",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of glossy, near-black Mazafati dates on linen. Warm side light. Portrait 4:5.",
+    "short": "Soft, dark and juicy.",
+    "description": "Mazafati dates come from Iran and are known for their very dark skin and soft, moist flesh. Rich and sweet, with a texture closer to fresh fruit than to a dried date.",
+    "notes": {
+      "Taste": "Rich and sweet, with a hint of chocolate.",
+      "Texture": "Soft, moist and juicy.",
+      "Best with": "Cold milk, or straight from the fridge."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
+    ],
+    "sizes": [
+      "200 g pouch"
+    ],
+    "storage": "Keep refrigerated.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Mazafati+Dates",
+    "color": "#C26A43",
+    "on": "cream",
+    "factSources": [
+      {
+        "name": "Amoot Iranian: Mazafati date",
+        "url": "https://amootiranian.com/mazafati-date/"
+      }
+    ]
   },
   {
     "slug": "sugai-dates",
@@ -291,6 +186,10 @@
     "title": "SUGAI *dates*",
     "category": "dates",
     "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of two-tone Sugai dates, golden tips and dark bases on linen. Warm side light. Portrait 4:5.",
     "short": "Two-tone, with a crisp golden tip.",
     "description": "Sugai dates are easy to spot: a dark, soft base and a lighter, crisper tip. That mix of textures, and a sweetness that is never heavy, makes them a favourite across Saudi Arabia.",
     "notes": {
@@ -299,15 +198,17 @@
       "Best with": "Arabic coffee or green tea."
     },
     "enjoy": [
-      "Eat them in two bites and notice the crisp tip.",
-      "Serve with Arabic coffee or green tea.",
-      "Slice across so each piece has both textures, and scatter over oats."
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
     ],
     "sizes": [
       "200 g pouch"
     ],
     "storage": "Store in a cool, dry place. Refrigerate after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Sugai+Dates",
+    "color": "#A7B46B",
+    "on": "ink",
     "factSources": [
       {
         "name": "Saudipedia: Sagai dates",
@@ -317,228 +218,18 @@
         "name": "Almarai: Sagai dates",
         "url": "https://www.almarai.com/en/brands/almira/dates/dates/sagai-dates"
       }
-    ],
-    "aka": "Sagai",
-    "bite": [
-      "soft",
-      "firm"
-    ],
-    "sweet": "light"
-  },
-  {
-    "slug": "fard-dates",
-    "name": "Fard Dates",
-    "title": "FARD *dates*",
-    "category": "dates",
-    "origin": "Oman",
-    "short": "Small, dark and slightly chewy.",
-    "description": "Fard dates are widely grown in Oman. Small, dark and glossy, with a small seed and a firm, slightly chewy bite, they travel well and keep their shape.",
-    "notes": {
-      "Taste": "Naturally sweet.",
-      "Texture": "Firm and slightly chewy.",
-      "Best with": "Chai, or chopped into oats."
-    },
-    "enjoy": [
-      "Pack them for travel. They keep their shape.",
-      "Simmer into imli khajur chutney for chaat.",
-      "Chop into oats, where they stay in clean pieces."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Fard+Dates",
-    "factSources": [
-      {
-        "name": "Wikipedia: Fard (date)",
-        "url": "https://en.wikipedia.org/wiki/Fard_(date)"
-      },
-      {
-        "name": "NPR: dates in Oman",
-        "url": "https://www.kcur.org/2017-05-11/a-love-affair-with-dates-the-fruit-at-the-cultural-heart-of-oman"
-      }
-    ],
-    "aka": "",
-    "bite": [
-      "firm",
-      "chewy"
-    ],
-    "sweet": "balanced"
-  },
-  {
-    "slug": "mashrook-dates",
-    "name": "Mashrook Dates",
-    "title": "MASHROOK *dates*",
-    "category": "dates",
-    "origin": "Saudi Arabia",
-    "short": "Soft, moist and caramel-sweet.",
-    "description": "Mashrook dates come from Madinah. Medium-sized and dark brown to reddish-brown, they have soft, moist flesh and a caramel-like sweetness.",
-    "notes": {
-      "Taste": "Caramel-sweet.",
-      "Texture": "Soft, moist and a little sticky.",
-      "Best with": "Chai or black coffee."
-    },
-    "enjoy": [
-      "Serve with chai or black coffee.",
-      "Fold into a date and walnut cake for a moist crumb.",
-      "Press into date rolls: the flesh is soft and a little sticky."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Mashrook+Dates",
-    "factSources": [
-      {
-        "name": "Sahari Dates: Mashrook",
-        "url": "https://saharidates.com/product/mashrook-dates/"
-      }
-    ],
-    "aka": "",
-    "bite": [
-      "soft"
-    ],
-    "sweet": "rich"
-  },
-  {
-    "slug": "rabia-dates",
-    "name": "Rabia Dates",
-    "title": "RABIA *dates*",
-    "category": "dates",
-    "origin": "Saudi Arabia",
-    "short": "Small, reddish-brown and naturally sweet.",
-    "description": "Rabia dates are small, reddish-brown dates from Saudi Arabia, and a popular everyday khajoor in India.",
-    "notes": {
-      "Taste": "Naturally sweet.",
-      "Texture": "Small and easy to eat whole.",
-      "Best with": "Black coffee or chai."
-    },
-    "enjoy": [
-      "Eat them whole with chai.",
-      "Chop finely for date rolls and barfi.",
-      "Blend into chocolate date truffles."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Rabia+Dates",
-    "factSources": [
-      {
-        "name": "Amazon.in listing: Rabia dates",
-        "url": "https://www.amazon.in/Nabat-Dates-Premium-Arabian-Naturally/dp/B0GSK7XHYL"
-      }
-    ],
-    "aka": "",
-    "bite": [
-      "soft"
-    ],
-    "sweet": "balanced"
-  },
-  {
-    "slug": "khudri-dates",
-    "name": "Khudri Dates",
-    "title": "KHUDRI *dates*",
-    "category": "dates",
-    "origin": "Saudi Arabia",
-    "short": "Dark, chewy and good for every day.",
-    "description": "Khudri dates are oblong and dark reddish-brown, with a chewy, slightly firm texture. They are one of Saudi Arabia's most widely exported dates.",
-    "notes": {
-      "Taste": "Naturally sweet.",
-      "Texture": "Chewy and slightly firm.",
-      "Best with": "A glass of milk or a bowl of oats."
-    },
-    "enjoy": [
-      "Keep a box open in the kitchen for every day.",
-      "Simmer with tamarind for imli khajur chutney.",
-      "Chop into a bowl of oats or dalia."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Khudri+Dates",
-    "factSources": [
-      {
-        "name": "House of Saud: Saudi dates guide",
-        "url": "https://houseofsaud.com/travel/saudi-dates-guide/"
-      }
-    ],
-    "aka": "",
-    "bite": [
-      "chewy"
-    ],
-    "sweet": "balanced"
-  },
-  {
-    "slug": "rabbi-dates",
-    "name": "Rabbi Dates",
-    "title": "RABBI *dates*",
-    "category": "dates",
-    "origin": "Iran",
-    "short": "Long, dark and semi-dry.",
-    "description": "Rabbi dates come from Iran's Sistan and Baluchestan province. Long and near-black with a slight shine, they are semi-dry yet soft, with a gentle chew.",
-    "notes": {
-      "Taste": "Gently sweet.",
-      "Texture": "Semi-dry but soft, with a gentle chew.",
-      "Best with": "Chai or a handful of nuts."
-    },
-    "enjoy": [
-      "Good for anyone who finds most dates too sweet.",
-      "Cook into a Bengali tomato khejur chutney.",
-      "Blend into a homemade date paste to use in place of sugar."
-    ],
-    "sizes": [
-      "200 g pouch"
-    ],
-    "storage": "Store in a cool, dry place. Refrigerate after opening.",
-    "amazon": "https://www.amazon.in/s?k=Zunera+Rabbi+Dates",
-    "factSources": [
-      {
-        "name": "Wikipedia: Rabbi (date)",
-        "url": "https://en.wikipedia.org/wiki/Rabbi_(date)"
-      }
-    ],
-    "aka": "",
-    "bite": [
-      "chewy"
-    ],
-    "sweet": "light"
-  },
-  {
-    "slug": "chuara",
-    "name": "Chuara (Dry Dates)",
-    "title": "CHUARA, THE *dry date*",
-    "category": "dates",
-    "origin": "",
-    "aka": "Chhuhara, kharik",
-    "bite": [
-      "firm"
-    ],
-    "sweet": "balanced",
-    "short": "Pale, wrinkled and fully dried.",
-    "description": "Chuara is the date dried all the way: pale, wrinkled and hard. Soak it in water or warm milk and it softens into something chewy and quietly sweet. It is the date for winter milk and for sheer khurma.",
-    "notes": {
-      "Taste": "Mild and mellow.",
-      "Texture": "Hard when dry, chewy once soaked.",
-      "Best with": "Warm milk, after a night of soaking."
-    },
-    "enjoy": [
-      "Soak overnight, then simmer in milk.",
-      "Slice the soaked dates into sheer khurma.",
-      "Pit, soak and cook into a chutney."
-    ],
-    "sizes": [],
-    "storage": "Store in an airtight container in a cool, dry place.",
-    "amazon": "",
-    "photo": "Chuara (Dry Dates), close up"
+    ]
   },
   {
     "slug": "deglet-nour-dates",
-    "name": "Deglet Nour Dates",
+    "name": "Tunisian Deglet Nour Dates",
     "title": "DEGLET NOUR *dates*",
     "category": "dates",
     "origin": "Tunisia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of translucent golden Deglet Nour dates, some still on the stem on linen. Warm side light. Portrait 4:5.",
     "short": "Translucent, golden and delicate.",
     "description": "Deglet Nour translates as 'date of light', after the way the ripe fruit glows golden when held up to the sun. Semi-dry, with a delicate, honey-like sweetness.",
     "notes": {
@@ -547,27 +238,23 @@
       "Best with": "Cheese boards, salads and baking."
     },
     "enjoy": [
-      "Slice into a salad with orange and almonds.",
-      "Bake into cakes and breads, where the pieces hold their shape.",
-      "Serve with cheese and a few nuts."
+      "Slice into salads with walnuts and greens.",
+      "Bake into cakes, breads and cookies.",
+      "Serve with cheese and a few almonds."
     ],
     "sizes": [
       "200 g pouch"
     ],
     "storage": "Store in a cool, dry place. Refrigerate after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Tunisian+Deglet+Nour+Dates",
+    "color": "#7A4A5C",
+    "on": "cream",
     "factSources": [
       {
         "name": "Wikipedia: Deglet Nour",
         "url": "https://en.wikipedia.org/wiki/Deglet_Nour"
       }
-    ],
-    "aka": "",
-    "bite": [
-      "chewy"
-    ],
-    "sweet": "light",
-    "photo": "Deglet Nour dates in a spiced orange salad"
+    ]
   },
   {
     "slug": "sukkari-mufatal-dates",
@@ -575,6 +262,10 @@
     "title": "SUKKARI MUFATAL *dates*",
     "category": "dates",
     "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of firm, wrinkled, golden-brown Sukkari Mufatal dates on linen. Warm side light. Square 1:1.",
     "short": "Firm, wrinkled and naturally sweet.",
     "description": "Mufatal is a traditional way of drying Sukkari dates. It leaves them firmer than soft Sukkari, with a slightly crunchy, wrinkled skin, while keeping the sweetness Sukkari is named for.",
     "notes": {
@@ -583,15 +274,17 @@
       "Best with": "Bitter coffee or strong chai."
     },
     "enjoy": [
-      "Have one or two with strong chai or bitter coffee.",
-      "Chop into dry fruit milkshakes for a caramel note.",
-      "Carry a handful: they are firm and not sticky."
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
     ],
     "sizes": [
       "200 g pouch"
     ],
     "storage": "Store in a cool, dry place. Refrigerate after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Sukkari+Mufatal+Dates",
+    "color": "#8E3F2B",
+    "on": "cream",
     "factSources": [
       {
         "name": "Datlex: Sukkari Mufattal",
@@ -601,12 +294,227 @@
         "name": "Prophetic Blends: Sukkari Mufattal",
         "url": "https://propheticblends.co.uk/products/premium-sukkari-dates"
       }
+    ]
+  },
+  {
+    "slug": "mabroom-dates",
+    "name": "Mabroom Dates",
+    "title": "MABROOM *dates*",
+    "category": "dates",
+    "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of long, slender reddish-brown Mabroom dates on linen. Warm side light. Portrait 4:5.",
+    "short": "Long, slender and chewy.",
+    "description": "Mabroom dates are long and slim, with a reddish-brown skin. They are semi-dry and chewy rather than sticky, with a mellow sweetness.",
+    "notes": {
+      "Taste": "Mellow and toffee-like.",
+      "Texture": "Firm and chewy.",
+      "Best with": "Black coffee or a handful of nuts."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
     ],
-    "aka": "",
-    "bite": [
-      "firm"
+    "sizes": [
+      "200 g pouch"
     ],
-    "sweet": "rich"
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Mabroom+Dates",
+    "color": "#F0D3A8",
+    "on": "ink",
+    "factSources": [
+      {
+        "name": "Wikipedia: Mabroom",
+        "url": "https://en.wikipedia.org/wiki/Mabroom"
+      },
+      {
+        "name": "Saudipedia: Mabroom date",
+        "url": "https://saudipedia.com/en/mabroom-date"
+      }
+    ]
+  },
+  {
+    "slug": "kalmi-dates",
+    "name": "Kalmi Dates",
+    "title": "KALMI *dates*",
+    "category": "dates",
+    "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of long, very dark Kalmi dates on linen. Warm side light. Portrait 4:5.",
+    "short": "Dark, soft and balanced.",
+    "description": "Kalmi dates, also known as Safawi, come from Madinah. Medium to long and very dark, almost black, they are soft and moist with a balanced sweetness, and one of the most widely eaten dates in India.",
+    "notes": {
+      "Taste": "Balanced and mildly sweet.",
+      "Texture": "Soft and moist.",
+      "Best with": "Warm milk or black coffee."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
+    ],
+    "sizes": [
+      "200 g pouch"
+    ],
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Kalmi+Dates",
+    "color": "#D9A35B",
+    "on": "ink",
+    "factSources": [
+      {
+        "name": "Darussalam: Kalmi dates",
+        "url": "https://darussalam.pk/food-items/kalmi-dates-1-kg/"
+      }
+    ]
+  },
+  {
+    "slug": "khalas-dates",
+    "name": "Khalas Dates",
+    "title": "KHALAS *dates*",
+    "category": "dates",
+    "origin": "UAE",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of amber, golden-brown Khalas dates on linen. Warm side light. Portrait 4:5.",
+    "short": "Golden-brown with a caramel flavour.",
+    "description": "Khalas dates are amber to dark brown, soft and fleshy, with a flavour often described as caramel and butterscotch. You will find them at almost every gathering in the Gulf.",
+    "notes": {
+      "Taste": "Caramel and butterscotch.",
+      "Texture": "Soft and smooth.",
+      "Best with": "Arabic coffee or black tea."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
+    ],
+    "sizes": [
+      "200 g pouch"
+    ],
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Khalas+Dates",
+    "color": "#5A3A2A",
+    "on": "cream",
+    "factSources": [
+      {
+        "name": "Saudipedia: Khalas dates",
+        "url": "https://saudipedia.com/en/khalas-dates"
+      }
+    ]
+  },
+  {
+    "slug": "khudri-dates",
+    "name": "Khudri Dates",
+    "title": "KHUDRI *dates*",
+    "category": "dates",
+    "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of oblong, dark-brown Khudri dates on linen. Warm side light. Portrait 4:5.",
+    "short": "Dark, chewy and good for every day.",
+    "description": "Khudri dates are oblong and dark reddish-brown, with a chewy, slightly firm texture. They are one of Saudi Arabia's most widely exported dates.",
+    "notes": {
+      "Taste": "Naturally sweet.",
+      "Texture": "Chewy and slightly firm.",
+      "Best with": "A glass of milk or a bowl of oats."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
+    ],
+    "sizes": [
+      "200 g pouch"
+    ],
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Khudri+Dates",
+    "color": "#B9C48A",
+    "on": "ink",
+    "factSources": [
+      {
+        "name": "House of Saud: Saudi dates guide",
+        "url": "https://houseofsaud.com/travel/saudi-dates-guide/"
+      }
+    ]
+  },
+  {
+    "slug": "rabia-dates",
+    "name": "Rabia Dates",
+    "title": "RABIA *dates*",
+    "category": "dates",
+    "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of small, brownish-black Rabia dates on linen. Warm side light. Square 1:1.",
+    "short": "Small, dark and naturally sweet.",
+    "description": "Rabia dates are small, brownish-black dates from Saudi Arabia, and a popular everyday khajoor in India.",
+    "notes": {
+      "Taste": "Naturally sweet.",
+      "Texture": "Small and easy to eat whole.",
+      "Best with": "Black coffee or chai."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
+    ],
+    "sizes": [
+      "200 g pouch"
+    ],
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Rabia+Dates",
+    "color": "#C98B6B",
+    "on": "ink",
+    "factSources": [
+      {
+        "name": "Amazon.in listing: Rabia dates",
+        "url": "https://www.amazon.in/Nabat-Dates-Premium-Arabian-Naturally/dp/B0GSK7XHYL"
+      }
+    ]
+  },
+  {
+    "slug": "rabbi-dates",
+    "name": "Rabbi Dates",
+    "title": "RABBI *dates*",
+    "category": "dates",
+    "origin": "Iran",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of long, near-black, slightly shiny Rabbi dates on linen. Warm side light. Square 1:1.",
+    "short": "Long, dark and semi-dry.",
+    "description": "Rabbi dates come from Iran's Sistan and Baluchestan province. Long and near-black with a slight shine, they are semi-dry yet soft, with a gentle chew.",
+    "notes": {
+      "Taste": "Gently sweet.",
+      "Texture": "Semi-dry but soft, with a gentle chew.",
+      "Best with": "Chai or a handful of nuts."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
+    ],
+    "sizes": [
+      "200 g pouch"
+    ],
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Rabbi+Dates",
+    "color": "#D7B98E",
+    "on": "ink",
+    "factSources": [
+      {
+        "name": "Wikipedia: Rabbi (date)",
+        "url": "https://en.wikipedia.org/wiki/Rabbi_(date)"
+      }
+    ]
   },
   {
     "slug": "sufri-dates",
@@ -614,6 +522,10 @@
     "title": "SUFRI *dates*",
     "category": "dates",
     "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of golden-brown Sufri dates on linen. Warm side light. Square 1:1.",
     "short": "Golden-brown, chewy and lightly sweet.",
     "description": "Sufri dates are golden-brown and chewy, with a lighter sweetness than many other varieties, so they suit anyone who likes a gentler date.",
     "notes": {
@@ -622,26 +534,99 @@
       "Best with": "Green tea or black coffee."
     },
     "enjoy": [
-      "Have a few with green tea in the afternoon.",
-      "Cook down as a gently sweet filling for ma'amoul.",
-      "Chop into granola or trail mix."
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
     ],
     "sizes": [
       "200 g pouch"
     ],
     "storage": "Store in a cool, dry place. Refrigerate after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Sufri+Dates",
+    "color": "#2F4A3A",
+    "on": "cream",
     "factSources": [
       {
         "name": "Kings Madina Dates: Sufri",
         "url": "https://kingsmadinadates.com/product/sufri/"
       }
+    ]
+  },
+  {
+    "slug": "mashrook-dates",
+    "name": "Mashrook Dates",
+    "title": "MASHROOK *dates*",
+    "category": "dates",
+    "origin": "Saudi Arabia",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of soft, glossy, dark reddish-brown Mashrook dates on linen. Warm side light. Square 1:1.",
+    "short": "Soft, moist and caramel-sweet.",
+    "description": "Mashrook dates come from Madinah. Medium-sized and dark brown to reddish-brown, they have soft, moist flesh and a caramel-like sweetness.",
+    "notes": {
+      "Taste": "Caramel-sweet.",
+      "Texture": "Soft, moist and a little sticky.",
+      "Best with": "Chai or black coffee."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
     ],
-    "aka": "",
-    "bite": [
-      "chewy"
+    "sizes": [
+      "200 g pouch"
     ],
-    "sweet": "light"
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Mashrook+Dates",
+    "color": "#E3A68C",
+    "on": "ink",
+    "factSources": [
+      {
+        "name": "Sahari Dates: Mashrook",
+        "url": "https://saharidates.com/product/mashrook-dates/"
+      }
+    ]
+  },
+  {
+    "slug": "fard-dates",
+    "name": "Fard Dates",
+    "title": "FARD *dates*",
+    "category": "dates",
+    "origin": "Oman",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pouch with a bowl of small, dark, near-black Fard dates on linen. Warm side light. Square 1:1.",
+    "short": "Small, dark and slightly chewy.",
+    "description": "Fard dates are widely grown in Oman. Small and dark brown to near-black, with a small seed and a firm, slightly chewy bite, they travel well and keep their shape.",
+    "notes": {
+      "Taste": "Naturally sweet.",
+      "Texture": "Firm and slightly chewy.",
+      "Best with": "Chai, or chopped into oats."
+    },
+    "enjoy": [
+      "Open your fast or your morning with two or three.",
+      "Stuff with an almond or pistachio for an easy sweet.",
+      "Chop into oats, laddoos or a bowl of curd."
+    ],
+    "sizes": [
+      "200 g pouch"
+    ],
+    "storage": "Store in a cool, dry place. Refrigerate after opening.",
+    "amazon": "https://www.amazon.in/s?k=Zunera+Fard+Dates",
+    "color": "#C9B48A",
+    "on": "ink",
+    "factSources": [
+      {
+        "name": "Wikipedia: Fard (date)",
+        "url": "https://en.wikipedia.org/wiki/Fard_(date)"
+      },
+      {
+        "name": "NPR: dates in Oman",
+        "url": "https://www.kcur.org/2017-05-11/a-love-affair-with-dates-the-fruit-at-the-cultural-heart-of-oman"
+      }
+    ]
   },
   {
     "slug": "almonds",
@@ -649,8 +634,12 @@
     "title": "WHOLE *almonds*",
     "category": "nuts",
     "origin": "California, USA",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera almond pouch standing on travertine with a stone bowl of whole almonds beside it. Warm, golden-hour side light. Portrait 4:5.",
     "short": "Crisp, clean and evenly sized.",
-    "description": "Whole almonds chosen for size and snap. Each lot is sorted for even kernels, so the last handful in the pouch is as crisp as the first.",
+    "description": "Whole almonds chosen for size and snap. We sort each lot for uniform kernels and pack them fresh, so the last handful in the pouch is as crisp as the first.",
     "notes": {
       "Taste": "Clean and nutty with a light natural sweetness.",
       "Texture": "Firm bite, crisp snap.",
@@ -666,8 +655,8 @@
     ],
     "storage": "Store in an airtight container in a cool, dry place.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Almonds",
-    "aka": "Badam",
-    "photo": "Almonds, close up"
+    "color": "#47561E",
+    "on": "cream"
   },
   {
     "slug": "cashews",
@@ -675,8 +664,12 @@
     "title": "WHOLE *cashews*",
     "category": "nuts",
     "origin": "India",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera cashew pouch with a wicker basket of whole white cashews, linen drape behind. Soft warm light. Portrait 4:5.",
     "short": "Whole, creamy and ivory-white.",
-    "description": "Whole cashews graded for colour and size, and sorted to keep broken pieces out of the pack. What you pour into the bowl looks as good as it tastes.",
+    "description": "Whole cashews graded for colour and size. Sorted to keep broken pieces out of the pack, so what you pour into the bowl looks as good as it tastes.",
     "notes": {
       "Taste": "Buttery and mildly sweet.",
       "Texture": "Creamy with a gentle crunch.",
@@ -692,8 +685,8 @@
     ],
     "storage": "Store in an airtight container in a cool, dry place.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Cashews",
-    "aka": "Kaju",
-    "photo": "Cashews, close up"
+    "color": "#A84E33",
+    "on": "cream"
   },
   {
     "slug": "pistachios",
@@ -701,8 +694,12 @@
     "title": "IN-SHELL *pistachios*",
     "category": "nuts",
     "origin": "Iran",
-    "short": "Naturally open and green inside.",
-    "description": "In-shell pistachios with naturally split shells and a full green kernel. The kind that disappears before the guests have sat down.",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera pistachio pouch beside a ceramic bowl of in-shell pistachios, a few cracked open on stone. Warm daylight. Portrait 4:5.",
+    "short": "Naturally open, bright green inside.",
+    "description": "In-shell pistachios selected for naturally split shells and a full green kernel. Sorted by hand and packed quickly to keep them fresh.",
     "notes": {
       "Taste": "Rich and buttery with a gentle sweetness.",
       "Texture": "Crunchy kernel, easy-open shell.",
@@ -718,8 +715,8 @@
     ],
     "storage": "Store in an airtight container away from moisture.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Pistachios",
-    "aka": "Pista",
-    "photo": "Pistachios, close up"
+    "color": "#6E3B4E",
+    "on": "cream"
   },
   {
     "slug": "walnut-kernels",
@@ -727,6 +724,10 @@
     "title": "WALNUT *kernels*",
     "category": "nuts",
     "origin": "Chile & Kashmir",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera walnut pouch with a bowl of walnut kernels on linen. Warm side light. Portrait 4:5.",
     "short": "Shelled, crunchy and ready to eat.",
     "description": "Walnut kernels sourced from Chile and Kashmir. Already shelled and sorted by hand, ready for your morning bowl, your baking or a quick handful.",
     "notes": {
@@ -744,8 +745,8 @@
     ],
     "storage": "Store in an airtight container in a cool, dry place. Refrigerate after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Walnut+Kernels",
-    "aka": "Akhrot giri",
-    "photo": "Walnut kernels on an eggless date and walnut cake"
+    "color": "#E7C9A0",
+    "on": "ink"
   },
   {
     "slug": "walnuts-in-shell",
@@ -753,6 +754,10 @@
     "title": "IN-SHELL *walnuts*",
     "category": "nuts",
     "origin": "Chile & Kashmir",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera walnut pouch with a wooden bowl of whole in-shell walnuts and a nutcracker on linen. Warm side light. Portrait 4:5.",
     "short": "Whole walnuts, cracked fresh at home.",
     "description": "Whole walnuts in the shell, sourced from Chile and Kashmir. The shell keeps the kernel fresh until you crack it, so every one tastes just shelled.",
     "notes": {
@@ -770,8 +775,8 @@
     ],
     "storage": "Store in a cool, dry place.",
     "amazon": "https://www.amazon.in/s?k=Zunera+In-shell+Walnuts",
-    "aka": "Akhrot",
-    "photo": "In-shell Walnuts, close up"
+    "color": "#7A5A3A",
+    "on": "cream"
   },
   {
     "slug": "black-raisins-seedless",
@@ -779,8 +784,12 @@
     "title": "SEEDLESS BLACK *raisins*",
     "category": "dried-fruit",
     "origin": "Afghanistan",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera raisin pouch with a brass bowl of seedless black raisins on linen. Sunlit, warm tones. Portrait 4:5.",
     "short": "Plump, juicy and seedless.",
-    "description": "Black raisins from Afghanistan, chosen for plumpness and colour, then cleaned and sorted to remove stems. Naturally sweet, with no seeds to work around.",
+    "description": "Raisins chosen for plumpness and colour, cleaned and sorted to remove stems. Naturally sweet, with nothing we would need to hide on the label.",
     "notes": {
       "Taste": "Deep and rich, with a natural sweetness.",
       "Texture": "Plump and soft, never dry.",
@@ -796,8 +805,8 @@
     ],
     "storage": "Store in a cool, dry place. Reseal after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Seedless+Black+Raisins",
-    "aka": "Kali kishmish",
-    "photo": "Seedless Black Raisins, close up"
+    "color": "#4A2A1D",
+    "on": "cream"
   },
   {
     "slug": "black-raisins-seeded",
@@ -805,6 +814,10 @@
     "title": "SEEDED BLACK *raisins*",
     "category": "dried-fruit",
     "origin": "Afghanistan",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera raisin pouch with a brass bowl of large seeded black raisins on linen, one split open to show the seeds. Sunlit, warm tones. Portrait 4:5.",
     "short": "Bigger, with the seeds left in.",
     "description": "Seeded black raisins are larger and meatier than seedless ones, with a deeper flavour. The small seeds are left in, so soak them first or eat around them.",
     "notes": {
@@ -822,8 +835,8 @@
     ],
     "storage": "Store in a cool, dry place. Reseal after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Seeded+Black+Raisins",
-    "aka": "",
-    "photo": "Seeded Black Raisins, close up"
+    "color": "#CFA77A",
+    "on": "ink"
   },
   {
     "slug": "figs",
@@ -831,8 +844,12 @@
     "title": "DRIED *figs*",
     "category": "dried-fruit",
     "origin": "Afghanistan",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera anjeer pouch with a stone plate of dried fig rounds, one torn open to show the seeds. Warm low light. Portrait 4:5.",
     "short": "Soft anjeer with a honeyed centre.",
-    "description": "Dried figs, or anjeer, from Afghanistan, graded by size into jumbo, medium and small. A good fig should give a little when you press it.",
+    "description": "Dried figs, or anjeer, graded by size and softness. Each piece is checked by hand before it is packed, because a good fig should give a little when you press it.",
     "notes": {
       "Taste": "Deep, jammy sweetness.",
       "Texture": "Chewy skin, soft seeded centre.",
@@ -848,8 +865,8 @@
     ],
     "storage": "Store in a cool, dry place. Refrigerate in humid weather.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Figs+Anjeer",
-    "aka": "Anjeer",
-    "photo": "Figs, close up"
+    "color": "#AEBB6E",
+    "on": "ink"
   },
   {
     "slug": "apricots",
@@ -857,6 +874,10 @@
     "title": "DRIED *apricots*",
     "category": "dried-fruit",
     "origin": "Afghanistan",
+    "badge": "",
+    "image": "",
+    "imageAlt": "",
+    "photoBrief": "Zunera apricot pouch with a wicker basket of whole sun-dried apricots, green leaves at the edge. Golden-hour light. Square 1:1.",
     "short": "Sun-dried, tangy-sweet and tender.",
     "description": "Dried apricots from Afghanistan, sorted piece by piece so the pack holds whole, tender fruit with a clean, tangy-sweet flavour.",
     "notes": {
@@ -874,13 +895,13 @@
     ],
     "storage": "Store in a cool, dry place. Reseal after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Dried+Apricots",
+    "color": "#F0C9A8",
+    "on": "ink",
     "factSources": [
       {
         "name": "Drying of apricots (technical guide)",
         "url": "https://library.uniteddiversity.coop/Food/Food_Production_and_Processing/drying_of_apricots.pdf"
       }
-    ],
-    "aka": "Khubani",
-    "photo": "Apricots, close up"
+    ]
   }
 ]

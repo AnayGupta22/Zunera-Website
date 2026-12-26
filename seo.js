@@ -12,11 +12,13 @@ const ALIASES = {
   'black-raisins-seedless': 'kishmish kismis kali kishmish raisins',
   'black-raisins-seeded': 'munakka kishmish raisins',
   figs: 'anjeer anjir',
-  apricots: 'khubani qubani jardalu',
-  chuara: 'chhuhara chhuara chuhara kharik kharek dry dates',
-  'kalmi-dates': 'safawi',
-  'sukkari-mufatal-dates': 'mufattal sukkary',
-  'sukkari-rutab-dates': 'sukkary'
+  apricots: 'khubani qubani jardalu'
+};
+
+/* Country for Product structured data (only where the origin is a single country) */
+const COUNTRY = {
+  'Saudi Arabia': 'Saudi Arabia', Jordan: 'Jordan', Iran: 'Iran', Tunisia: 'Tunisia', UAE: 'United Arab Emirates',
+  Oman: 'Oman', India: 'India', Afghanistan: 'Afghanistan', 'California, USA': 'United States'
 };
 
 const CUISINE = {
@@ -44,8 +46,6 @@ function minutes(text) {
 }
 const iso = (m) => 'PT' + (m >= 60 ? Math.floor(m / 60) + 'H' : '') + (m % 60 || m === 0 ? (m % 60) + 'M' : '');
 
-/* A short name for a method step: its first clause, cut at a word */
-const stepName = (s) => { const c = s.split(/[,.;:]/)[0]; return c.length <= 60 ? c : c.slice(0, 60).replace(/\s+\S*$/, ''); };
 const strip = (s) => String(s || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 const abs = (site, rel) => site.domain + '/' + rel;
 
@@ -91,6 +91,21 @@ function breadcrumbs(site, trail) {
   };
 }
 
+function product(site, p, categoryLabel) {
+  const j = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    description: strip(p.short + ' ' + p.description),
+    url: abs(site, 'products/' + p.slug + '.html'),
+    brand: { '@type': 'Brand', name: 'Zunera' },
+    category: categoryLabel
+  };
+  if (p.image) j.image = [abs(site, p.image)];
+  if (COUNTRY[p.origin]) j.countryOfOrigin = { '@type': 'Country', name: COUNTRY[p.origin] };
+  return j;
+}
+
 function recipe(site, r, products) {
   const prep = minutes(r.prep), cook = minutes(r.cook);
   const names = r.products.map((s) => (products.find((p) => p.slug === s) || {}).name).filter(Boolean);
@@ -110,7 +125,7 @@ function recipe(site, r, products) {
     recipeCategory: r.category,
     keywords: [r.name].concat(names).join(', '),
     recipeIngredient: r.ingredients.filter((x) => !/:$/.test(x)),
-    recipeInstructions: r.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: stepName(s), url: abs(site, 'recipes/' + r.slug + '.html#step-' + (i + 1)), text: s }))
+    recipeInstructions: r.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s }))
   };
   if (r.image) j.image = [abs(site, r.image)];
   if (CUISINE[r.slug]) j.recipeCuisine = CUISINE[r.slug];
@@ -123,18 +138,18 @@ function searchIndex(site, products, recipes) {
   const cat = (id) => (site.categories.find((c) => c.id === id) || {}).label || '';
   const rows = [];
   products.forEach((p) => rows.push({
-    t: p.name, u: 'products/' + p.slug + '.html', k: cat(p.category), d: p.short, n: strip([p.aka, ALIASES[p.slug]].filter(Boolean).join(' ')),
-    x: [p.origin, p.description, Object.values(p.notes).join(' '), p.category === 'dates' ? ALIASES.dates : ''].join(' ')
+    t: p.name, u: 'products/' + p.slug + '.html', k: cat(p.category), d: p.short,
+    x: [p.origin, p.description, Object.values(p.notes).join(' '), ALIASES[p.slug] || '', p.category === 'dates' ? ALIASES.dates : ''].join(' ')
   }));
   recipes.forEach((r) => rows.push({
     t: r.name, u: 'recipes/' + r.slug + '.html', k: 'Recipe', d: r.intro,
     x: [r.category, r.ingredients.join(' '), r.products.map((s) => (products.find((p) => p.slug === s) || {}).name || '').join(' '), r.products.map((s) => ALIASES[s] || '').join(' ')].join(' ')
   }));
   [
-    ['Our range', 'shop.html', 'All Zunera dates, nuts and dried fruit.', 'buy shop order products range'],
+    ['Shop the range', 'shop.html', 'All Zunera dates, nuts and dried fruit.', 'buy products range amazon'],
     ['Recipes', 'recipes.html', 'Recipes made with Zunera dates and dry fruits.', 'cook kitchen blog'],
     ['Corporate gifting', 'gifting.html', 'Custom date and dry fruit gift boxes for companies.', 'gift box corporate diwali eid wedding logo hamper'],
-    ['Trade & bulk', 'trade.html', 'Bulk cartons, retail packs and your own label.', 'private label wholesale bulk carton b2b retailer distributor'],
+    ['Trade & bulk', 'trade.html', 'Bulk cartons and retail-ready packs for businesses.', 'wholesale bulk carton b2b retailer distributor'],
     ['Our story', 'about.html', 'How Zunera sources, imports, sorts and packs.', 'about company foodsy exports'],
     ['Contact us', 'contact.html', 'WhatsApp, phone and email.', 'phone whatsapp email address call fssai gst'],
     ['Enquiry form', 'enquiry.html', 'Send a trade, bulk or gifting enquiry.', 'quote price enquiry order'],
@@ -143,4 +158,4 @@ function searchIndex(site, products, recipes) {
   return rows.map((r) => Object.assign(r, { x: strip(r.x) }));
 }
 
-module.exports = { organization, website, breadcrumbs, recipe, searchIndex, minutes, iso };
+module.exports = { organization, website, breadcrumbs, product, recipe, searchIndex, minutes, iso };

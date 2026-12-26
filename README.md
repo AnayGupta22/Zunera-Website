@@ -13,43 +13,56 @@ Then open http://localhost:4173
 
 ## Change something
 
-| I want to change | Edit this | Then |
+| I want to change… | Edit this | Then |
 | --- | --- | --- |
-| A product (name, copy, origin, pack sizes, taste, Amazon listing) | `content/products.json` | `node build.js` |
-| A recipe | `content/recipes.json` | `node build.js` |
-| Phone, WhatsApp, email, address, Instagram, menu, process steps | `content/site.json` | `node build.js` |
-| Wording on a page | `templates/pages.js` | `node build.js` |
-| Header, footer, page head | `templates/layout.js` | `node build.js` |
-| Colours, fonts, spacing | `site/css/styles.css` (tokens at the top) | `node build.js` |
-| Behaviour (menu, date finder, forms, search) | `site/js/main.js` | `node build.js` |
+| A product (name, copy, origin, pack sizes, **Amazon link**, photo) | `content/products.json` | `node build.js` |
+| Phone, WhatsApp, email, address, Instagram, Amazon store link, FSSAI number | `content/site.json` | `node build.js` |
+| Menu links, the announcement bar, the six process steps, the "moments" picker | `content/site.json` | `node build.js` |
+| Wording on a page (home, about, trade, contact, enquiry) | `templates/pages.js` | `node build.js` |
+| Header, footer | `templates/layout.js` | `node build.js` |
+| Illustrations | `templates/art.js` | `node build.js` |
+| Colours, fonts, spacing, any visual detail | `site/css/styles.css` (tokens are at the top) | just refresh |
+| Behaviour (menu, filters, forms) | `site/js/main.js` | just refresh |
+| Images, logos, fonts | `site/assets/` | just refresh |
 
-In headings, put `*stars*` around the one word that should appear in serif italic.
-Every push to `main` publishes the site; it also rebuilds each morning to pick up new Instagram posts.
+Rebuild after editing content or templates:
+
+```bash
+node build.js
+```
+
+In headings, put `*stars*` around the words that should appear in serif italic,
+for example `"WHOLE *almonds.*"`.
 
 ### Add a product
 
-Copy a block in `content/products.json`, give it a new `slug`, and build. It gets a page and appears in
-the range, footer, trade table, enquiry form and search. Notes on the fields:
+Copy one block in `content/products.json`, give it a new `slug`, and run `node build.js`.
+It gets its own page at `products/<slug>.html` and appears in the shop, footer, trade table and enquiry form.
+`glyph` picks the line illustration: `date`, `almond`, `cashew`, `pistachio`, `raisin`, `fig` or `apricot`.
 
-- `bite` (`soft`, `chewy`, `firm`) and `sweet` (`light`, `balanced`, `rich`) drive the date finder. Dates only.
-- `origin` and `sizes` may be empty when they are not confirmed.
-- `amazon`: the "Buy on Amazon" button appears only when this is a real listing (`/dp/...` or `amzn...`), not a search.
-- Name it in at least one recipe, or the build prints a warning.
+### Replace a photo placeholder
 
-### Photos
+Product pages without a photo show a dashed "Image placeholder" box with the brief for the shot.
+Save the photo to `site/assets/img/`, then set `"image": "assets/img/your-file.jpg"` and an `imageAlt`
+description on that product and rebuild. The placeholder disappears automatically.
 
-Product photos go in `site/assets/img/products/`: `<slug>.webp` (640 x 800), `<slug>-sm.webp` (360 wide),
-`<slug>-wide.webp` (up to 1080 wide, for phones) and `<slug>.jpg` (1200 x 630, used when a page is shared).
-A 240 x 240 close-up of the fruit in `site/assets/img/swatches/<slug>.webp` is used in the date finder.
-Without a photo a product shows a sand panel with the carton's painted leaves.
-Still to photograph: Sukkari Mufatal, Sufri and in-shell walnuts.
+## Before going live
 
-## Design
+1. `content/products.json`: replace each `amazon` link with the real Amazon listing URL, and confirm each `origin` and `sizes`. Medjool Dates was added because the design system lists it; its origin (Jordan) is a placeholder.
+2. Add product photos (see above) and the packing-floor photo on the About page.
+3. Run `node build.js`, then upload everything inside `site/` to your host and point eatzunera.com at it.
 
-The 2026 bulk carton is the master: sand board, olive ink, Poppins with one Playfair italic word per heading,
-painted botanicals only on sand or cream and never under text, warm photography.
+## Design and illustrations
 
-## How ordering and the forms work
+The base is the Zunera carton (sand, olive, Poppins with one Playfair italic accent word per heading, the notched banner, the Follow pill).
+On top of that the site adds an earthy colour family (terracotta, saffron, cocoa, plum, pistachio, peach, butter); all colours are tokens at the top of `site/css/styles.css`.
 
-There is no checkout and no backend. "Order on WhatsApp" and the forms open WhatsApp (or the visitor's email app)
-with the message already written, addressed to the number and email in `content/site.json`. Nothing is stored.
+- Each product has its own colour: set `color` (background) and `on` (`ink` or `cream`, the text colour on it) in `content/products.json`.
+- The illustrations (eight fruits, journey icons, stamp, sticker bursts) are hand-drawn SVG in `templates/art.js`. A new product needs a drawing added there, or it falls back to the date.
+- "Photo slot" boxes mark where a real photograph should go and describe the shot. Give a product an `image` and its slot is replaced by the photo.
+
+## How the forms work
+
+The contact and enquiry forms have no backend. Submitting opens WhatsApp (or the visitor's email app)
+with the message already written, addressed to the number and email in `content/site.json`.
+Nothing is stored on the website.
