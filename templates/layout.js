@@ -116,7 +116,10 @@ function footer(site, products, root) {
     <img class="footer-mark" src="${root}assets/brand/zunera-wordmark-cream.svg" alt="Zunera" width="2293" height="515" loading="lazy">
     <div class="footer-base">
       <span>© <span data-year>2026</span> Zunera</span>
+      <a href="${root}terms.html">Terms</a>
+      <a href="${root}returns.html">Returns &amp; complaints</a>
       <a href="${root}privacy.html">Privacy policy</a>
+      <a href="${root}privacy.html#cookies">Cookies</a>
       <a href="${root}data-deletion.html">Data deletion</a>
       ${site.legal.fssai ? `<span>FSSAI No. ${esc(site.legal.fssai)}</span>` : ''}
       ${site.legal.gst ? `<span>GST ${esc(site.legal.gst)}</span>` : ''}
@@ -174,7 +177,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).repl
 <body class="${bodyClass}">
 ${sprite()}
 ${header(site, root, active)}
-<main id="main">
+<main id="main" tabindex="-1">
 ${content}
 </main>
 ${footer(site, products, root)}

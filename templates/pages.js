@@ -7,7 +7,7 @@ const { fruit, icon2, stamp, burst } = require('./art');
 /* ---------- shared pieces ---------- */
 
 const CREAM = '#FBE5C1', INK = '#2D301C';
-const tone = (p) => `--c:${p.color};--on:${p.on === 'cream' ? CREAM : INK};--on-soft:${p.on === 'cream' ? 'rgba(251,229,193,.82)' : 'rgba(45,48,28,.8)'}`;
+const tone = (p) => `--c:${p.color};--on:${p.on === 'cream' ? CREAM : INK};--on-soft:${p.on === 'cream' ? '#FBE5C1' : '#2D301C'}`;
 const no = (n) => (n < 10 ? '0' : '') + n;
 
 const card = (p, root, products) => `
@@ -75,10 +75,10 @@ function home({ site, products, recipes, root }) {
   const picks = (site.highlights || []).map(bySlug).filter(Boolean);
   /* The shelf shows a second set, so nothing in the slider above it appears twice */
   const shelf = (site.favourites || site.highlights || []).map(bySlug).filter(Boolean);
-  const marquee = ['Sourced at origin', 'Sorted by hand', 'Packed with care', 'Delivered by Amazon'].map((t) => `<span>${t}</span>${icon('diamond', 'dia')}`).join('');
-  const momentColor = { morning: '#E2A93B', chai: '#A84E33', gifting: '#6E3B4E', kitchen: '#AEBB6E' };
+  const marquee = ['Sourced at origin', 'Sorted and checked', 'Packed with care', 'Packed in India'].map((t) => `<span>${t}</span>${icon('diamond', 'dia')}`).join('');
+  const momentColor = { morning: '#E2A93B', chai: '#9C462D', gifting: '#6E3B4E', kitchen: '#AEBB6E' };
   const momentOn = { morning: INK, chai: CREAM, gifting: CREAM, kitchen: INK };
-  const hotspots = [[22, 30, '5 kg gift box'], [62, 22, '10 kg gift box'], [87, 60, '200 g pouch'], [30, 70, 'Hand-packed tray']];
+  const hotspots = [[22, 30, '5 kg gift box'], [62, 22, '10 kg gift box'], [87, 60, '200 g pouch'], [30, 70, 'Tray of dates']];
 
   return `
 <section class="sec bg-sand hero">
@@ -87,7 +87,7 @@ function home({ site, products, recipes, root }) {
     <div class="hero-copy">
       <div class="reveal">${banner('Dry fruits & dates')}</div>
       <h1 class="mega reveal">${hl('FROM ORIGIN TO *your* TABLE.')}</h1>
-      <p class="lead reveal">We source dates and dry fruits where they grow best, bring them to India, then sort and pack every lot ourselves.</p>
+      <p class="lead reveal">We source dates and dry fruits from the places they are grown, then sort, check and pack them for homes and businesses across India.</p>
       <div class="btn-row reveal">
         <a class="btn btn-primary btn-lg" href="${root}shop.html">Explore the range ${go}</a>
         <a class="btn btn-cream btn-lg" href="${root}trade.html">Trade &amp; bulk</a>
@@ -149,7 +149,7 @@ function home({ site, products, recipes, root }) {
       <h2 class="h1 reveal">${hl('A HANDFUL FOR EVERY *moment.*')}</h2>
     </header>
     <div class="mtiles reveal" role="tablist" aria-label="Moments">
-      ${site.moments.map((m, i) => `<button role="tab" type="button" class="mtile" id="tab-${m.id}" aria-controls="panel-${m.id}" aria-selected="${i === 0}" data-moment="${m.id}" style="--c:${momentColor[m.id]};--on:${momentOn[m.id]}">${icon2(m.icon)}<span>${esc(m.label)}</span></button>`).join('')}
+      ${site.moments.map((m, i) => `<button role="tab" type="button" class="mtile" id="tab-${m.id}" aria-controls="panel-${m.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''} data-moment="${m.id}" style="--c:${momentColor[m.id]};--on:${momentOn[m.id]}">${icon2(m.icon)}<span>${esc(m.label)}</span></button>`).join('')}
     </div>
     ${site.moments.map((m, i) => `
     <div class="moment-panel" role="tabpanel" id="panel-${m.id}" aria-labelledby="tab-${m.id}"${i ? ' hidden' : ''}>
@@ -181,7 +181,7 @@ function home({ site, products, recipes, root }) {
     <div class="packs-copy">
       <p class="eyebrow reveal">The packs</p>
       <h2 class="h1 reveal">${hl('BIG BOXES, SMALL *pouches.*')}</h2>
-      <p class="lead reveal">Gift boxes in gold and green for the days that matter, and pouches for every other day. Every pack is designed in-house and filled by hand.</p>
+      <p class="lead reveal">Gift boxes in gold and green for the days that matter, and pouches for every other day. Every pack is designed for Zunera.</p>
       <a class="btn btn-primary reveal" href="${esc(site.amazonStore)}" target="_blank" rel="noopener">Shop on Amazon ${ext}</a>
     </div>
     <figure class="hotshot reveal">
@@ -207,7 +207,7 @@ function home({ site, products, recipes, root }) {
   </div>
 </section>
 
-${journey(site, "Quality isn't just about what's inside the pack. It is every step between the orchard and your shelf, and we handle each one ourselves.")}
+${journey(site, "Quality isn't just about what's inside the pack. It is every step between the orchard and your shelf.")}
 
 ${tradeBand(root)}
 
@@ -246,13 +246,13 @@ function shop({ site, products, root }) {
       ${site.categories.map((c) => `<button type="button" class="chip-btn" aria-pressed="false" data-filter="${c.id}">${esc(c.label)}</button>`).join('')}
     </div>`;
   return `
-${pageHero({ eyebrow: 'The range', title: 'CHOSEN AT ORIGIN, PACKED FOR *you.*', lead: 'Dates from across the Gulf, Iran and Tunisia, and dry fruits for every day, each sorted and checked by hand. Pick one to see tasting notes and pack sizes, then buy it on Amazon.', extra: filters, art: pile(['almonds', 'figs', 'apricots']) })}
+${pageHero({ eyebrow: 'The range', title: 'CHOSEN AT ORIGIN, PACKED FOR *you.*', lead: 'Dates from Saudi Arabia, Jordan, the UAE, Oman, Iran and Tunisia, and dry fruits for every day, sorted and checked before they are packed. Pick one to see tasting notes and pack sizes.', extra: filters, art: pile(['almonds', 'figs', 'apricots']) })}
 <section class="sec bg-cream tight scallop">
   <div class="wrap">
     <div class="grid" data-shop-grid>
       ${products.map((p) => card(p, root, products)).join('')}
     </div>
-    <p class="fineprint center">Zunera is sold online through Amazon. Prices, delivery and checkout are shown on each Amazon listing.</p>
+    <p class="fineprint center">Zunera is sold online through Amazon. Prices, delivery and checkout are shown on Amazon. For bulk and gifting, <a href="${root}enquiry.html">send an enquiry</a>.</p>
   </div>
 </section>`;
 }
@@ -279,7 +279,7 @@ function product({ site, products, recipes = [], root, p }) {
       <p class="lead reveal">${esc(p.description)}</p>
       <div class="sizes reveal"><span class="eyebrow">Pack sizes</span>${p.sizes.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
       <div class="btn-row reveal">
-        <a class="btn btn-cream btn-lg" href="${esc(p.amazon)}" target="_blank" rel="noopener">Buy on Amazon ${ext}</a>
+        <a class="btn btn-cream btn-lg" href="${esc(p.amazon)}" target="_blank" rel="noopener">Find on Amazon ${ext}</a>
         <a class="btn btn-on btn-lg" href="${root}enquiry.html?type=trade&amp;product=${p.slug}">Bulk enquiry</a>
       </div>
       <p class="fineprint reveal">Price, delivery and checkout are on Amazon.</p>
@@ -342,7 +342,7 @@ ${cookWith.length ? `
 </section>
 <div class="buybar" data-buybar>
   <span><strong>${esc(p.name)}</strong><small>${esc(p.sizes[0])}${p.sizes.length > 1 ? ' and more' : ''}</small></span>
-  <a class="btn btn-saffron btn-sm" href="${esc(p.amazon)}" target="_blank" rel="noopener">Buy on Amazon ${ext}</a>
+  <a class="btn btn-saffron btn-sm" href="${esc(p.amazon)}" target="_blank" rel="noopener">Find on Amazon ${ext}</a>
 </div>`;
 }
 
@@ -350,8 +350,8 @@ ${cookWith.length ? `
 
 function about({ site, root }) {
   const values = [
-    ['Rooted in sourcing.', 'We choose origins first and products second. Ajwa dates from Saudi Arabia are where we began.', '#E2A93B', 'source'],
-    ['Driven by quality.', 'Every lot is sorted and checked by hand before it is packed. If we would not serve it, we do not ship it.', '#AEBB6E', 'quality'],
+    ['Rooted in sourcing.', 'We choose origins first and products second, and every product page tells you where it comes from.', '#E2A93B', 'source'],
+    ['Driven by quality.', 'Every lot is sorted and checked before it is packed. If we would not serve it, we do not ship it.', '#AEBB6E', 'quality'],
     ['Built for India.', 'Formats, sizes and packaging made for Indian homes, festivals and businesses.', '#F0C9A8', 'pack']
   ];
   return `
@@ -361,14 +361,14 @@ ${pageHero({ bg: 'bg-olive', eyebrow: 'Our story', title: 'WE BUILD PRODUCTS, NO
   <div class="wrap story">
     <div class="story-photos reveal">
       <figure class="polaroid pol-a"><img src="${root}assets/img/flatlay.jpg" alt="Bowls of almonds, pistachios, raisins, figs and dates beside a gold Zunera dates box" loading="lazy" width="1600" height="1073"><figcaption>Sorted lot by lot</figcaption></figure>
-      <figure class="polaroid pol-b"><img src="${root}assets/img/gift-boxes.jpg" alt="Gold and green Zunera date gift boxes on travertine" loading="lazy" width="1400" height="939"><figcaption>Packed in-house</figcaption></figure>
+      <figure class="polaroid pol-b"><img src="${root}assets/img/gift-boxes.jpg" alt="Gold and green Zunera date gift boxes on travertine" loading="lazy" width="1400" height="939"><figcaption>Our gift boxes</figcaption></figure>
     </div>
     <div class="story-copy">
       <p class="eyebrow reveal">Why we exist</p>
       <h2 class="h1 reveal">${hl('WE BRING THE SOURCE *closer.*')}</h2>
       <p class="reveal">Good dates and dry fruits are decided long before they are packed. They are decided at the source: which orchard, which harvest, which grade.</p>
       <p class="reveal">So that is where we start. We select at origin, import directly, and every lot is sorted, graded and packed before it reaches you.</p>
-      <p class="reveal">The packaging is designed in-house too, because quality isn't just about what's inside the pack.</p>
+      <p class="reveal">The packaging gets the same attention, because quality isn't just about what's inside the pack.</p>
     </div>
   </div>
 </section>
@@ -403,7 +403,7 @@ ${pageHero({ bg: 'bg-olive', eyebrow: 'Our story', title: 'WE BUILD PRODUCTS, NO
 function trade({ site, products, root }) {
   const supply = [
     ['Bulk packs', 'Printed cartons for wholesale and kitchens. Clearly labelled, built to stack and travel.', '#E2A93B', 'pack'],
-    ['Retail-ready packs', 'Pouches and boxes designed in-house, ready for your shelf or counter.', '#AEBB6E', 'quality'],
+    ['Retail-ready packs', 'Pouches and boxes, ready for your shelf or counter.', '#AEBB6E', 'quality'],
     ['Gifting programmes', 'Gift boxes for festivals, weddings and corporate orders.', '#F0C9A8', 'gifting']
   ];
   const who = ['Retailers', 'Wholesalers & distributors', 'Hotels, restaurants & caterers', 'Sweet makers & bakeries', 'Corporate gifting teams'];
@@ -448,7 +448,7 @@ function trade({ site, products, root }) {
     <div class="reveal">
       <p class="eyebrow">One team, origin to dispatch</p>
       ${processStrip(site.steps, 'strip-lg')}
-      <p class="lead">Each step is handled in-house, so the grade you approve is the grade you receive. <a class="inline-link" href="${root}index.html#journey">See how it comes together</a></p>
+      <p class="lead">We follow every step, so the grade you approve is the grade you receive. <a class="inline-link" href="${root}index.html#journey">See how it comes together</a></p>
     </div>
   </div>
 </section>
@@ -701,25 +701,26 @@ function privacy({ site }) {
   const sections = [
     ['Who we are', `<p>Zunera is a brand of ${esc(site.legal.company)}, ${esc(c.addressLines.slice(1).join(', '))}. This policy covers the website eatzunera.com and explains what information we receive through it and how we use it.</p>`],
     ['What this website collects', `<p>You can browse the whole site without giving us any personal information. There are no accounts and no checkout: products are sold through Amazon.</p>
-      <p>Our contact and enquiry forms do not send anything to our servers. When you press a send button, your message opens in WhatsApp or in your own email app, already filled in, and you decide whether to send it. If you do, we receive what you chose to include, such as your name, phone number, email address, company, city and message.</p>
-      <p>The site search runs entirely in your browser. What you type is not sent to us.</p>`],
-    ['Cookies and tracking', `<p>This website does not set cookies and does not use analytics, advertising or tracking tools. Our fonts and images are served from our own site. If we add analytics in future, we will update this page first.</p>`],
+      <p>Our contact and enquiry forms do not send anything to our servers. When you press a send button, your message opens in WhatsApp or in your own email app, already filled in, and you decide whether to send it. If you do, WhatsApp or your email provider carries it to us, and we receive what you chose to include, such as your name, phone number, email address, company, city and message.</p>
+      <p>We need only your name and one way to reach you, a phone number or an email address. Everything else on the forms is optional.</p>
+      <p>The site search runs in your browser. If you open the full results page, your search words become part of the page address, which our host may record like any other page visit.</p>`],
+    ['Cookies and tracking', `<p>This website does not set cookies and does not use analytics, advertising or tracking tools. Our fonts, images and Instagram pictures are served from our own site. That is why you do not see a cookie banner. If this ever changes, we will update this page first and ask for your choice where one is needed.</p>`],
     ['Hosting', `<p>The site is hosted on GitHub Pages. Like any web host, GitHub may record basic technical information, such as your IP address, to keep the service running securely. You can read <a class="inline-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>`],
     ['Other websites', `<p>Links to Amazon, WhatsApp, Instagram and other sites take you to services with their own privacy policies. We are not responsible for how they handle your information.</p>`],
     ['How we use your information', `<p>We use the details you send us only to reply to you, to prepare quotations, samples and orders, and to keep the business records we are required to keep by law, such as tax and food-safety records.</p>`],
     ['Sharing', `<p>We do not sell or rent your personal information. We share it only where needed to complete what you asked for, for example with a courier delivering your order, or where the law requires us to.</p>`],
     ['How long we keep it', `<p>We keep your messages for as long as we need them to respond to you and to meet our legal and accounting obligations, and then delete them.</p>`],
-    ['Your rights', `<p>Under India's Digital Personal Data Protection Act, 2023, you can ask us what personal information we hold about you, ask us to correct or delete it, and withdraw any consent you have given. Email us at <a class="inline-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a> and we will respond. Our <a class="inline-link" href="data-deletion.html">data deletion page</a> explains how to ask us to delete your information.</p>`],
-    ['Children', `<p>This website is not directed at children, and we do not knowingly collect personal information from anyone under 18.</p>`],
+    ['Your rights', `<p>You can ask us what personal information we hold about you, ask us to correct or delete it, and withdraw any consent you have given. These are the rights set out in India's Digital Personal Data Protection Act, 2023. Email us at <a class="inline-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a> and we will respond. Our <a class="inline-link" href="data-deletion.html">data deletion page</a> explains how to ask us to delete your information.</p>`],
+    ['Children', `<p>This website is not directed at children, and we do not knowingly collect personal information from anyone under 18. If you are under 18, please ask a parent or guardian to contact us for you.</p>`],
     ['Questions and grievances', `<p>For any question or complaint about your personal information, contact us:</p>
       <p>${c.addressLines.map(esc).join('<br>')}<br>Email: <a class="inline-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>Phone: ${esc(c.whatsappDisplay)}</p>`],
     ['Changes to this policy', `<p>If this policy changes, the new version will be posted on this page with a new date.</p>`]
   ];
   return `
-${pageHero({ eyebrow: 'Privacy policy', title: 'YOUR INFORMATION, *respected.*', lead: 'Last updated 19 November 2026.' })}
+${pageHero({ eyebrow: 'Privacy policy', title: 'YOUR INFORMATION, *respected.*', lead: 'Last updated 27 December 2026.' })}
 <section class="sec bg-cream scallop">
   <div class="wrap prose">
-    ${sections.map((s) => `<h2 class="h2">${esc(s[0])}</h2>${s[1]}`).join('\n    ')}
+    ${sections.map((s) => `<h2 class="h2"${s[0] === 'Cookies and tracking' ? ' id="cookies"' : ''}>${esc(s[0])}</h2>${s[1]}`).join('\n    ')}
   </div>
 </section>`;
 }
@@ -729,11 +730,11 @@ ${pageHero({ eyebrow: 'Privacy policy', title: 'YOUR INFORMATION, *respected.*',
 function dataDeletion({ site, root }) {
   const c = site.contact;
   return `
-${pageHero({ eyebrow: 'Data deletion', title: 'DELETING YOUR *data.*', lead: 'How to ask us to delete any information we hold about you. Last updated 19 November 2026.' })}
+${pageHero({ eyebrow: 'Data deletion', title: 'DELETING YOUR *data.*', lead: 'How to ask us to delete any information we hold about you. Last updated 27 December 2026.' })}
 <section class="sec bg-cream">
   <div class="wrap prose">
     <h2 class="h2">What we hold</h2>
-    <p>eatzunera.com does not have accounts or logins, and does not store personal information on its own. The only Facebook or Instagram data our website uses is the public posts from our own Instagram account, @eatzunera, which we show on our home page. We do not collect or store data about people who visit the site or interact with our posts.</p>
+    <p>eatzunera.com does not have accounts or logins, and does not store personal information on its own. The only Facebook or Instagram data our website uses is the public posts from our own Instagram account, @eatzunera, which we show on our home page. The website does not collect or store data about people who visit it or interact with our posts.</p>
     <p>If you have contacted us by WhatsApp, email or phone, we hold the details you chose to send us, such as your name, phone number and message.</p>
     <h2 class="h2">How to ask for deletion</h2>
     <p>Email <a class="inline-link" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Data deletion request')}">${esc(c.email)}</a> with the subject "Data deletion request". Tell us the name and the phone number or email address you used to contact us, so we can find your details.</p>
@@ -747,17 +748,75 @@ ${pageHero({ eyebrow: 'Data deletion', title: 'DELETING YOUR *data.*', lead: 'Ho
 </section>`;
 }
 
+/* ---------- returns and complaints ---------- */
+
+function returns({ site, root }) {
+  const c = site.contact;
+  const mail = `<a class="inline-link" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Problem with my Zunera pack')}">${esc(c.email)}</a>`;
+  return `
+${pageHero({ eyebrow: 'Returns & complaints', title: 'SOMETHING NOT *right?*', lead: 'If a pack reaches you damaged, or is not what it should be, email us and we will look into it.' })}
+<section class="sec bg-cream">
+  <div class="wrap prose">
+    <h2 class="h2">What to do</h2>
+    <p>Email ${mail} and tell us what is wrong. Please include:</p>
+    <ul>
+      <li>your name and a phone number or email address we can reply to</li>
+      <li>your order details: the product, where you bought it and when</li>
+      <li>a photo of the problem, and one of the label on the pack</li>
+    </ul>
+    <p>Please keep the pack and what is left in it while we look into it. If anything looks or smells wrong, do not eat it.</p>
+    <h2 class="h2">What happens next</h2>
+    <p>We review each case, using the details and photos you send.</p>
+    <h2 class="h2">Bought on Amazon or in a shop?</h2>
+    <p>You can write to us in the same way. You can also raise it with the seller you bought from, who may have a returns process of their own.</p>
+    <h2 class="h2">Bulk and gifting orders</h2>
+    <p>Send us the same details, with your quotation or invoice number.</p>
+    <h2 class="h2">Your rights</h2>
+    <p>Nothing on this page takes away the rights you have under Indian consumer law.</p>
+    <h2 class="h2">Who you are dealing with</h2>
+    <p>${c.addressLines.map(esc).join('<br>')}<br>Email: ${mail}<br>Phone: ${esc(c.whatsappDisplay)}<br>${esc(c.hours)}</p>
+    <p>For a question about your personal information, see our <a class="inline-link" href="${root}privacy.html">privacy policy</a>.</p>
+  </div>
+</section>`;
+}
+
+/* ---------- terms of use ---------- */
+
+function terms({ site, root }) {
+  const c = site.contact;
+  const sections = [
+    ['Who we are', `<p>eatzunera.com is the website of Zunera, a brand of ${esc(site.legal.company)}, ${esc(c.addressLines.slice(1).join(', '))}. FSSAI No. ${esc(site.legal.fssai)}. GST ${esc(site.legal.gst)}. By using this website you agree to these terms.</p>`],
+    ['What this website is for', `<p>The site shows our range and lets you contact us. You cannot place an order or pay here, and nothing on it is an offer to sell at a particular price.</p>`],
+    ['Buying our products', `<p>Our Amazon links open Amazon, where the price, delivery and payment terms are the ones shown there by Amazon and the seller. For bulk and gifting, an enquiry is a request for information, not an order. We settle the products, quantity, price and delivery with you directly.</p>`],
+    ['Product information', `<p>We take care to describe products correctly. Dates, nuts and dried fruit are farm produce, so size, colour and taste vary from lot to lot, and photos and drawings are a guide. Always read the label on the pack you receive. Where the label and this website differ, go by the label.</p>`],
+    ['Allergies and recipes', `<p>Our range includes almonds, cashews, pistachios and walnuts. If you have a food allergy, read the pack label and ask us before you eat or serve a product. Recipes are ideas for home cooking and are not dietary or medical advice.</p>`],
+    ['If something is wrong with a pack', `<p>See <a class="inline-link" href="${root}returns.html">returns and complaints</a>.</p>`],
+    ['Our name and content', `<p>The Zunera name, logo and packaging are ours. Please ask us before you copy text or pictures from this site for anything other than personal use.</p>`],
+    ['Links to other websites', `<p>We link to sites such as Amazon, WhatsApp, Instagram and the sources of our recipes. We do not control them and are not responsible for what they show or do.</p>`],
+    ['The law that applies', `<p>Indian law applies to these terms. Nothing in them limits a right you have under Indian consumer law.</p>`],
+    ['Changes and questions', `<p>If these terms change, the new version will be posted here with a new date. For questions, email <a class="inline-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a> or call ${esc(c.whatsappDisplay)}.</p>`]
+  ];
+  return `
+${pageHero({ eyebrow: 'Terms of use', title: 'THE *terms.*', lead: 'Last updated 27 December 2026.' })}
+<section class="sec bg-cream">
+  <div class="wrap prose">
+    ${sections.map((s) => `<h2 class="h2">${esc(s[0])}</h2>${s[1]}`).join('\n    ')}
+  </div>
+</section>`;
+}
+
 /* ---------- forms ---------- */
 
 const formAttrs = (site) => `data-enquiry data-wa="${esc(site.contact.whatsapp)}" data-email="${esc(site.contact.email)}" novalidate`;
 
 const sendButtons = `
-  <p class="form-error" data-form-error hidden><span class="err-dot" aria-hidden="true">!</span>Please add your name and a phone number or email so we can reply.</p>
+  <p class="form-error" data-form-error role="alert" hidden><span class="err-dot" aria-hidden="true">!</span>Please add your name and a phone number or email so we can reply.</p>
   <div class="btn-row">
     <button class="btn btn-primary btn-lg" type="submit" data-send="whatsapp">Send on WhatsApp ${go}</button>
     <button class="btn btn-cream btn-lg" type="submit" data-send="email">Send by email</button>
   </div>
-  <p class="fineprint">Sending opens WhatsApp or your email app with the message filled in. Nothing is stored on this website.</p>`;
+  <p class="fineprint">Sending opens WhatsApp or your email app with the message filled in. Nothing is stored on this website.</p>
+  <p class="fineprint">We use what you send only to reply to you and handle your request. See our <a href="privacy.html">privacy policy</a>.</p>`;
 
 function contact({ site, root }) {
   const c = site.contact;
@@ -791,9 +850,9 @@ ${pageHero({ bg: 'bg-saffron', eyebrow: 'Contact us', title: "LET'S *talk.*", le
         <label class="field"><span>Phone or WhatsApp</span><input type="tel" name="Phone" autocomplete="tel"></label>
       </div>
       <label class="field"><span>Email</span><input type="email" name="Email" autocomplete="email"></label>
-      <label class="field"><span>How can we help?</span><textarea name="Message" rows="5"></textarea></label>
+      <label class="field"><span>How can we help? <i>Optional</i></span><textarea name="Message" rows="5"></textarea></label>
       ${sendButtons}
-      <p class="fineprint">Buying in bulk? The <a href="${root}enquiry.html">enquiry form</a> asks the right questions.</p>
+      <p class="fineprint">Buying in bulk? The <a href="${root}enquiry.html">enquiry form</a> asks the right questions. Problem with a pack? See <a href="${root}returns.html">returns and complaints</a>.</p>
     </form>
   </div>
 </section>`;
@@ -826,14 +885,14 @@ ${pageHero({ bg: 'bg-pistachio', eyebrow: 'Enquiry form', title: 'TELL US WHAT Y
         <legend><em>03</em>About you</legend>
         <div class="field-row">
           <label class="field"><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
-          <label class="field"><span>Company or shop</span><input type="text" name="Company" autocomplete="organization"></label>
+          <label class="field"><span>Company or shop <i>Optional</i></span><input type="text" name="Company" autocomplete="organization"></label>
         </div>
         <div class="field-row">
           <label class="field"><span>Phone or WhatsApp</span><input type="tel" name="Phone" autocomplete="tel"></label>
           <label class="field"><span>Email</span><input type="email" name="Email" autocomplete="email"></label>
         </div>
-        <label class="field"><span>City</span><input type="text" name="City" autocomplete="address-level2"></label>
-        <label class="field"><span>Anything else we should know?</span><textarea name="Message" rows="4" placeholder="Grades, pack format, delivery date"></textarea></label>
+        <label class="field"><span>City <i>Optional</i></span><input type="text" name="City" autocomplete="address-level2"></label>
+        <label class="field"><span>Anything else we should know? <i>Optional</i></span><textarea name="Message" rows="4" placeholder="Grades, pack format, delivery date"></textarea></label>
       </fieldset>
       ${sendButtons}
     </form>
@@ -855,4 +914,4 @@ function notFound({ root }) {
 ${pageHero({ bg: 'bg-peach', eyebrow: 'Page not found', title: 'THIS SHELF IS *empty.*', lead: 'The page you were looking for has moved or never existed. The good stuff is one step away.', art: pile(['cashews', 'raisins']), extra: `<div class="btn-row reveal"><a class="btn btn-primary btn-lg" href="${root}shop.html">Explore the range ${go}</a><a class="btn btn-cream btn-lg" href="${root}index.html">Back to home</a></div>` })}`;
 }
 
-module.exports = { home, shop, product, about, trade, gifting, recipes, recipe, contact, enquiry, notFound, search, privacy, dataDeletion };
+module.exports = { returns, terms, home, shop, product, about, trade, gifting, recipes, recipe, contact, enquiry, notFound, search, privacy, dataDeletion };

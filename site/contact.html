@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=983ba00972">
+<link rel="stylesheet" href="css/styles.css?v=eb1fe8e03d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="">
@@ -53,7 +53,7 @@
   </nav>
   <a class="follow " href="https://www.instagram.com/eatzunera" target="_blank" rel="noopener"><strong>Follow us at</strong><svg class="glyph ig" aria-hidden="true"><use href="#g-instagram"/></svg><span>eatzunera</span></a>
 </div>
-<main id="main">
+<main id="main" tabindex="-1">
 
 
 <section class="sec phero bg-saffron">
@@ -96,15 +96,16 @@
         <label class="field"><span>Phone or WhatsApp</span><input type="tel" name="Phone" autocomplete="tel"></label>
       </div>
       <label class="field"><span>Email</span><input type="email" name="Email" autocomplete="email"></label>
-      <label class="field"><span>How can we help?</span><textarea name="Message" rows="5"></textarea></label>
+      <label class="field"><span>How can we help? <i>Optional</i></span><textarea name="Message" rows="5"></textarea></label>
       
-  <p class="form-error" data-form-error hidden><span class="err-dot" aria-hidden="true">!</span>Please add your name and a phone number or email so we can reply.</p>
+  <p class="form-error" data-form-error role="alert" hidden><span class="err-dot" aria-hidden="true">!</span>Please add your name and a phone number or email so we can reply.</p>
   <div class="btn-row">
     <button class="btn btn-primary btn-lg" type="submit" data-send="whatsapp">Send on WhatsApp <span class="go" aria-hidden="true"><svg class="glyph " aria-hidden="true"><use href="#g-chevron"/></svg></span></button>
     <button class="btn btn-cream btn-lg" type="submit" data-send="email">Send by email</button>
   </div>
   <p class="fineprint">Sending opens WhatsApp or your email app with the message filled in. Nothing is stored on this website.</p>
-      <p class="fineprint">Buying in bulk? The <a href="enquiry.html">enquiry form</a> asks the right questions.</p>
+  <p class="fineprint">We use what you send only to reply to you and handle your request. See our <a href="privacy.html">privacy policy</a>.</p>
+      <p class="fineprint">Buying in bulk? The <a href="enquiry.html">enquiry form</a> asks the right questions. Problem with a pack? See <a href="returns.html">returns and complaints</a>.</p>
     </form>
   </div>
 </section>
@@ -154,7 +155,10 @@
     <img class="footer-mark" src="assets/brand/zunera-wordmark-cream.svg" alt="Zunera" width="2293" height="515" loading="lazy">
     <div class="footer-base">
       <span>© <span data-year>2026</span> Zunera</span>
+      <a href="terms.html">Terms</a>
+      <a href="returns.html">Returns &amp; complaints</a>
       <a href="privacy.html">Privacy policy</a>
+      <a href="privacy.html#cookies">Cookies</a>
       <a href="data-deletion.html">Data deletion</a>
       <span>FSSAI No. 10823999000048</span>
       <span>GST 06AAIFF3841N1Z5</span>
@@ -171,6 +175,6 @@
     <div class="search-results" data-search-results aria-live="polite"></div>
   </div>
 </div>
-<script src="js/main.js?v=983ba00972" defer></script>
+<script src="js/main.js?v=eb1fe8e03d" defer></script>
 </body>
 </html>

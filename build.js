@@ -114,12 +114,15 @@ async function mediaUrl(token) {
   return 'https://graph.facebook.com/v21.0/' + ig + '/media?fields=' + fields + '&limit=12&access_token=' + t;
 }
 
+/* Posts listed under social.hiddenPosts in content/site.json (the code in the post's address) are not shown on the site */
+const shown = (p) => !(site.social.hiddenPosts || []).some((code) => String(p.link || '').includes(code));
+
 async function instagram() {
   const feed = process.env.INSTAGRAM_FEED_URL, token = process.env.INSTAGRAM_TOKEN;
   if (!feed && !token) return [];
   try {
     const url = feed || await mediaUrl(token);
-    const posts = normalise(JSON.parse((await get(url)).toString('utf8'))).slice(0, INSTA_POSTS);
+    const posts = normalise(JSON.parse((await get(url)).toString('utf8'))).filter(shown).slice(0, INSTA_POSTS);
     if (!posts.length) throw new Error('no posts in the feed');
     /* Instagram tokens last 60 days; each build asks for an extension. A failure here is harmless. */
     if (token && !/^EAA/.test(token)) await get('https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=' + encodeURIComponent(token)).catch(() => {});
@@ -155,7 +158,7 @@ async function instagram() {
       const ok = last.posts.length && last.posts.every((p) => fs.existsSync(path.join(out, p.src)) && (!p.videoSrc || fs.existsSync(path.join(out, p.videoSrc))));
       if (ok) {
         console.log('  Instagram: feed unavailable (' + e.message + '), keeping the last feed from ' + last.fetched);
-        return last.posts;
+        return last.posts.filter(shown);
       }
     } catch (e2) { /* no saved feed */ }
     console.log('  Instagram: feed unavailable (' + e.message + '), showing the saved photos');
@@ -198,7 +201,7 @@ async function main() {
 
   const catLabel = (id) => (site.categories.find((c) => c.id === id) || {}).label || '';
 
-  write('index.html', { path: '', active: 'index.html', titleFull: 'Zunera | Premium Dates & Dry Fruits from Trusted Origins',
+  write('index.html', { path: '', active: 'index.html', titleFull: 'Zunera | Dates & Dry Fruits from Trusted Origins',
     description: 'Zunera brings Ajwa, Medjool, Sukkari and many more date varieties, plus almonds, cashews, pistachios, walnuts and dried fruit, from trusted origins to India.',
     jsonld: [seo.organization(site), seo.website(site)], content: pages.home(ctx) });
   write('shop.html', { path: 'shop.html', active: 'shop.html', titleFull: 'Shop Dates & Dry Fruits | Zunera',
@@ -207,7 +210,7 @@ async function main() {
   write('about.html', { path: 'about.html', active: 'about.html', title: 'Our Story', description: 'How Zunera sources, imports, sorts and packs dates and dry fruits for homes and businesses in India.', content: pages.about(ctx) });
   write('trade.html', { path: 'trade.html', active: 'trade.html', titleFull: 'Bulk Dates & Dry Fruits for Trade | Zunera', description: 'Bulk cartons, retail-ready packs and gifting programmes of dates and dry fruits for retailers, wholesalers, hotels and kitchens across India.', bodyClass: 'page-trade', content: pages.trade(ctx) });
   write('gifting.html', { path: 'gifting.html', active: 'gifting.html', titleFull: 'Corporate Dry Fruit & Date Gift Boxes | Zunera', description: 'Custom date and dry fruit gift boxes for Diwali, Eid, weddings and clients, with your logo, your mix and a personal note. Delivered across India.', image: 'assets/img/gift-boxes.jpg', content: pages.gifting(ctx) });
-  write('recipes.html', { path: 'recipes.html', active: 'recipes.html', titleFull: 'Recipes with Dates & Dry Fruits | Zunera', description: 'Tried-and-tested recipes with dates and dry fruits: dry fruit laddoos, kheer, sheer khurma, badam milk, date chutneys, ma\'amoul and more.', image: recipes[0] && recipes[0].image, content: pages.recipes(ctx) });
+  write('recipes.html', { path: 'recipes.html', active: 'recipes.html', titleFull: 'Recipes with Dates & Dry Fruits | Zunera', description: 'Recipes with dates and dry fruits: dry fruit laddoos, kheer, sheer khurma, badam milk, date chutneys, ma\'amoul and more.', image: recipes[0] && recipes[0].image, content: pages.recipes(ctx) });
   recipes.forEach((r) => {
     write('recipes/' + r.slug + '.html', {
       root: '../',
@@ -226,6 +229,8 @@ async function main() {
   write('contact.html', { path: 'contact.html', active: 'contact.html', titleFull: 'Contact Zunera', description: 'Talk to Zunera on WhatsApp, phone or email about orders, products, trade or corporate gifting. We reply within one working day.', content: pages.contact(ctx) });
   write('enquiry.html', { path: 'enquiry.html', titleFull: 'Trade, Bulk & Gifting Enquiry | Zunera', description: 'Send Zunera a trade, bulk or corporate gifting enquiry for dates and dry fruits. Our team replies with formats and pricing within one working day.', content: pages.enquiry(ctx) });
   write('privacy.html', { path: 'privacy.html', title: 'Privacy Policy', description: 'How Zunera and Foodsy Exports handle the information you share with us through eatzunera.com.', content: pages.privacy(ctx) });
+  write('returns.html', { path: 'returns.html', title: 'Returns & Complaints', description: 'What to do if a Zunera pack reaches you damaged or is not right: who to email and what to send.', content: pages.returns(ctx) });
+  write('terms.html', { path: 'terms.html', title: 'Terms of Use', description: 'The terms for using eatzunera.com, the website of Zunera, a brand of Foodsy Exports.', content: pages.terms(ctx) });
   write('data-deletion.html', { path: 'data-deletion.html', title: 'Data Deletion', description: 'How to ask Zunera and Foodsy Exports to delete any personal information we hold about you.', content: pages.dataDeletion(ctx) });
   write('search.html', { path: 'search.html', title: 'Search', noindex: true, content: pages.search(ctx) });
   write('404.html', { root: '/', title: 'Page not found', noindex: true, content: pages.notFound({ site, products, root: '/' }) });
@@ -255,7 +260,7 @@ async function main() {
     console.log('  ' + from + ' -> ' + to);
   });
 
-  const urls = ['', 'shop.html', 'recipes.html', 'gifting.html', 'about.html', 'trade.html', 'contact.html', 'enquiry.html', 'privacy.html']
+  const urls = ['', 'shop.html', 'recipes.html', 'gifting.html', 'about.html', 'trade.html', 'contact.html', 'enquiry.html', 'returns.html', 'terms.html', 'privacy.html', 'data-deletion.html']
     .concat(products.map((p) => 'products/' + p.slug + '.html'))
     .concat(recipes.map((r) => 'recipes/' + r.slug + '.html'));
   fs.writeFileSync(path.join(out, 'sitemap.xml'),

@@ -59,6 +59,8 @@ On top of that the site adds an earthy colour family (terracotta, saffron, cocoa
 
 - Each product has its own colour: set `color` (background) and `on` (`ink` or `cream`, the text colour on it) in `content/products.json`.
 - The illustrations (eight fruits, journey icons, stamp, sticker bursts) are hand-drawn SVG in `templates/art.js`. A new product needs a drawing added there, or it falls back to the date.
+- `privacy.html`, `terms.html`, `returns.html` and `data-deletion.html` describe what the site really does (no cookies, no trackers, forms open WhatsApp or email). If that changes, change the pages too.
+- To keep an Instagram post off the home page, add the code from its address to `social.hiddenPosts` in `content/site.json`.
 - "Photo slot" boxes mark where a real photograph should go and describe the shot. Give a product an `image` and its slot is replaced by the photo.
 
 ## How the forms work

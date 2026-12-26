@@ -10,7 +10,7 @@
     "imageAlt": "A bowl of dark Ajwa dates in front of gold and green Zunera gift boxes",
     "photoBrief": "",
     "short": "Dark, soft and gently sweet.",
-    "description": "An exceptional harvest, carefully handpicked for you. Our Ajwa dates are selected at origin in Saudi Arabia, brought to India, then sorted by hand and packed so that every date in the box is one we would serve ourselves.",
+    "description": "Our Ajwa dates are selected at origin in Saudi Arabia, brought to India, then sorted and packed so that every date in the box is one we would serve ourselves.",
     "notes": {
       "Taste": "Mellow, raisin-like sweetness with a hint of cocoa.",
       "Texture": "Soft and fine, with a tender skin.",
@@ -48,7 +48,7 @@
     "imageAlt": "",
     "photoBrief": "Zunera Medjool box open on travertine, large amber-brown dates, a few split to show the flesh. Warm side light. Portrait 4:5.",
     "short": "Large, caramel-soft and generous.",
-    "description": "Medjool dates chosen for size and a soft, caramel-like flesh. We grade every lot by size and moisture, then pack them so each date arrives whole and tender.",
+    "description": "Medjool dates chosen for size and a soft, caramel-like flesh. We grade each lot by size, then pack them to help every date arrive whole and tender.",
     "notes": {
       "Taste": "Rich caramel and honey.",
       "Texture": "Thick, soft and almost fudgy.",
@@ -56,7 +56,7 @@
     },
     "enjoy": [
       "Pit and fill with almond butter or a walnut half.",
-      "Blend into milkshakes and smoothies for natural sweetness.",
+      "Blend into milkshakes and smoothies to sweeten them.",
       "Chop into salads, tagines and baking."
     ],
     "sizes": [
@@ -173,7 +173,7 @@
     ],
     "storage": "Keep refrigerated.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Mazafati+Dates",
-    "color": "#C26A43",
+    "color": "#A04A2E",
     "on": "cream",
     "factSources": [
       {
@@ -193,7 +193,7 @@
     "imageAlt": "",
     "photoBrief": "Zunera pouch with a bowl of two-tone Sugai dates, golden tips and dark bases on linen. Warm side light. Portrait 4:5.",
     "short": "Two-tone, with a crisp golden tip.",
-    "description": "Sugai dates are easy to spot: a dark, soft base and a lighter, crisper tip. That mix of textures, and a sweetness that is never heavy, makes them a favourite across Saudi Arabia.",
+    "description": "Sugai dates are easy to spot: a dark, soft base and a lighter, crisper tip. That mix of textures, and a sweetness that is never heavy, is what sets them apart.",
     "notes": {
       "Taste": "Light caramel, not too sweet.",
       "Texture": "Soft at the base, crisp at the tip.",
@@ -270,8 +270,8 @@
     "image": "",
     "imageAlt": "",
     "photoBrief": "Zunera pouch with a bowl of firm, wrinkled, golden-brown Sukkari Mufatal dates on linen. Warm side light. Square 1:1.",
-    "short": "Firm, wrinkled and naturally sweet.",
-    "description": "Mufatal is a traditional way of drying Sukkari dates. It leaves them firmer than soft Sukkari, with a slightly crunchy, wrinkled skin, while keeping the sweetness Sukkari is named for.",
+    "short": "Firm, wrinkled and sweet.",
+    "description": "Mufatal is a way of drying Sukkari dates. It leaves them firmer than soft Sukkari, with a slightly crunchy, wrinkled skin, while keeping the sweetness Sukkari is named for.",
     "notes": {
       "Taste": "Sweet, in the Sukkari style.",
       "Texture": "Firm, with a slightly crunchy skin.",
@@ -351,7 +351,7 @@
     "imageAlt": "",
     "photoBrief": "Zunera pouch with a bowl of long, very dark Kalmi dates on linen. Warm side light. Portrait 4:5.",
     "short": "Dark, soft and balanced.",
-    "description": "Kalmi dates, also known as Safawi, come from Madinah. Medium to long and very dark, almost black, they are soft and moist with a balanced sweetness, and one of the most widely eaten dates in India.",
+    "description": "Kalmi dates, also known as Safawi, come from Madinah. Medium to long and very dark, almost black, they are soft and moist with a balanced sweetness.",
     "notes": {
       "Taste": "Balanced and mildly sweet.",
       "Texture": "Soft and moist.",
@@ -423,9 +423,9 @@
     "imageAlt": "",
     "photoBrief": "Zunera pouch with a bowl of oblong, dark-brown Khudri dates on linen. Warm side light. Portrait 4:5.",
     "short": "Dark, chewy and good for every day.",
-    "description": "Khudri dates are oblong and dark reddish-brown, with a chewy, slightly firm texture. They are one of Saudi Arabia's most widely exported dates.",
+    "description": "Khudri dates are oblong and dark reddish-brown, with a chewy, slightly firm texture.",
     "notes": {
-      "Taste": "Naturally sweet.",
+      "Taste": "Sweet.",
       "Texture": "Chewy and slightly firm.",
       "Best with": "A glass of milk or a bowl of oats."
     },
@@ -458,10 +458,10 @@
     "image": "",
     "imageAlt": "",
     "photoBrief": "Zunera pouch with a bowl of small, brownish-black Rabia dates on linen. Warm side light. Square 1:1.",
-    "short": "Small, dark and naturally sweet.",
-    "description": "Rabia dates are small, brownish-black dates from Saudi Arabia, and a popular everyday khajoor in India.",
+    "short": "Small, dark and sweet.",
+    "description": "Rabia dates are small, brownish-black dates from Saudi Arabia.",
     "notes": {
-      "Taste": "Naturally sweet.",
+      "Taste": "Sweet.",
       "Texture": "Small and easy to eat whole.",
       "Best with": "Black coffee or chai."
     },
@@ -475,7 +475,7 @@
     ],
     "storage": "Store in a cool, dry place. Refrigerate after opening.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Rabia+Dates",
-    "color": "#C98B6B",
+    "color": "#D2977A",
     "on": "ink",
     "factSources": [
       {
@@ -605,7 +605,7 @@
     "short": "Small, dark and slightly chewy.",
     "description": "Fard dates are widely grown in Oman. Small and dark brown to near-black, with a small seed and a firm, slightly chewy bite, they travel well and keep their shape.",
     "notes": {
-      "Taste": "Naturally sweet.",
+      "Taste": "Sweet.",
       "Texture": "Firm and slightly chewy.",
       "Best with": "Chai, or chopped into oats."
     },
@@ -643,9 +643,9 @@
     "imageAlt": "",
     "photoBrief": "Zunera almond pouch standing on travertine with a stone bowl of whole almonds beside it. Warm, golden-hour side light. Portrait 4:5.",
     "short": "Crisp, clean and evenly sized.",
-    "description": "Whole almonds chosen for size and snap. We sort each lot for uniform kernels and pack them fresh, so the last handful in the pouch is as crisp as the first.",
+    "description": "Whole almonds chosen for size and snap. We sort each lot for uniform kernels, then pack them to keep their crunch.",
     "notes": {
-      "Taste": "Clean and nutty with a light natural sweetness.",
+      "Taste": "Clean and nutty with a light sweetness.",
       "Texture": "Firm bite, crisp snap.",
       "Best with": "Soaked overnight, or roasted with a pinch of salt."
     },
@@ -689,7 +689,7 @@
     ],
     "storage": "Store in an airtight container in a cool, dry place.",
     "amazon": "https://www.amazon.in/s?k=Zunera+Cashews",
-    "color": "#A84E33",
+    "color": "#9C462D",
     "on": "cream"
   },
   {
@@ -703,7 +703,7 @@
     "imageAlt": "",
     "photoBrief": "Zunera pistachio pouch beside a ceramic bowl of in-shell pistachios, a few cracked open on stone. Warm daylight. Portrait 4:5.",
     "short": "Naturally open, bright green inside.",
-    "description": "In-shell pistachios selected for naturally split shells and a full green kernel. Sorted by hand and packed quickly to keep them fresh.",
+    "description": "In-shell pistachios selected for naturally split shells and a full green kernel. Sorted and checked before they are packed.",
     "notes": {
       "Taste": "Rich and buttery with a gentle sweetness.",
       "Texture": "Crunchy kernel, easy-open shell.",
@@ -735,7 +735,7 @@
     "imageAlt": "",
     "photoBrief": "Zunera walnut pouch with a bowl of walnut kernels on linen. Warm side light. Portrait 4:5.",
     "short": "Shelled, crunchy and ready to eat.",
-    "description": "Walnut kernels sourced from Chile and Kashmir. Already shelled and sorted by hand, ready for your morning bowl, your baking or a quick handful.",
+    "description": "Walnut kernels sourced from Chile and Kashmir. Already shelled and sorted, ready for your morning bowl, your baking or a quick handful.",
     "notes": {
       "Taste": "Mild and buttery, with a gentle bitter finish.",
       "Texture": "Crisp, with a soft bite.",
@@ -764,10 +764,10 @@
     "image": "",
     "imageAlt": "",
     "photoBrief": "Zunera walnut pouch with a wooden bowl of whole in-shell walnuts and a nutcracker on linen. Warm side light. Portrait 4:5.",
-    "short": "Whole walnuts, cracked fresh at home.",
-    "description": "Whole walnuts in the shell, sourced from Chile and Kashmir. The shell keeps the kernel fresh until you crack it, so every one tastes just shelled.",
+    "short": "Whole walnuts, to crack at home.",
+    "description": "Whole walnuts in the shell, sourced from Chile and Kashmir. The shell protects the kernel until you crack it.",
     "notes": {
-      "Taste": "Fresh, mild and buttery.",
+      "Taste": "Mild and buttery.",
       "Texture": "A crisp kernel inside a hard shell.",
       "Best with": "A nutcracker and a slow evening."
     },
@@ -795,10 +795,10 @@
     "imageAlt": "",
     "photoBrief": "Zunera raisin pouch with a brass bowl of seedless black raisins on linen. Sunlit, warm tones. Portrait 4:5.",
     "short": "Plump, juicy and seedless.",
-    "description": "Raisins chosen for plumpness and colour, cleaned and sorted to remove stems. Naturally sweet, with nothing we would need to hide on the label.",
+    "description": "Raisins chosen for plumpness and colour, cleaned and sorted to remove stems. Sweet and soft, straight from the pouch.",
     "notes": {
-      "Taste": "Deep and rich, with a natural sweetness.",
-      "Texture": "Plump and soft, never dry.",
+      "Taste": "Deep, rich and sweet.",
+      "Texture": "Plump and soft.",
       "Best with": "Curd, kheer, or straight from the pouch."
     },
     "enjoy": [
@@ -827,7 +827,7 @@
     "short": "Bigger, with the seeds left in.",
     "description": "Seeded black raisins are larger and meatier than seedless ones, with a deeper flavour. The small seeds are left in, so soak them first or eat around them.",
     "notes": {
-      "Taste": "Deep and rich, with a natural sweetness.",
+      "Taste": "Deep, rich and sweet.",
       "Texture": "Large and fleshy, with small seeds.",
       "Best with": "Warm milk, or soaked overnight."
     },
@@ -855,7 +855,7 @@
     "imageAlt": "",
     "photoBrief": "Zunera anjeer pouch with a stone plate of dried fig rounds, one torn open to show the seeds. Warm low light. Portrait 4:5.",
     "short": "Soft anjeer with a honeyed centre.",
-    "description": "Dried figs, or anjeer, graded by size and softness. Each piece is checked by hand before it is packed, because a good fig should give a little when you press it.",
+    "description": "Dried figs, or anjeer, graded by size and softness. Each lot is checked before it is packed, because a good fig should give a little when you press it.",
     "notes": {
       "Taste": "Deep, jammy sweetness.",
       "Texture": "Chewy skin, soft seeded centre.",
@@ -884,8 +884,8 @@
     "image": "",
     "imageAlt": "",
     "photoBrief": "Zunera apricot pouch with a wicker basket of whole sun-dried apricots, green leaves at the edge. Golden-hour light. Square 1:1.",
-    "short": "Sun-dried, tangy-sweet and tender.",
-    "description": "Dried apricots from Afghanistan, sorted piece by piece so the pack holds whole, tender fruit with a clean, tangy-sweet flavour.",
+    "short": "Tangy-sweet, soft and tender.",
+    "description": "Dried apricots from Afghanistan, sorted for whole, tender fruit with a clean, tangy-sweet flavour.",
     "notes": {
       "Taste": "Tangy-sweet, like late summer.",
       "Texture": "Tender and fleshy.",

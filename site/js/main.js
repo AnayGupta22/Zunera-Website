@@ -12,6 +12,11 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* While the menu or search is open, the page behind it can't be reached with the Tab key */
+  var setBehind = function (off, withHeader) {
+    $$('#main, .site-footer, .announce, .buybar' + (withHeader ? ', .site-header' : '')).forEach(function (el) { el.inert = off; });
+  };
+
   /* Mobile menu */
   var toggle = $('[data-nav-toggle]');
   var drawer = $('[data-drawer]');
@@ -20,10 +25,11 @@
       toggle.setAttribute('aria-expanded', String(open));
       drawer.hidden = !open;
       document.body.classList.toggle('menu-open', open);
+      setBehind(open);
     };
     toggle.addEventListener('click', function () { setMenu(drawer.hidden); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); toggle.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1239 && !drawer.hidden) setMenu(false); });
   }
 
   /* Reveal on scroll */
@@ -67,7 +73,7 @@
       el.insertAdjacentHTML('afterbegin',
         '<svg width="' + w + '" height="' + h + '" viewBox="' + (-s / 2) + ' ' + (-s / 2) + ' ' + (w + s) + ' ' + (h + s) + '" aria-hidden="true">' +
         '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#C7B258"/><stop offset=".3" stop-color="#9A9149"/><stop offset=".62" stop-color="#6E713C"/><stop offset="1" stop-color="#4C5A31"/>' +
+        '<stop offset="0" stop-color="#C7B258"/><stop offset=".24" stop-color="#62652F"/><stop offset=".62" stop-color="#59602D"/><stop offset="1" stop-color="#4C5A31"/>' +
         '</linearGradient></defs><path d="' + bannerPath(w, h) + '" fill="url(#' + id + ')" stroke="#E5D585" stroke-width="' + s + '"/></svg>');
       el.classList.add('drawn');
     });
@@ -116,11 +122,21 @@
 
   /* Home: "a handful for every moment" tabs */
   var tabs = $$('[data-moment]');
-  tabs.forEach(function (tab) {
+  tabs.forEach(function (tab, i) {
+    /* Arrow keys, Home and End move between the tabs */
+    tab.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      var next = tabs[(to + tabs.length) % tabs.length];
+      next.click();
+      next.focus();
+    });
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
         var panel = document.getElementById('panel-' + t.getAttribute('data-moment'));
         if (panel) panel.hidden = !on;
       });
@@ -177,7 +193,7 @@
       var error = $('[data-form-error]', form);
       var ok = data.Name && (data.Phone || data.Email);
       if (error) error.hidden = !!ok;
-      if (!ok) { var first = $('input[name="Name"]', form); if (first && !data.Name) first.focus(); return; }
+      if (!ok) { var first = $('input[name="Name"]', form); if (data.Name) first = $('input[name="Phone"]', form); if (first) first.focus(); return; }
 
       var subject = form.getAttribute('data-subject') || 'Enquiry from eatzunera.com';
       var lines = Object.keys(data).map(function (k) { return k + ': ' + data[k]; });
@@ -261,7 +277,11 @@
   if (sheet) {
     var sheetInput = wire($('form', sheet), 6);
     /* Opening: the button pings, the page dims and the panel drops in. Closing plays it in reverse. */
+    var opener = null;
     var openSearch = function () {
+      opener = document.activeElement;
+      setBehind(true, true);
+      if (drawer) drawer.inert = true;
       $$('[data-search-open]').forEach(function (b) { b.classList.remove('pinging'); void b.offsetWidth; b.classList.add('pinging'); });
       sheet.classList.remove('closing'); sheet.hidden = false; document.body.classList.add('search-open');
       loadIndex(); setTimeout(function () { sheetInput.focus(); }, 60);
@@ -269,6 +289,9 @@
     var closeSearch = function () {
       if (sheet.hidden || sheet.classList.contains('closing')) return;
       sheet.classList.add('closing');
+      setBehind(false, true);
+      if (drawer) { drawer.inert = false; if (!drawer.hidden) setBehind(true); }
+      if (opener && opener.focus) opener.focus();
       setTimeout(function () { sheet.hidden = true; sheet.classList.remove('closing'); document.body.classList.remove('search-open'); }, 180);
     };
     $$('[data-search-open]').forEach(function (a) { a.addEventListener('click', function (e) { if ($('[data-search-page]')) return; e.preventDefault(); openSearch(); }); });
