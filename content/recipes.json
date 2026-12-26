@@ -39,10 +39,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/dry-fruits-ladoo-recipe/"
       }
-    ],
-    "photoBrief": "A plate of dry fruit laddoos, a few broken open to show dates, figs and nuts, on a brass thali with a Zunera pouch behind. Warm side light. Square 1:1.",
-    "color": "#E2A93B",
-    "on": "ink"
+    ]
   },
   {
     "slug": "dry-fruit-kheer",
@@ -85,10 +82,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/rice-kheer-recipe-chawal-ki-kheer/"
       }
-    ],
-    "photoBrief": "A clay bowl of creamy rice kheer topped with sliced almonds, pistachios and black raisins, a few saffron strands, a brass spoon beside it. Warm light. Square 1:1.",
-    "color": "#F0C9A8",
-    "on": "ink"
+    ]
   },
   {
     "slug": "kesar-badam-milk",
@@ -124,10 +118,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/badam-milk-recipe/"
       }
-    ],
-    "photoBrief": "Two glasses of pale-golden saffron almond milk with saffron strands on top, a small bowl of almonds beside them. Warm light. Square 1:1.",
-    "color": "#AEBB6E",
-    "on": "ink"
+    ]
   },
   {
     "slug": "sheer-khurma",
@@ -144,7 +135,8 @@
       "pistachios",
       "almonds",
       "cashews",
-      "black-raisins-seeded"
+      "black-raisins-seeded",
+      "chuara"
     ],
     "ingredients": [
       "1 cup thin vermicelli (seviyan), broken (about 40 g)",
@@ -169,16 +161,13 @@
       "Add the cardamom, saffron, and all of the ghee, nut and date mixture. Turn off the heat and stir well. Taste and add more sugar if needed.",
       "Stir in the rose water. Serve hot, warm or cold."
     ],
-    "tip": "The dates and raisins add plenty of sweetness, so taste before adding more sugar. The original recipe uses golden raisins; with seeded black raisins, slit each one and pick out the seeds first. Sheer khurma thickens as it cools.",
+    "tip": "The dates and raisins add plenty of sweetness, so taste before adding more sugar. The original recipe uses golden raisins; with seeded black raisins, slit each one and pick out the seeds first. To use chuara instead of soft dates, soak them overnight, then pit and slice. Sheer khurma thickens as it cools.",
     "sources": [
       {
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/sheer-khurma-recipe-sheer-korma-recipe/"
       }
-    ],
-    "photoBrief": "A bowl of sheer khurma with vermicelli, slivered nuts and chopped dates on top, rose petals scattered on a festive tablecloth. Warm light. Square 1:1.",
-    "color": "#7A4A5C",
-    "on": "cream"
+    ]
   },
   {
     "slug": "date-rolls",
@@ -229,10 +218,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/dry-fruit-barfi-recipe/"
       }
-    ],
-    "photoBrief": "Neat round slices of date and nut rolls on a brass plate, showing chopped pistachios and almonds in the dark date mixture, a few whole dates beside them. Warm light. Square 1:1.",
-    "color": "#5A6B38",
-    "on": "cream"
+    ]
   },
   {
     "slug": "imli-khajur-chutney",
@@ -271,10 +257,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/saunth-chutney-sweet-tamarind-chutney/"
       }
-    ],
-    "photoBrief": "A small bowl of glossy dark-brown tamarind date chutney with a spoon, beside a plate of samosas and a few whole dates. Warm light. Square 1:1.",
-    "color": "#8E3F2B",
-    "on": "cream"
+    ]
   },
   {
     "slug": "stuffed-medjool-dates",
@@ -306,10 +289,7 @@
         "name": "California Walnuts",
         "url": "https://walnuts.org/recipe/walnut-butter-stuffed-dates/"
       }
-    ],
-    "photoBrief": "Stuffed Medjool dates on a marble board, walnut butter filling and chopped walnuts on top. Overhead, natural light. Square 1:1.",
-    "color": "#A84E33",
-    "on": "cream"
+    ]
   },
   {
     "slug": "anjeer-milkshake",
@@ -343,10 +323,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/kaju-shake/"
       }
-    ],
-    "photoBrief": "Two tall glasses of thick, beige fig and cashew milkshake, halved dried figs and a few cashews scattered around. Bright natural light. Square 1:1.",
-    "color": "#6E3B4E",
-    "on": "cream"
+    ]
   },
   {
     "slug": "dry-fruits-milkshake",
@@ -395,10 +372,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/dry-fruits-milkshake/"
       }
-    ],
-    "photoBrief": "Two tall glasses of creamy beige dry fruits milkshake topped with chopped pistachios and almonds, small bowls of dates, figs and nuts around them. Bright natural light. Square 1:1.",
-    "color": "#CFA77A",
-    "on": "ink"
+    ]
   },
   {
     "slug": "saudi-coffee-with-dates",
@@ -442,10 +416,7 @@
         "name": "Gulf News",
         "url": "https://gulfnews.com/food/a-quick-guide-to-making-the-perfect-cup-of-saudi-gahwa-at-home-1.1643633219533"
       }
-    ],
-    "photoBrief": "A brass dallah pouring pale gahwa into a small finjan cup, a plate of three date varieties beside it. Warm light. Square 1:1.",
-    "color": "#5A3A2A",
-    "on": "cream"
+    ]
   },
   {
     "slug": "khubani-ka-meetha",
@@ -480,10 +451,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/hyderabadi-khubani-ka-meetha/"
       }
-    ],
-    "photoBrief": "A glass bowl of glossy amber apricot compote topped with sliced almonds and a spoon of cream, dried apricots beside it. Warm light. Square 1:1.",
-    "color": "#E8B07A",
-    "on": "ink"
+    ]
   },
   {
     "slug": "maamoul",
@@ -531,10 +499,7 @@
         "name": "Unicorns in the Kitchen",
         "url": "https://www.unicornsinthekitchen.com/maamoul-recipe-date-filled-cookies/"
       }
-    ],
-    "photoBrief": "Pale golden ma'amoul cookies with pressed patterns, lightly dusted with icing sugar, on a ceramic plate, one broken open to show the dark date filling, a wooden mould beside them. Warm light. Square 1:1.",
-    "color": "#E3A68C",
-    "on": "ink"
+    ]
   },
   {
     "slug": "chocolate-date-truffles",
@@ -575,10 +540,7 @@
         "name": "Minimalist Baker",
         "url": "https://minimalistbaker.com/10-minute-chocolate-truffles-date-sweetened/"
       }
-    ],
-    "photoBrief": "Dark chocolate truffles dusted in cocoa on a small plate, one bitten in half to show the fudgy centre. Dark background, warm light. Square 1:1.",
-    "color": "#3A2530",
-    "on": "cream"
+    ]
   },
   {
     "slug": "eggless-date-and-walnut-cake",
@@ -626,10 +588,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/eggless-dates-walnut-coffee-cake/"
       }
-    ],
-    "photoBrief": "A round date and walnut cake on a wooden board, two slices cut to show the crumb, walnut halves beside it and a cup of chai. Warm light. Square 1:1.",
-    "color": "#C98B6B",
-    "on": "ink"
+    ]
   },
   {
     "slug": "tomato-khejur-chutney",
@@ -671,10 +630,7 @@
         "name": "Dassana's Veg Recipes",
         "url": "https://www.vegrecipesofindia.com/tomato-khejur-chutney-recipe/"
       }
-    ],
-    "photoBrief": "A small ceramic bowl of glossy red tomato chutney studded with dates and raisins, on a banana leaf beside rice. Warm light. Square 1:1.",
-    "color": "#C26A43",
-    "on": "cream"
+    ]
   },
   {
     "slug": "deglet-nour-orange-salad",
@@ -707,10 +663,7 @@
         "name": "Sunset Magazine",
         "url": "https://www.sunset.com/recipe/spiced-orange-date-salad"
       }
-    ],
-    "photoBrief": "A bowl of orange chunks with chopped golden dates and toasted almonds, dusted with cinnamon. Bright daylight. Square 1:1.",
-    "color": "#F0D3A8",
-    "on": "ink"
+    ]
   },
   {
     "slug": "fig-and-walnut-overnight-oats",
@@ -747,10 +700,7 @@
         "name": "Valley Fig Growers",
         "url": "https://valleyfig.com/dried-fig-recipes/fig-overnight-oats-with-apples"
       }
-    ],
-    "photoBrief": "Two glass jars of overnight oats topped with chopped figs, diced apple, walnuts and a drizzle of honey, a spoon resting on one. Morning light. Square 1:1.",
-    "color": "#47561E",
-    "on": "cream"
+    ]
   },
   {
     "slug": "homemade-date-paste",
@@ -785,9 +735,6 @@
         "name": "Alphafoodie",
         "url": "https://www.alphafoodie.com/how-to-make-date-paste/"
       }
-    ],
-    "photoBrief": "A glass jar of smooth, glossy date paste with a spoon in it, a few whole dates beside it on a linen cloth. Soft natural light. Square 1:1.",
-    "color": "#D9A35B",
-    "on": "ink"
+    ]
   }
 ]
