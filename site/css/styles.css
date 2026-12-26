@@ -985,3 +985,12 @@ legend em { font: italic 500 26px/1 var(--font-serif); color: var(--terra); }
 @media (prefers-reduced-motion: reduce) {
   .search-sheet:not([hidden]), .search-sheet:not([hidden]) .search-panel, .search-results li { animation: none; }
 }
+
+/* Product photos in the original cards and pages */
+.pc-photo:not(.rc-photo) img { object-position: 50% 65%; }
+.pc-art-tall { width: 100%; aspect-ratio: 1 / 1.02; margin: 10px 0 14px; }
+.pc-art-tall .ill { width: 82%; }
+.pdp .mega + .lead { margin-top: 18px; }
+@media (max-width: 900px) {
+  .enjoy-grid.solo { grid-template-columns: minmax(0, 1fr); }
+}

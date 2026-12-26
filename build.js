@@ -17,11 +17,11 @@ const recipes = read('recipes.json');
 const out = path.join(__dirname, 'site');
 
 /* Photos are picked up automatically when the file exists:
-   site/assets/img/products/<slug>.jpg  and  site/assets/img/packing-floor.jpg */
+   site/assets/img/products/<slug>.webp (or .jpg)  and  site/assets/img/packing-floor.jpg */
 const has = (rel) => fs.existsSync(path.join(out, rel));
 products.forEach((p) => {
-  const auto = 'assets/img/products/' + p.slug + '.jpg';
-  if (!p.image && has(auto)) { p.image = auto; p.imageAlt = p.imageAlt || 'Zunera ' + p.name; }
+  const auto = ['.webp', '.jpg'].map((x) => 'assets/img/products/' + p.slug + x).find(has);
+  if (!p.image && auto) { p.image = auto; p.imageAlt = p.imageAlt || 'Zunera ' + p.name; }
 });
 site.hasFloorPhoto = has('assets/img/packing-floor.jpg');
 /* A fingerprint of the stylesheet and script. Pages link to css/styles.css?v=<this>, so browsers

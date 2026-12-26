@@ -13,9 +13,9 @@ const no = (n) => (n < 10 ? '0' : '') + n;
 const card = (p, root, products) => `
 <a class="pc reveal" href="${root}products/${p.slug}.html" data-cat="${p.category}" style="${tone(p)}">
   <span class="pc-top"><span class="pc-origin">${esc(p.origin)}</span><span class="pc-no">${no(products.indexOf(p) + 1)}</span></span>
-  ${products.every((x) => x.image)
+  ${p.image
     ? `<span class="pc-photo"><img src="${root}${p.image}" alt="${esc(p.imageAlt)}" loading="lazy">${fruit(p.slug)}</span>`
-    : `<span class="pc-art">${fruit(p.slug)}</span>`}
+    : `<span class="pc-art pc-art-tall">${fruit(p.slug)}</span>`}
   <span class="pc-name">${hl(p.title)}</span>
   <span class="pc-short">${esc(p.short)}</span>
   <span class="pc-cta">View ${go}</span>
@@ -73,6 +73,8 @@ function home({ site, products, recipes, root }) {
   const bySlug = (s) => products.find((p) => p.slug === s);
   /* The home page shows the highlights listed in content/site.json; the full range lives on the shop page */
   const picks = (site.highlights || []).map(bySlug).filter(Boolean);
+  /* The shelf shows a second set, so nothing in the slider above it appears twice */
+  const shelf = (site.favourites || site.highlights || []).map(bySlug).filter(Boolean);
   const marquee = ['Sourced at origin', 'Sorted by hand', 'Packed with care', 'Delivered by Amazon'].map((t) => `<span>${t}</span>${icon('diamond', 'dia')}`).join('');
   const momentColor = { morning: '#E2A93B', chai: '#A84E33', gifting: '#6E3B4E', kitchen: '#AEBB6E' };
   const momentOn = { morning: INK, chai: CREAM, gifting: CREAM, kitchen: INK };
@@ -128,7 +130,7 @@ function home({ site, products, recipes, root }) {
     </header>
   </div>
   <div class="shelf" data-shelf>
-    ${picks.map((p) => card(p, root, picks)).join('')}
+    ${shelf.map((p) => card(p, root, shelf)).join('')}
     <a class="pc pc-amazon pc-all reveal" href="${root}shop.html">
       <span class="pc-top"><span class="pc-origin">The full range</span></span>
       <span class="pc-art">${burst('See the', 'range')}</span>
@@ -265,9 +267,6 @@ function product({ site, products, recipes = [], root, p }) {
   const facts = `<dl class="facts reveal">
           <div><dt>Storage</dt><dd>${esc(p.storage)}</dd></div>
         </dl>`;
-  const photo = p.image
-    ? `<figure class="taped"><img src="${root}${p.image}" alt="${esc(p.imageAlt)}" width="900" height="800" loading="lazy"></figure>`
-    : `<div class="taped">${slot(p.name + ' pack shot', p.photoBrief)}</div>`;
   return `
 <section class="sec pdp" style="${tone(p)}">
   <span class="pdp-word" aria-hidden="true">${esc(p.name.split(' ')[0])}</span>
@@ -301,7 +300,7 @@ function product({ site, products, recipes = [], root, p }) {
     <div class="notes">
       ${Object.keys(p.notes).map((k, n) => `<div class="note reveal" style="--c:${noteTones[n % 3]}"><p class="note-label">${esc(k)}</p><p>${esc(p.notes[k])}</p></div>`).join('')}
     </div>
-    ${p.image ? `<div class="enjoy-grid solo">
+    ${p.image || !p.photo ? `<div class="enjoy-grid solo">
       <div>
         ${ruled('HOW TO *enjoy*', 'h2', 'reveal')}
         <ol class="enjoy-list">
@@ -317,7 +316,7 @@ function product({ site, products, recipes = [], root, p }) {
         </ol>
         ${facts}
       </div>
-      <div class="reveal"><div class="taped">${slot(p.name + ' photo', p.photoBrief)}</div></div>
+      <div class="reveal"><figure class="taped"><img src="${root}${p.photo}" alt="${esc(p.photoAlt)}" width="1200" height="1200" loading="lazy"></figure></div>
     </div>`}
   </div>
 </section>
@@ -394,7 +393,7 @@ ${pageHero({ bg: 'bg-olive', eyebrow: 'Our story', title: 'WE BUILD PRODUCTS, NO
     </div>
     <div class="reveal">${site.hasFloorPhoto
       ? `<figure class="taped taped-wide"><img src="${root}assets/img/packing-floor.jpg" alt="A Zunera sorting and packing floor" loading="lazy"></figure>`
-      : `<div class="taped">${slot('The packing floor', 'A real photograph of a Zunera sorting and packing floor: the team hand-sorting dates, Zunera cartons stacked behind. Warm daylight. Landscape 3:2. Use a real photo here, not a generated one.', 'slot-wide')}</div>`}</div>
+      : `<figure class="taped taped-wide"><img src="${root}assets/carton/carton-front.jpg" alt="Front panel of the Zunera bulk carton" width="1492" height="1011" loading="lazy"></figure>`}</div>
   </div>
 </section>`;
 }

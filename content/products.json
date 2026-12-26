@@ -70,6 +70,8 @@
   },
   {
     "slug": "sukkari-rutab-dates",
+    "photo": "assets/img/recipes/saudi-coffee-with-dates.jpg",
+    "photoAlt": "Dates served with Saudi coffee",
     "name": "Sukkari Rutab Dates",
     "title": "SUKKARI RUTAB *dates*",
     "category": "dates",
@@ -222,6 +224,8 @@
   },
   {
     "slug": "deglet-nour-dates",
+    "photo": "assets/img/recipes/deglet-nour-orange-salad.jpg",
+    "photoAlt": "Deglet Nour dates in a spiced orange salad",
     "name": "Tunisian Deglet Nour Dates",
     "title": "DEGLET NOUR *dates*",
     "category": "dates",
@@ -720,6 +724,8 @@
   },
   {
     "slug": "walnut-kernels",
+    "photo": "assets/img/recipes/eggless-date-and-walnut-cake.jpg",
+    "photoAlt": "Walnut kernels beside a date and walnut cake",
     "name": "Walnut Kernels",
     "title": "WALNUT *kernels*",
     "category": "nuts",
