@@ -156,7 +156,8 @@ function searchIndex(site, products, recipes) {
     ['Returns & complaints', 'returns.html', 'What to do if a pack is damaged or not right.', 'refund return replace damaged bad wrong complaint grievance'],
     ['Terms of use', 'terms.html', 'The terms for using this website.', 'terms conditions service legal'],
     ['Privacy policy', 'privacy.html', 'How we handle your information.', 'privacy data personal information cookies'],
-    ['Data deletion', 'data-deletion.html', 'How to ask us to delete your information.', 'delete remove personal data']
+    ['Data deletion', 'data-deletion.html', 'How to ask us to delete your information.', 'delete remove personal data'],
+    ...(site.newsletter && site.newsletter.endpoint ? [['Newsletter', 'newsletter.html', 'Sign up for the Foodsy and Zunera email, or unsubscribe.', 'newsletter sign up signup subscribe unsubscribe email mailing list']] : [])
   ].forEach((p) => rows.push({ t: p[0], u: p[1], k: 'Page', d: p[2], x: p[3] }));
   return rows.map((r) => Object.assign(r, { x: strip(r.x) }));
 }

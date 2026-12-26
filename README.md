@@ -63,8 +63,15 @@ On top of that the site adds an earthy colour family (terracotta, saffron, cocoa
 - To keep an Instagram post off the home page, add the code from its address to `social.hiddenPosts` in `content/site.json`.
 - "Photo slot" boxes mark where a real photograph should go and describe the shot. Give a product an `image` and its slot is replaced by the photo.
 
+## Newsletter sign-ups
+
+`newsletter.html` has the sign-up and unsubscribe forms. They send to a small Google script that belongs to the
+private sheet "Newsletter sign-ups (Foodsy and Zunera)", and the thank-you shows only after the script says it saved.
+The script's address and the consent wording are under `newsletter` in `content/site.json`. With `endpoint` empty,
+the page, its footer link and its privacy wording are all left out of the site. No sign-up is ever stored in this repo.
+
 ## How the forms work
 
 The contact and enquiry forms have no backend. Submitting opens WhatsApp (or the visitor's email app)
 with the message already written, addressed to the number and email in `content/site.json`.
-Nothing is stored on the website.
+Nothing is stored on the website. (The newsletter form is different, see above.)

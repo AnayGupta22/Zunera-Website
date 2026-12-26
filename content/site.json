@@ -33,6 +33,10 @@
       "DgM5R-mIJlx"
     ]
   },
+  "newsletter": {
+    "endpoint": "",
+    "consent": "Yes, email me the Foodsy Exports and Zunera newsletter. I can unsubscribe at any time."
+  },
   "amazonStore": "https://www.amazon.in/s?k=Zunera+dry+fruits",
   "legal": {
     "company": "Foodsy Exports",

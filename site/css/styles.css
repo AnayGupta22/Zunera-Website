@@ -1008,3 +1008,17 @@ legend em { font: italic 500 26px/1 var(--font-serif); color: var(--terra); }
 .slide:focus-visible, .insta-row .post:focus-visible { outline: 3px solid var(--cream); outline-offset: -7px; box-shadow: inset 0 0 0 4px var(--ink) !important; }
 /* Form boxes need an outline people can see */
 .field input, .field select, .field textarea, .choice span { border-color: rgba(45, 38, 22, .6); }
+
+/* ---------- Newsletter ---------- */
+.news-who { margin-bottom: 4px; }
+.news-legend { display: block; margin-bottom: 10px; font: 600 11px/1 var(--font-sans); letter-spacing: .12em; }
+.consent { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 18px; font-size: 15px; line-height: 1.5; cursor: pointer; }
+.consent input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--olive-deep); }
+.news-trap { position: absolute; left: -9999px; }
+.news-aside { --fg: var(--cream); }
+.news-stop { max-width: 760px; margin-inline: auto; }
+.news-stop .form { background: #FFF6E4; }
+#unsubscribe { scroll-margin-top: 80px; }
+.form [tabindex="-1"]:focus { outline: none; }
+/* Headings on the olive panels use light text */
+.on-dark { --fg: var(--cream); }

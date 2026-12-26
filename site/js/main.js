@@ -211,6 +211,45 @@
     });
   });
 
+  /* Newsletter: sign up or unsubscribe. The thank-you shows only after the list confirms it saved. */
+  $$('form[data-newsletter]').forEach(function (form) {
+    var error = $('[data-form-error]', form), errorText = $('[data-form-error-text]', form), button = $('button[type="submit"]', form);
+    var signup = form.getAttribute('data-newsletter') === 'signup';
+    var fail = function (msg, field) {
+      errorText.textContent = msg; error.hidden = false;
+      if (field) field.focus();
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (button.disabled) return;
+      error.hidden = true;
+      var email = $('input[name="email"]', form);
+      email.value = email.value.trim();
+      if (!email.value || !email.checkValidity()) return fail('Please enter a full email address, like name@example.com.', email);
+      if (signup && !$('input[name="who"]:checked', form)) return fail('Please choose shopper or trade buyer.', $('input[name="who"]', form));
+      if (signup && !$('input[name="ok"]', form).checked) return fail('Please tick the box so we have your permission to email you.', $('input[name="ok"]', form));
+      var body = new URLSearchParams(new FormData(form));
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      fetch(form.action, { method: 'POST', body: body }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || d.ok !== true) throw new Error('not saved');
+        var done = document.createElement('div'), h = document.createElement('h2'), p = document.createElement('p');
+        h.className = 'h2'; h.tabIndex = -1;
+        h.textContent = signup ? "You're on the list." : "You're unsubscribed.";
+        p.className = 'lead';
+        p.textContent = signup ? 'Thank you. The next issue will come to ' + email.value + '.' : 'We will not send the newsletter to ' + email.value + ' any more.';
+        done.appendChild(h); done.appendChild(p);
+        form.replaceChildren(done);
+        form.removeAttribute('aria-busy');
+        h.focus();
+      }).catch(function () {
+        button.disabled = false;
+        form.removeAttribute('aria-busy');
+        fail('That did not go through. Please try again, or email contact@foodsyexports.com and we will do it for you.');
+      });
+    });
+  });
+
   /* Instagram reels: play silently on a loop while on screen, pause when scrolled away.
      Nothing loads until a reel is near the screen, and nothing moves for people who prefer less motion. */
   var reels = $$('video[data-autoplay]');

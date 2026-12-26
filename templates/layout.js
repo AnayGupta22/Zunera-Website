@@ -98,7 +98,8 @@ function footer(site, products, root) {
           <li><a href="${root}gifting.html">Corporate gifting</a></li>
           <li><a href="${root}trade.html">Trade &amp; bulk</a></li>
           <li><a href="${root}enquiry.html">Enquiry form</a></li>
-          <li><a href="${root}contact.html">Contact us</a></li>
+          <li><a href="${root}contact.html">Contact us</a></li>${site.newsletter && site.newsletter.endpoint ? `
+          <li><a href="${root}newsletter.html">Newsletter</a></li>` : ''}
           <li><a href="${esc(site.amazonStore)}" target="_blank" rel="noopener">Amazon store ${ext}</a></li>
         </ul>
       </div>
