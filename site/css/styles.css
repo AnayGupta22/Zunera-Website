@@ -216,7 +216,8 @@ figure.taped img { border-radius: 10px; aspect-ratio: 4 / 3.7; object-fit: cover
 .drawer[hidden] { display: none; }
 .drawer nav a { display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: var(--line); font: 700 34px/1.05 var(--font-sans); text-transform: uppercase; }
 .drawer nav a em { font: italic 500 17px var(--font-serif); }
-body.menu-open { overflow: hidden; }
+html:has(body.menu-open), html:has(body.search-open) { overflow: hidden; }
+body.menu-open .buybar { display: none; }
 
 /* ---------- 8. Hero ---------- */
 .hero { padding: clamp(40px, 5vw, 72px) 0 clamp(72px, 8vw, 112px); overflow: hidden; }
@@ -796,13 +797,14 @@ legend em { font: italic 500 26px/1 var(--font-serif); color: var(--terra); }
 .search-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: var(--line); background: var(--cream); box-shadow: var(--sh-sm); color: var(--ink); flex: none; }
 .search-btn svg { width: 20px; height: 20px; }
 .search-btn:hover { background: var(--saffron); }
-.search-open { overflow: hidden; }
 .search-sheet { position: fixed; inset: 0; z-index: 80; background: rgba(45, 48, 28, .55); padding: clamp(70px, 12vh, 140px) var(--pad) 24px; overflow-y: auto; }
 .search-sheet[hidden] { display: none; }
 .search-panel { max-width: 680px; margin: 0 auto; background: var(--cream); border: var(--line); border-radius: 26px; box-shadow: var(--sh-lg); padding: 14px; }
 .search-form { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 10px 0 18px; background: #FFF6E4; border: var(--line); border-radius: 999px; }
 .search-form svg { width: 22px; height: 22px; flex: none; color: var(--ink-soft); }
 .search-form input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: 500 17px/1 var(--font-sans); color: var(--ink); outline: none; }
+.search-form input:focus-visible { outline: none; box-shadow: none !important; }
+.search-form:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .search-form input::-webkit-search-cancel-button { display: none; }
 .search-close { height: 34px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 999px; background: var(--cream); font: 600 11px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 .search-results ul { margin-top: 10px; }
@@ -1001,6 +1003,7 @@ legend em { font: italic 500 26px/1 var(--font-serif); color: var(--terra); }
 
 /* Policy pages: lists, and details that are easier to read and reach for everyone */
 .prose { overflow-wrap: anywhere; }
+.prose .h2 { scroll-margin-top: 100px; }
 .prose ul { margin: 0 0 18px; padding-left: 22px; list-style: disc; font-size: 17px; line-height: 1.65; color: var(--ink-soft); }
 .prose .inline-link { white-space: normal; }
 .footer-base a:hover { color: var(--saffron); }
