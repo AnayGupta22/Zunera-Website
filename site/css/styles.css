@@ -993,6 +993,7 @@ legend em { font: italic 500 26px/1 var(--font-serif); color: var(--terra); }
 .consent input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--olive-deep); }
 .consent input:focus-visible { outline: 2px solid var(--olive-deep); }
 .news-trap { position: absolute; left: -9999px; }
+.news-aside { --fg: var(--cream); }
 .news-stop { max-width: 760px; margin-inline: auto; }
 .news-stop .form { background: #FFF6E4; }
 #unsubscribe { scroll-margin-top: 80px; }

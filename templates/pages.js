@@ -726,7 +726,7 @@ ${pageHero({ bg: 'bg-peach', eyebrow: 'Newsletter', title: 'NOTES FROM THE *sour
       <div class="btn-row"><button class="btn btn-primary btn-lg" type="submit">Sign up ${go}</button></div>
       <p class="fineprint">We keep these details in a private list and use them only to send you the newsletter. See our <a href="${root}privacy.html">privacy policy</a>.</p>
     </form>
-    <aside class="panel enquiry-aside reveal">
+    <aside class="panel enquiry-aside news-aside reveal">
       ${ruled("WHAT'S *inside*", 'h2', 'ruled-sm on-dark')}
       <ul class="next-list">
         <li>${icon2('quality')}<span>Dates and dry fruits worth knowing, and how to tell them apart.</span></li>
