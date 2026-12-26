@@ -38,6 +38,10 @@
         li.classList.toggle('off', !fits);
         if (fits) n++;
       });
+      /* Dates that fit move to the front, so nobody has to scroll to find them */
+      var list = wall[0].parentNode;
+      wall.filter(function (li) { return !li.classList.contains('off'); }).concat(wall.filter(function (li) { return li.classList.contains('off'); }))
+        .forEach(function (li) { list.appendChild(li); });
       count.textContent = !want.bite && !want.sweet ? '' : n === 0 ? 'None fit both. Try clearing one.' : n === 1 ? '1 date fits.' : n + ' dates fit.';
     };
     $$('[data-finder]', finder).forEach(function (b) {
@@ -79,13 +83,17 @@
     setOrder();
     /* On phones, an order bar appears once the main button has scrolled away */
     var bar = $('[data-order-bar]'), main = $('[data-order-main]');
-    if (bar && main && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        var on = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+    if (bar && main) {
+      var check = function () {
+        var on = main.getBoundingClientRect().bottom < 0;
+        if (on === bar.classList.contains('show')) return;
         bar.classList.toggle('show', on);
         bar.setAttribute('aria-hidden', String(!on));
         $('a', bar).tabIndex = on ? 0 : -1;
-      }).observe(main);
+      };
+      window.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     }
   }
 
@@ -170,10 +178,11 @@
     var terms = norm(q).split(/\s+/).filter(Boolean);
     if (!terms.length) return [];
     return index.map(function (row) {
-      var title = ' ' + norm(row.t), rest = ' ' + norm(row.k + ' ' + row.d + ' ' + row.x), score = 0;
+      var title = ' ' + norm(row.t), names = ' ' + norm(row.n) + ' ', rest = ' ' + norm(row.k + ' ' + row.d + ' ' + row.x), score = 0;
       for (var i = 0; i < terms.length; i++) {
         var t = terms[i], w = ' ' + t;
-        if (title.indexOf(w) > -1) score += 10;
+        if (names.indexOf(w + ' ') > -1) score += 12;
+        else if (title.indexOf(w) > -1 || names.indexOf(w) > -1) score += 10;
         else if (title.indexOf(t) > -1) score += 6;
         else if (rest.indexOf(w) > -1) score += 3;
         else if (t.length > 3 && rest.indexOf(t) > -1) score += 1;

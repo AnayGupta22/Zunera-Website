@@ -14,14 +14,17 @@ const nick = (p) => p.name.replace(/ Dates$/, '');
 
 /* ---------- Pictures ---------- */
 
+/* The painted corners from the carton, small file for phones and cards */
+const botanical = (name, root, cls, sizes) => `<img class="${cls}" src="${root}assets/brand/${name}.webp" srcset="${root}assets/brand/${name}-sm.webp 340w, ${root}assets/brand/${name}.webp ${name === 'dates-figs' ? '760' : '700'}w" sizes="${sizes}" alt="" loading="lazy" width="${name === 'dates-figs' ? '760' : '700'}" height="${name === 'dates-figs' ? '638' : '822'}">`;
+
 /* A product photo, or a sand panel with the carton's painted botanicals where there is no photo yet */
-const productPic = (p, root, { wide = false, eager = false, sizes = '(max-width: 640px) 46vw, 300px' } = {}) => {
+const productPic = (p, root, { wide = false, eager = false, alt: altText, sizes = '(max-width: 640px) 46vw, 300px' } = {}) => {
   const base = 'assets/img/products/' + p.slug;
   if (!has(base + '.webp')) {
     const art = p.category === 'dates' ? 'dates-figs' : 'almonds-cashews';
-    return `<span class="pic painted painted-${art}"><img class="pic-art" src="${root}assets/brand/${art}.webp" alt="" loading="lazy"><img class="pic-mark" src="${root}assets/brand/zunera-wordmark-olive.svg" alt="" loading="lazy" width="2293" height="515"></span>`;
+    return `<span class="pic painted painted-${art}">${botanical(art, root, 'pic-art', '(max-width: 859px) 40vw, 240px')}<img class="pic-mark" src="${root}assets/brand/zunera-wordmark-olive.svg" alt="" loading="lazy" width="2293" height="515"></span>`;
   }
-  const alt = p.photo || `${p.name}, close up`;
+  const alt = altText === undefined ? p.photo || `${p.name}, close up` : altText;
   if (wide) {
     return `<picture class="pic"><source media="(max-width: 859px)" srcset="${root}${base}-wide.webp"><img src="${root}${base}.webp" alt="${esc(alt)}" width="640" height="800" fetchpriority="high"></picture>`;
   }
@@ -31,8 +34,8 @@ const productPic = (p, root, { wide = false, eager = false, sizes = '(max-width:
 const scene = (root, name, alt, w, h, cls = '', sm = 0, sizes = '(max-width: 859px) 100vw, 50vw', eager = false) =>
   `<img class="${cls}" src="${root}assets/img/scenes/${name}.webp"${sm ? ` srcset="${root}assets/img/scenes/${name}-sm.webp ${sm}w, ${root}assets/img/scenes/${name}.webp ${w}w" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
-const recipePic = (r, root, { sizes = '(max-width: 640px) 92vw, 380px', eager = false } = {}) =>
-  `<img src="${root}assets/img/recipes/${r.slug}.webp" srcset="${root}assets/img/recipes/${r.slug}-sm.webp 420w, ${root}assets/img/recipes/${r.slug}.webp 900w" sizes="${sizes}" alt="${esc(r.name)}" width="900" height="900"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+const recipePic = (r, root, { sizes = '(max-width: 640px) 92vw, 380px', eager = false, alt = r.name } = {}) =>
+  `<img src="${root}assets/img/recipes/${r.slug}.webp" srcset="${root}assets/img/recipes/${r.slug}-sm.webp 420w, ${root}assets/img/recipes/${r.slug}.webp 900w" sizes="${sizes}" alt="${esc(alt)}" width="900" height="900"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
 /* ---------- Pieces ---------- */
 
@@ -40,14 +43,14 @@ const more = (href, label, cls = '') => `<a class="more ${cls}" href="${href}">$
 
 const card = (p, root) => `
 <li><a class="card" href="${root}products/${p.slug}.html">
-  ${productPic(p, root)}
+  ${productPic(p, root, { alt: '' })}
   <span class="card-name">${esc(nick(p))}</span>
   <span class="card-line">${esc(p.short)}</span>
 </a></li>`;
 
 const recipeCard = (r, root, cls = '') => `
 <li class="${cls}" data-cat="${esc(r.category.toLowerCase())}"><a class="card rcard" href="${root}recipes/${r.slug}.html">
-  <span class="pic pic-sq">${recipePic(r, root)}</span>
+  <span class="pic pic-sq">${recipePic(r, root, { alt: '' })}</span>
   <span class="card-name">${esc(r.name)}</span>
   <span class="card-line">${esc(r.category)} · ${esc(r.prep.split(',')[0])} prep</span>
 </a></li>`;
@@ -61,14 +64,14 @@ const head = (title, lead = '', link = '', tag = 'h2') => `
 /* The opening of an inside page: heading and lead on sand, with a corner of the carton's painted leaves */
 const opening = (title, lead, extra = '', art = 'almonds-cashews') => `
 <section class="opening">
-  <img class="opening-art art-${art}" src="{{ROOT}}assets/brand/${art}.webp" alt="" aria-hidden="true">
+  ${botanical(art, '{{ROOT}}', 'opening-art', '(max-width: 859px) 29vw, 24vw').replace(' loading="lazy"', '')}
   <div class="wrap">
     <h1 class="display">${hl(title)}</h1>
     ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
     ${extra}
   </div>
 </section>`;
-const open = (root, ...a) => opening(...a).replace('{{ROOT}}', root);
+const open = (root, ...a) => opening(...a).replace(/\{\{ROOT\}\}/g, root);
 
 const BITE = { soft: 'Soft', chewy: 'Chewy', firm: 'Firm' };
 const SWEET = { light: 'Lightly sweet', balanced: 'Balanced', rich: 'Very sweet' };
@@ -86,10 +89,10 @@ function home({ site, products, recipes, root }) {
   return `
 <section class="hero">
   <div class="hero-copy">
-    <img class="hero-art" src="${root}assets/brand/dates-figs.webp" alt="" aria-hidden="true" width="760" height="638">
+    ${botanical('dates-figs', root, 'hero-art', '330px')}
     <div class="hero-text">
       <h1 class="display display-xl">KNOW YOUR <em>dates.</em></h1>
-      <p class="lead">Eighteen kinds of dates, from dark, soft Ajwa to crunchy chuara, with the nuts and dried fruit that belong beside them.</p>
+      <p class="lead">Eighteen kinds of dates, from dark, soft Ajwa to pale, dry chuara, and the nuts and dried fruit to go with them.</p>
       <div class="btns">
         <a class="btn btn-solid" href="#finder">Find your date</a>
         ${waButton(site, 'Order on WhatsApp', "Hi Zunera, I'd like to place an order.", 'btn-line')}
@@ -237,6 +240,7 @@ function product({ site, products, recipes = [], root, p }) {
         <div class="btns" data-order-main>
           <a class="btn btn-solid btn-lg" href="${wa(site, order(p.sizes[0]))}" target="_blank" rel="noopener" data-order-link>${icon('chat')}Order on WhatsApp</a>
           <a class="btn btn-line btn-lg" href="${root}enquiry.html?type=trade&amp;product=${p.slug}">Bulk enquiry</a>
+          ${/\/dp\/|amzn\./.test(p.amazon) ? `<a class="btn btn-line btn-lg" href="${esc(p.amazon)}" target="_blank" rel="noopener">Buy on Amazon</a>` : ''}
         </div>
         <p class="small">Your message opens in WhatsApp, ready to send. We reply with the price and delivery.</p>
       </form>
@@ -278,7 +282,7 @@ function about({ site, products, root }) {
   const order = ['Saudi Arabia', 'Iran', 'UAE', 'Oman', 'Tunisia', 'Afghanistan', 'California, USA', 'India', 'Chile & Kashmir'];
   const from = order.map((o) => [o, products.filter((p) => p.origin === o)]).filter((x) => x[1].length);
   return `
-${open(root, 'WE BRING THE SOURCE *closer.*', 'Zunera began with Ajwa dates from Saudi Arabia. Today we import, pack and supply dates and dry fruits from nine parts of the world.')}
+${open(root, 'WE BRING THE SOURCE *closer.*', 'Zunera began with Ajwa dates from Saudi Arabia. Today we import, pack and supply dates and dry fruits from Iran, Oman, Afghanistan and beyond.')}
 <section class="sec">
   <div class="wrap duo duo-flip">
     <div class="duo-photo">${scene(root, 'flatlay', 'Bowls of almonds, pistachios, mixed nuts, raisins, figs and dates beside a gold Zunera date box', 1400, 939)}</div>
@@ -321,7 +325,7 @@ function trade({ site, products, root }) {
   const formats = [
     ['Bulk cartons', 'For wholesale, kitchens and sweet makers. Clearly labelled, and built to stack and travel.'],
     ['Retail packs', 'Zunera pouches and boxes, ready for your shelf or counter.'],
-    ['Your own label', 'Packed under your brand through our parent company, Foodsy Exports.']
+    ['Your own label', 'Packed under your brand by Foodsy Exports, the company that imports and distributes Zunera.']
   ];
   const steps = [
     ['Enquiry', 'Tell us the product, grade, quantity and pack you need.'],
@@ -382,7 +386,7 @@ function gifting({ site, products, root }) {
   return `
 <section class="hero hero-gift">
   <div class="hero-copy">
-    <img class="hero-art" src="${root}assets/brand/almonds-cashews.webp" alt="" aria-hidden="true" width="700" height="822">
+    ${botanical('almonds-cashews', root, 'hero-art', '270px')}
     <div class="hero-text">
       <h1 class="display">GIFTS WORTH <em>opening.</em></h1>
       <p class="lead">Date and dry fruit boxes for clients, teams, weddings and festivals. Use ours, or have one built around you.</p>
@@ -461,7 +465,7 @@ function recipe({ site, recipes, products, root, r }) {
     <div class="rec-intro">
       <h1 class="display">${hl(r.title)}</h1>
       <p class="lead">${esc(r.intro)}</p>
-      <dl class="times"><div><dt>Prep</dt><dd>${esc(r.prep)}</dd></div><div><dt>Cook</dt><dd>${esc(r.cook)}</dd></div><div><dt>Makes</dt><dd>${esc(r.serves.replace(/^Makes /, '').replace(/^(about|one|\d)/, (m) => m.charAt(0).toUpperCase() + m.slice(1)))}</dd></div></dl>
+      <dl class="times"><div><dt>Prep</dt><dd>${esc(r.prep)}</dd></div><div><dt>Cook</dt><dd>${esc(r.cook)}</dd></div><div><dt>${/^Serves/.test(r.serves) ? 'Serves' : 'Makes'}</dt><dd>${esc(r.serves.replace(/^(Makes|Serves) /, '').replace(/^(about|one|\d)/, (m) => m.charAt(0).toUpperCase() + m.slice(1)))}</dd></div></dl>
       ${src ? `<p class="small">Adapted from ${src}.</p>` : ''}
     </div>
   </div>

@@ -123,8 +123,8 @@ function searchIndex(site, products, recipes) {
   const cat = (id) => (site.categories.find((c) => c.id === id) || {}).label || '';
   const rows = [];
   products.forEach((p) => rows.push({
-    t: p.name, u: 'products/' + p.slug + '.html', k: cat(p.category), d: p.short,
-    x: [p.origin, p.description, p.aka || '', Object.values(p.notes).join(' '), ALIASES[p.slug] || '', p.category === 'dates' ? ALIASES.dates : ''].join(' ')
+    t: p.name, u: 'products/' + p.slug + '.html', k: cat(p.category), d: p.short, n: strip([p.aka, ALIASES[p.slug]].filter(Boolean).join(' ')),
+    x: [p.origin, p.description, Object.values(p.notes).join(' '), p.category === 'dates' ? ALIASES.dates : ''].join(' ')
   }));
   recipes.forEach((r) => rows.push({
     t: r.name, u: 'recipes/' + r.slug + '.html', k: 'Recipe', d: r.intro,
