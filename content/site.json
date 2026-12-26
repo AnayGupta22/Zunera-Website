@@ -30,6 +30,10 @@
     "instagram": "https://www.instagram.com/eatzunera",
     "instagramUserId": "17841432088586973"
   },
+  "newsletter": {
+    "endpoint": "",
+    "consent": "Yes, email me the Foodsy Exports and Zunera newsletter. I can unsubscribe at any time."
+  },
   "amazonStore": "https://www.amazon.in/s?k=Zunera+dry+fruits",
   "legal": {
     "company": "Foodsy Exports",

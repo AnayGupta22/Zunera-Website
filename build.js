@@ -225,6 +225,10 @@ async function main() {
   });
   write('contact.html', { path: 'contact.html', active: 'contact.html', titleFull: 'Contact Zunera', description: 'Talk to Zunera on WhatsApp, phone or email about orders, products, trade or corporate gifting. We reply within one working day.', content: pages.contact(ctx) });
   write('enquiry.html', { path: 'enquiry.html', titleFull: 'Trade, Bulk & Gifting Enquiry | Zunera', description: 'Send Zunera a trade, bulk or corporate gifting enquiry for dates and dry fruits. Our team replies with formats and pricing within one working day.', content: pages.enquiry(ctx) });
+  /* The newsletter page exists only once its form has somewhere to save sign-ups */
+  const news = !!(site.newsletter && site.newsletter.endpoint);
+  if (news) write('newsletter.html', { path: 'newsletter.html', title: 'Newsletter', description: 'Sign up for a short email from Foodsy Exports and Zunera: dates and dry fruits worth knowing, a recipe, and notes for trade buyers.', content: pages.newsletter(ctx) });
+  else fs.rmSync(path.join(out, 'newsletter.html'), { force: true });
   write('privacy.html', { path: 'privacy.html', title: 'Privacy Policy', description: 'How Zunera and Foodsy Exports handle the information you share with us through eatzunera.com.', content: pages.privacy(ctx) });
   write('data-deletion.html', { path: 'data-deletion.html', title: 'Data Deletion', description: 'How to ask Zunera and Foodsy Exports to delete any personal information we hold about you.', content: pages.dataDeletion(ctx) });
   write('search.html', { path: 'search.html', title: 'Search', noindex: true, content: pages.search(ctx) });
@@ -256,6 +260,7 @@ async function main() {
   });
 
   const urls = ['', 'shop.html', 'recipes.html', 'gifting.html', 'about.html', 'trade.html', 'contact.html', 'enquiry.html', 'privacy.html']
+    .concat(news ? ['newsletter.html'] : [])
     .concat(products.map((p) => 'products/' + p.slug + '.html'))
     .concat(recipes.map((r) => 'recipes/' + r.slug + '.html'));
   fs.writeFileSync(path.join(out, 'sitemap.xml'),

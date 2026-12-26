@@ -695,15 +695,75 @@ function search({ root }) {
 </section>`;
 }
 
+/* ---------- newsletter ----------
+   Each sign-up goes to a small Google script that writes one row into the private sheet
+   "Newsletter sign-ups (Foodsy and Zunera)". Its address is newsletter.endpoint in content/site.json.
+   While that is empty, build.js leaves out this page and every link to it. */
+
+function newsletter({ site, root }) {
+  const n = site.newsletter, c = site.contact;
+  const mail = `<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Unsubscribe from the newsletter')}">${esc(c.email)}</a>`;
+  return `
+${pageHero({ bg: 'bg-peach', eyebrow: 'Newsletter', title: 'NOTES FROM THE *source.*', lead: 'A short email from Foodsy Exports and Zunera, for people who cook with dates and dry fruits and people who sell them.', art: `<div class="phero-ico">${icon2('note')}</div>${sparkle('sp sp-a')}${sparkle('sp sp-b')}` })}
+<section class="sec bg-sand tight scallop">
+  <div class="wrap enquiry-grid">
+    <form class="form reveal" action="${esc(n.endpoint)}" method="post" data-newsletter="signup" novalidate>
+      <h2 class="h2">${hl('SIGN *up.*')}</h2>
+      <input type="hidden" name="kind" value="signup">
+      <input type="hidden" name="agreed" value="${esc(n.consent)}">
+      <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <label class="field"><span>Name (optional)</span><input type="text" name="name" autocomplete="name" maxlength="80"></label>
+      <fieldset class="news-who">
+        <legend class="news-legend">I am a</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="who" value="Shopper" required><span>Shopper</span></label>
+          <label class="choice"><input type="radio" name="who" value="Trade buyer"><span>Trade buyer</span></label>
+        </div>
+      </fieldset>
+      <label class="news-trap" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="ok" value="yes" required><span>${esc(n.consent)}</span></label>
+      <p class="form-error" role="alert" data-form-error hidden><span class="err-dot" aria-hidden="true">!</span><span data-form-error-text></span></p>
+      <div class="btn-row"><button class="btn btn-primary btn-lg" type="submit">Sign up ${go}</button></div>
+      <p class="fineprint">We keep these details in a private list and use them only to send you the newsletter. See our <a href="${root}privacy.html">privacy policy</a>.</p>
+    </form>
+    <aside class="panel enquiry-aside reveal">
+      ${ruled("WHAT'S *inside*", 'h2', 'ruled-sm on-dark')}
+      <ul class="next-list">
+        <li>${icon2('quality')}<span>Dates and dry fruits worth knowing, and how to tell them apart.</span></li>
+        <li>${icon2('kitchen')}<span>A recipe to cook with them.</span></li>
+        <li>${icon2('pack')}<span>For trade buyers: seasons to plan for, and pack formats.</span></li>
+      </ul>
+      <p class="panel-note">To stop at any time, use the <a href="#unsubscribe">unsubscribe form</a> below.</p>
+    </aside>
+  </div>
+</section>
+<section class="sec bg-cream tight scallop" id="unsubscribe">
+  <div class="wrap news-stop">
+    <form class="form" action="${esc(n.endpoint)}" method="post" data-newsletter="stop" novalidate>
+      <h2 class="h2">${hl('UNSUBSCRIBE *here.*')}</h2>
+      <input type="hidden" name="kind" value="stop">
+      <label class="field"><span>Email you signed up with</span><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <p class="form-error" role="alert" data-form-error hidden><span class="err-dot" aria-hidden="true">!</span><span data-form-error-text></span></p>
+      <div class="btn-row"><button class="btn btn-cream btn-lg" type="submit">Unsubscribe</button></div>
+      <p class="fineprint">Or email ${mail} with the word Unsubscribe.</p>
+    </form>
+  </div>
+</section>`;
+}
+
 /* ---------- privacy ---------- */
 
 function privacy({ site }) {
   const c = site.contact;
+  const news = !!(site.newsletter && site.newsletter.endpoint);
   const sections = [
     ['Who we are', `<p>Zunera is a brand of ${esc(site.legal.company)}, ${esc(c.addressLines.slice(1).join(', '))}. This policy covers the website eatzunera.com and explains what information we receive through it and how we use it.</p>`],
     ['What this website collects', `<p>You can browse the whole site without giving us any personal information. There are no accounts and no checkout: products are sold through Amazon.</p>
       <p>Our contact and enquiry forms do not send anything to our servers. When you press a send button, your message opens in WhatsApp or in your own email app, already filled in, and you decide whether to send it. If you do, we receive what you chose to include, such as your name, phone number, email address, company, city and message.</p>
       <p>The site search runs entirely in your browser. What you type is not sent to us.</p>`],
+    ...(news ? [['Newsletter', `<p>If you sign up for our newsletter, we record your email address, your name if you give it, whether you are a shopper or a trade buyer, the date, and the consent wording you agreed to. We use this only to send you the newsletter.</p>
+      <p>The sign-up form sends these details to a private Google Sheet in our company's Google account. Google stores them for us, under <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</p>
+      <p>You can stop at any time with the <a class="inline-link" href="newsletter.html#unsubscribe">unsubscribe form</a>, or by emailing us. After you unsubscribe, we keep your address marked as unsubscribed so that we do not write to you again. Ask us to delete it and we will.</p>`]] : []),
     ['Cookies and tracking', `<p>This website does not set cookies and does not use analytics, advertising or tracking tools. Our fonts and images are served from our own site. If we add analytics in future, we will update this page first.</p>`],
     ['Hosting', `<p>The site is hosted on GitHub Pages. Like any web host, GitHub may record basic technical information, such as your IP address, to keep the service running securely. You can read <a class="inline-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>`],
     ['Other websites', `<p>Links to Amazon, WhatsApp, Instagram and other sites take you to services with their own privacy policies. We are not responsible for how they handle your information.</p>`],
@@ -717,7 +777,7 @@ function privacy({ site }) {
     ['Changes to this policy', `<p>If this policy changes, the new version will be posted on this page with a new date.</p>`]
   ];
   return `
-${pageHero({ eyebrow: 'Privacy policy', title: 'YOUR INFORMATION, *respected.*', lead: 'Last updated 19 November 2026.' })}
+${pageHero({ eyebrow: 'Privacy policy', title: 'YOUR INFORMATION, *respected.*', lead: news ? 'Last updated 27 December 2026.' : 'Last updated 19 November 2026.' })}
 <section class="sec bg-cream scallop">
   <div class="wrap prose">
     ${sections.map((s) => `<h2 class="h2">${esc(s[0])}</h2>${s[1]}`).join('\n    ')}
@@ -729,13 +789,15 @@ ${pageHero({ eyebrow: 'Privacy policy', title: 'YOUR INFORMATION, *respected.*',
 
 function dataDeletion({ site, root }) {
   const c = site.contact;
+  const news = !!(site.newsletter && site.newsletter.endpoint);
   return `
-${pageHero({ eyebrow: 'Data deletion', title: 'DELETING YOUR *data.*', lead: 'How to ask us to delete any information we hold about you. Last updated 19 November 2026.' })}
+${pageHero({ eyebrow: 'Data deletion', title: 'DELETING YOUR *data.*', lead: 'How to ask us to delete any information we hold about you. Last updated ' + (news ? '27 December' : '19 November') + ' 2026.' })}
 <section class="sec bg-cream">
   <div class="wrap prose">
     <h2 class="h2">What we hold</h2>
     <p>eatzunera.com does not have accounts or logins, and does not store personal information on its own. The only Facebook or Instagram data our website uses is the public posts from our own Instagram account, @eatzunera, which we show on our home page. We do not collect or store data about people who visit the site or interact with our posts.</p>
-    <p>If you have contacted us by WhatsApp, email or phone, we hold the details you chose to send us, such as your name, phone number and message.</p>
+    <p>If you have contacted us by WhatsApp, email or phone, we hold the details you chose to send us, such as your name, phone number and message.</p>${news ? `
+    <p>If you signed up for our <a class="inline-link" href="${root}newsletter.html">newsletter</a>, we hold your email address, your name if you gave it, whether you are a shopper or a trade buyer, the date and what you agreed to.</p>` : ''}
     <h2 class="h2">How to ask for deletion</h2>
     <p>Email <a class="inline-link" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Data deletion request')}">${esc(c.email)}</a> with the subject "Data deletion request". Tell us the name and the phone number or email address you used to contact us, so we can find your details.</p>
     <p>We will confirm that we have received your request, delete your personal information within 30 days, and write back to confirm when it is done. We may keep records that the law requires us to keep, such as tax invoices, and will tell you if that applies.</p>
@@ -856,4 +918,4 @@ function notFound({ root }) {
 ${pageHero({ bg: 'bg-peach', eyebrow: 'Page not found', title: 'THIS SHELF IS *empty.*', lead: 'The page you were looking for has moved or never existed. The good stuff is one step away.', art: pile(['cashews', 'raisins']), extra: `<div class="btn-row reveal"><a class="btn btn-primary btn-lg" href="${root}shop.html">Explore the range ${go}</a><a class="btn btn-cream btn-lg" href="${root}index.html">Back to home</a></div>` })}`;
 }
 
-module.exports = { home, shop, product, about, trade, gifting, recipes, recipe, contact, enquiry, notFound, search, privacy, dataDeletion };
+module.exports = { home, shop, product, about, trade, gifting, recipes, recipe, contact, enquiry, notFound, search, newsletter, privacy, dataDeletion };
