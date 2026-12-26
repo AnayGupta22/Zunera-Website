@@ -1,0 +1,6 @@
+<!doctype html><meta name=robots content=noindex><title>Phone preview</title><style>body{margin:0;display:flex;gap:12px;background:#888}iframe{border:0;background:#fff;flex:none}</style><script>
+var q=new URLSearchParams(location.search),p=(q.get('p')||'index.html').split(','),w=+(q.get('w')||390),h=+(q.get('h')||980),n=+(q.get('n')||4),s=+(q.get('s')||0);
+for(var i=0;i<n;i++)(function(i){var f=document.createElement('iframe');f.width=w;f.height=h;f.src=p[i%p.length];document.body.appendChild(f);
+f.onload=function(){var y=p.length>1?s:(s+i*(h-70)),d=f.contentDocument;d.documentElement.style.scrollBehavior='auto';d.querySelectorAll('[loading=lazy]').forEach(function(x){x.loading='eager'});setTimeout(function(){f.contentWindow.scrollTo(0,y);
+if(d.documentElement.scrollWidth>f.contentWindow.innerWidth+1)document.title+=' OVERFLOW '+p[i%p.length]},400)}})(i)
+</script>
