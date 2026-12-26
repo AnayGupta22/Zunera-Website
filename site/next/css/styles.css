@@ -274,14 +274,14 @@ label.chip input:focus-visible + span { outline: 3px solid var(--deep); outline-
 .pdp-from { font-weight: 500; color: var(--deep); }
 .pdp .display + .pdp-from { margin-top: 10px; }
 .scales { display: grid; gap: 10px; padding-block: 16px; border-block: 1px solid var(--rule); }
-.scale { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; }
+.scale { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; }
 .scale dt, .facts dt { font-weight: 600; color: var(--deep); }
 .scale dd { display: flex; flex-wrap: wrap; gap: 4px 18px; color: #6A6C52; }
 .scale .on { color: var(--deep); font-weight: 600; box-shadow: 0 2px 0 var(--sand); }
 .order { display: grid; gap: 18px; }
 .order legend { margin-bottom: 10px; font-weight: 600; color: var(--deep); }
 .facts { display: grid; }
-.facts div { display: grid; grid-template-columns: 96px 1fr; padding-block: 12px; border-top: 1px solid var(--rule); }
+.facts div { display: grid; grid-template-columns: 112px 1fr; padding-block: 12px; border-top: 1px solid var(--rule); }
 @media (max-width: 480px) { .order .btn { flex: 1 1 100%; } }
 @media (min-width: 860px) {
   .pdp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
