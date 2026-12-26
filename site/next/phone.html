@@ -1,8 +1,0 @@
-<!doctype html><meta name=robots content=noindex><title>Phone preview</title><style>body{margin:0;background:#888}</style><body><div id=h></div><script>
-var q=new URLSearchParams(location.search),p=(q.get('p')||'index.html').split(','),w=+(q.get('w')||390),h=+(q.get('h')||980),n=+(q.get('n')||4),s=+(q.get('s')||0),z=+(q.get('z')||1),root=document.getElementById('h').attachShadow({mode:'closed'});
-root.innerHTML='<style>:host{display:flex;gap:12px}iframe{border:0;background:#fff;flex:none}</style>';
-for(var i=0;i<n;i++)(function(i){var f=document.createElement('iframe');f.width=w;f.height=h;f.src=p[i%p.length];f.style.cssText='zoom:'+z;root.appendChild(f);
-f.onload=function(){var y=p.length>1?s:(s+i*(h-70)),d=f.contentDocument;d.documentElement.style.scrollBehavior='auto';d.querySelectorAll('[loading=lazy]').forEach(function(x){x.loading='eager'});
-var c=q.get('click');if(c)c.split('|').forEach(function(x){var e=d.querySelector(x);if(e)e.click()});
-setTimeout(function(){f.contentWindow.scrollTo(0,y);var o=document.createElement('p');o.textContent=p[i%p.length]+' width '+d.documentElement.scrollWidth+'/'+d.documentElement.clientWidth+' height '+d.documentElement.scrollHeight;document.body.appendChild(o)},500)}})(i)
-</script>
