@@ -175,7 +175,7 @@ label.chip input:focus-visible + span { outline: 3px solid var(--deep); outline-
 .opening button.chip[aria-pressed="true"] { color: var(--cream); }
 @media (hover: hover) { .opening a.chip:hover, .opening button.chip:not([aria-pressed="true"]):hover { background: var(--cream); } }
 @media (min-width: 860px) {
-  .opening { padding: 84px 0 76px; }
+  .opening { display: flex; align-items: center; min-height: clamp(290px, 29vw, 400px); padding: 72px 0; }
   .opening-art { width: clamp(230px, 24vw, 330px); }
   .opening .wrap > * { max-width: min(760px, 66vw); }
 }
